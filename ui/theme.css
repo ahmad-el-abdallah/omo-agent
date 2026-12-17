@@ -47,3 +47,4 @@ html[data-theme="dark"] .progress:not([data-tone])>i{background:var(--accent-gra
 html[data-theme="dark"] .rail{border-right-color:var(--glass-line)}
 html[data-theme="dark"] .railbtn[aria-current="page"]{background:var(--glass);color:var(--accent-text)}
 html[data-theme="dark"] .railbtn[aria-current="page"]::before{background:var(--accent-grad)}
+html[data-theme="dark"] .msg-user a,html[data-theme="dark"] .msg-user code{color:inherit}

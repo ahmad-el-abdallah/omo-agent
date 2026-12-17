@@ -118,6 +118,7 @@ c/                     engine + launcher (omega, openai_server.py, qwen36.c, qwe
 ui/                    chat UI (server.py, index.html, models.py) + the agent
   agent/               Omega Code server side (see AGENT.md)
   agent.js, agent.css  Omega Code page
+  theme.css            colour tokens + glass layer (see docs/THEME.md)
   model_profiles.py    per-model engine flags
   tests/               unit, browser and real-model tests
 omarchy/               GTK window, web service, launchers, systemd unit

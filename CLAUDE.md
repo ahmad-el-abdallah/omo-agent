@@ -29,6 +29,7 @@ Read this first in a new session. It is short on purpose: details live in the do
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | requirements, install/run/update/uninstall, build and test commands, installer testing, reference machine and speed levers |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | components and data flow, ports, window lifecycle, web service, per-model settings, repo map |
 | [docs/AGENT.md](docs/AGENT.md) | Omega Code reference: architecture, all tools, permissions matrix, hard-deny list, always-allow, sandbox, tool-call parsing, compaction, skills, notes, sessions, route hardening, tests |
+| [docs/THEME.md](docs/THEME.md) | Glassy Dark theme: `ui/theme.css` tokens, glass rules, WebKit limits |
 | [docs/COOLPILOT.md](docs/COOLPILOT.md) | coolpilot integration |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | problems that each cost real time once, testing traps, WebKit vs Chromium |
 
