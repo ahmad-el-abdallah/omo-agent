@@ -55,7 +55,7 @@ The installer is **idempotent**: run again safely; it only does what's missing.
 3. **NVIDIA / CUDA**: Checks `lspci` + `nvidia-smi -L`. If driver fails, warns and builds CPU-only. If `/opt/cuda/bin/nvcc` missing, installs Arch `cuda` package (or prints `sudo apt-get install -y nvidia-cuda-toolkit` on Debian/Ubuntu). Exports `CUDA_HOME=/opt/cuda`.
 4. **Build** in `c/`: `qwen36` and `qwen38` with `make ... ARCH=native CUDA=1 CUDA_HOME=/opt/cuda CUDA_ARCH=native`; falls back to CPU on failure. GLM engine `omega` built after (optional).
 5. **Model** (optional): Downloads Qwen4-35B-A3B Uncensored from Hugging Face (AtomicChat), resumable with `curl -C -`, verified against pinned SHA-256. Second shard (11.5 GB n-gram table) is byte-identical across quants → hardlinked, not downloaded twice. Imports via `c/omega import` into `~/omo-models/`.
-6. **App**: Copies `omarchy/omo_agent.py` → `~/.local/share/omo-agent/`, launcher → `~/.local/bin/omo-agent`, menu entry → `~/.local/share/applications/omega.desktop`. Writes `~/.config/omo-agent/config.json` with defaults.
+6. **App**: Copies `omarchy/omo_agent.py` → `~/.local/share/omo-agent/`, launcher → `~/.local/bin/omo-agent`, menu entry → `~/.local/share/applications/omo-agent.desktop`. Writes `~/.config/omo-agent/config.json` with defaults.
 
 ### Where things go
 
@@ -68,7 +68,7 @@ The installer is **idempotent**: run again safely; it only does what's missing.
 | `~/.local/share/omo-agent/` | Window copy, logs, browser storage |
 | `~/.local/share/omo-code/` | Omo Code sessions, skills, notes, state |
 | `~/.local/bin/omo-agent`, `~/.local/bin/omo-web` | Commands |
-| `~/.local/share/applications/omega.desktop` | Menu entry |
+| `~/.local/share/applications/omo-agent.desktop` | Menu entry |
 
 ## Run
 
@@ -175,7 +175,7 @@ cd ~/omo-agent && git pull && ./install.sh
 # Remove Omo Agent's data
 rm -rf ~/omo-agent ~/models/qwen4-35b-a3b-uncensored ~/models/qwen4-35b-a3b-uncensored-iq2xs ~/omo-models
 rm -rf ~/.config/omo-agent ~/.local/share/omo-agent ~/.local/share/omo-code
-rm -f ~/.local/bin/omo-agent ~/.local/bin/omo-web ~/.local/share/applications/omega.desktop
+rm -f ~/.local/bin/omo-agent ~/.local/bin/omo-web ~/.local/share/applications/omo-agent.desktop
 ```
 
 **Check each path first**, especially if you keep other models in `~/models` or `~/omo-models`. Model files are 24–44 GB.

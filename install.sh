@@ -325,7 +325,7 @@ if [ "$mode" = app ] || [ "$mode" = both ]; then
   install -m755 "$DIR/omarchy/omo-agent" "$HOME/.local/bin/omo-agent"
   mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps"
   install -m644 "$DIR/assets/omega-icon.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/omega.svg"
-  cat > "$HOME/.local/share/applications/omega.desktop" <<EOF
+  cat > "$HOME/.local/share/applications/omo-agent.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Omo Agent

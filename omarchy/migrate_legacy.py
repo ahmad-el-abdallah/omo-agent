@@ -182,6 +182,7 @@ def migrate_omega_to_omo():
     for old, new in (("omega-agent", "omo-agent"), ("omega-web", "omo-web")):
         move(HOME / ".local/bin" / old, HOME / ".local/bin" / new)
     move(HOME / ".local/share/applications/omega-agent.desktop", HOME / ".local/share/applications/omo-agent.desktop")
+    move(HOME / ".local/share/applications/omega.desktop", HOME / ".local/share/applications/omo-agent.desktop")
     move(HOME / ".config/systemd/user/omega-web.service", HOME / ".config/systemd/user/omo-web.service")
     for f in (HOME / ".local/bin/omo-agent", HOME / ".local/bin/omo-web", HOME / ".local/share/applications/omo-agent.desktop",
               HOME / ".config/systemd/user/omo-web.service"):
