@@ -14,6 +14,6 @@
 2. Glass = flat translucent fill + thin border over the two-gradient `body` background. No `backdrop-filter` and no `background-attachment: fixed` (slow in WebKitGTK).
 3. Animate `transform` and `opacity` only; `prefers-reduced-motion` is honoured in `theme.css`.
 4. No external fonts: the stack falls back to the system font.
-5. Fixed palettes (mascot art, Monitor sparklines and map legend, code blocks) are deliberate and not themed: they read fine on the dark background.
+5. Fixed palettes (Monitor sparklines and map legend, code blocks) are deliberate and not themed: they read fine on the dark background.
 
 Changing a token value is enough to retheme every page. Test with `python3 -m unittest discover -s ui/tests` and look at the page in the real window (WebKit), not only in Chromium.

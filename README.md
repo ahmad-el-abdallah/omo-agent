@@ -104,7 +104,7 @@ Two more pages show what the engine is doing:
 ### Omo Code
 
 <p align="center">
-  <img src="docs/images/omo-code.png" width="820" alt="Omo Code: a Plan answer, a Build request, and an edit waiting for approval">
+  <img src="docs/images/omo-code.png" width="820" alt="Omo Code in Build mode: it read the failing test, found the bug and shows the edit it wants to make, waiting for approval">
 </p>
 <p align="center"><sub>Omo Code: a Plan answer, then a Build request, with the edit waiting for approval (a staged demo with a scripted model).</sub></p>
 
