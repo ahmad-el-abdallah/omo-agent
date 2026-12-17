@@ -6,6 +6,6 @@
     <path d="M146 376h74C164 342 138 298 138 246c0-76 52-126 118-126s118 50 118 126c0 52-26 96-82 130h74" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="256" cy="246" r="22" fill="#7cf5e0"/>
   </g>
-  <text x="250" y="132" font-family="Inter,'Segoe UI',system-ui,sans-serif" font-size="92" font-weight="700" fill="#e9eef5" letter-spacing="-2">Omega <tspan fill="url(#g)">Agent</tspan></text>
+  <text x="250" y="132" font-family="Inter,'Segoe UI',system-ui,sans-serif" font-size="92" font-weight="700" fill="#e9eef5" letter-spacing="-2">Omo <tspan fill="url(#g)">Agent</tspan></text>
   <text x="252" y="182" font-family="Inter,'Segoe UI',system-ui,sans-serif" font-size="30" fill="#8794a6">A local-first AI engine and coding assistant</text>
 </svg>

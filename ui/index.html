@@ -6,7 +6,7 @@
 <title>Omo Agent</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSI5NiIgeTE9IjgwIiB4Mj0iNDE2IiB5Mj0iNDMyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdjZjVlMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YjdiZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImJnIiBjeD0iNTAlIiBjeT0iMzglIiByPSI3NSUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNDFiMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDkwZDEzIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNiZykiLz4KICA8cGF0aCBkPSJNMTQ2IDM3Nmg3NEMxNjQgMzQyIDEzOCAyOTggMTM4IDI0NmMwLTc2IDUyLTEyNiAxMTgtMTI2czExOCA1MCAxMTggMTI2YzAgNTItMjYgOTYtODIgMTMwaDc0IgogICAgICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjQ2IiByPSIyMiIgZmlsbD0iIzdjZjVlMCIvPgo8L3N2Zz4K">
 <!--
-  Omo Agent: design preview with the pixel mascot (static, no server connected).
+  Omo Agent: design preview (static, no server connected).
   Chat components (sidebar, model menu, tool summary, artifact card, preview panel) adapted
   from Strata's web app (https://github.com/Niko1221/Strata), MIT License,
   Copyright (c) 2026 Niko1221 and the Strata contributors. Permission is hereby granted, free of
@@ -151,18 +151,10 @@ code.inl{font-family:var(--mono);font-size:.86em;padding:2px 6px;border-radius:6
 .send.stop{background:var(--ink);color:var(--bg)}
 .hint{display:flex;justify-content:flex-end;gap:10px;max-width:930px;margin:8px auto 0;font-size:13px;color:var(--ink-muted)}
 
-/* mascot */
-.mascot{position:absolute;bottom:calc(100% - 1px);left:0;width:60px;height:60px;z-index:6;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.mascot.behind{z-index:3}
-.mascot canvas{display:block;width:60px;height:60px;image-rendering:pixelated}
-.mascot[hidden]{display:none}
-.mascot.dragging{cursor:grabbing}
 .bubble{position:absolute;right:0;bottom:calc(100% + 2px);transform:scale(.6);transform-origin:bottom right;opacity:0;pointer-events:none;white-space:nowrap;max-width:300px;padding:6px 11px;border:1.5px solid var(--line);border-radius:10px;box-shadow:var(--sh-pop);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;line-height:1.35;transition:opacity .15s,transform .2s var(--ease);z-index:7}
 .bubble::after{content:"";position:absolute;right:24px;top:100%;width:9px;height:9px;background:var(--surface);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:translateY(-5px) rotate(45deg)}
 .bubble.show{opacity:1;transform:scale(1)}
 .bubble.wrap{white-space:normal;width:240px}
-.zz{position:absolute;font-family:var(--font);font-weight:700;font-size:16px;color:var(--accent-text);pointer-events:none;animation:zz 2.4s linear forwards}
-@keyframes zz{from{opacity:0;transform:translate(0,0)}15%{opacity:.8}to{opacity:0;transform:translate(14px,-34px)}}
 .spark{position:absolute;width:6px;height:6px;pointer-events:none;animation:sp .7s ease-out forwards}
 @keyframes sp{to{opacity:0;transform:translate(var(--dx),var(--dy))}}
 
@@ -177,7 +169,7 @@ code.inl{font-family:var(--mono);font-size:.86em;padding:2px 6px;border-radius:6
 .artifact-code{flex:1;min-height:0;overflow:auto;margin:0;padding:16px 18px;background:var(--code-bg);color:#e3e7ea;font:400 12.5px/1.65 var(--mono);white-space:pre}
 .artifact-code .ln{display:inline-block;width:34px;color:#5d6770;user-select:none}
 
-/* gallery */
+/* modal sheet */
 .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(0,0,0,.55);padding:24px}
 .modal.open{display:grid}
 .sheet{width:min(1040px,100%);max-height:calc(100vh - 48px);overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface);box-shadow:var(--sh-pop)}
@@ -185,13 +177,6 @@ code.inl{font-family:var(--mono);font-size:.86em;padding:2px 6px;border-radius:6
 .sheet__head h2{margin:0;font-size:18px;font-weight:800;flex:1}
 .sheet__body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:18px}
 .sheet__body h3{margin:0;font-size:13px;font-weight:700;color:var(--ink-muted);letter-spacing:.04em;text-transform:uppercase}
-.poses{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-.pose{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border:1px solid var(--line-soft);border-radius:14px;background:var(--surface-2);font-size:12px;color:var(--ink-muted)}
-.pose canvas{width:80px;height:80px;image-rendering:pixelated}
-.pose.new{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-.act{height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-soft);font-size:13px;font-weight:600;cursor:pointer}
-.act:hover{border-color:var(--accent);color:var(--ink)}
 .legend{font-size:13px;color:var(--ink-muted);margin:0;line-height:1.6}
 
 .toggle{position:relative;width:36px;height:21px;border-radius:999px;border:0;background:var(--line);cursor:pointer;transition:background var(--dur);flex:none}
@@ -546,7 +531,6 @@ a.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding
   <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-pulse" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M6.5 12.5h2.5l1.5-3.5 3 7 1.5-3.5h2.5"/></symbol>
   <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
-  <symbol id="i-bird" viewBox="0 0 24 24"><path d="M6 9h4M10 6.5h6v3.5h-6zM10 10h6v6h-6zM11 16v3M15 16v3"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></symbol>
   <symbol id="i-chatb" viewBox="0 0 24 24"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H8.5z"/></symbol>
@@ -597,8 +581,6 @@ a.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding
       <div id="convList"></div>
     </div>
     <div class="nav__foot">
-      <button class="navitem" id="openGallery"><svg class="ic"><use href="#i-bird"/></svg><span class="navitem__text">Mascotte</span><kbd>G</kbd></button>
-      <div class="navitem" style="cursor:default"><span class="navitem__text" style="padding-left:31px">Mostra Omo Agent</span><button class="toggle" id="mascotToggle" role="switch" aria-checked="true" title="Mostra o nascondi Omo Agent"></button></div>
       <button class="navitem" id="themeBtn"><svg class="ic"><use id="themeIcon" href="#i-sun"/></svg><span class="navitem__text" id="themeText">Tema chiaro</span></button>
     </div>
   </aside>
@@ -630,10 +612,7 @@ a.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding
     <div class="dock">
       <div class="composer-chips" id="cchips"></div>
       <div class="composer-wrap" id="cwrap">
-        <div class="mascot" id="mascot" aria-label="Omo Agent, la mascotte. Cliccalo o trascinalo." role="img">
-          <div class="bubble" id="bubble"></div>
-          <canvas id="mcv" width="60" height="60"></canvas>
-        </div>
+        <div class="bubble" id="bubble"></div>
         <div class="composer">
           <span class="popwrap"><button class="btn-icon" id="plusBtn" title="Aggiungi"><svg class="ic"><use href="#i-plus"/></svg></button>
             <div class="pop pop--up" id="plusPop"><button data-k="attach"><svg class="ic ic--sm"><use href="#i-image"/></svg>Allega un'immagine</button><hr><button data-k="reason"><svg class="ic ic--sm"><use href="#i-bulb"/></svg>Ragionamento<small id="reasonText">Acceso</small></button></div></span>
@@ -729,7 +708,6 @@ a.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding
         <div class="card form" id="st-gen"><h2 class="h2">Generale</h2>
           <div class="grid2"><div class="field"><span>Lingua</span><select class="select" id="setLang" data-noi18n></select></div>
           <div class="field"><span>Aspetto</span><div class="seg" id="segTheme"><button data-t="dark">Scuro</button><button data-t="light">Chiaro</button></div></div></div>
-          <div class="row"><span style="font-size:13px;font-weight:700;color:var(--ink-soft)">Mostra Omo Agent sopra la barra dei messaggi</span><span class="spacer"></span><button class="toggle" id="mascotToggle2" role="switch" aria-checked="true"></button></div>
         </div>
         <div class="card form" id="st-agents"><h2 class="h2">Agenti</h2>
           <p class="sub" style="margin:0">Un clic apre l'agente in una nuova finestra, già collegato a omega con il modello della chat. Quelli spenti non sono installati su questa macchina.</p>
@@ -782,189 +760,27 @@ a.cite{display:inline-grid;place-items:center;min-width:17px;height:17px;padding
 </div>
 
 <div class="maptip" id="mapTip"></div>
-<div class="modal" id="gallery">
-  <div class="sheet">
-    <div class="sheet__head"><h2>Omo Agent, la mascotte</h2><button class="btn-icon" id="galleryClose" title="Chiudi"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div class="sheet__body">
-      <p class="legend">Le pose sono ridisegnate a pixel veri dal tuo foglio, con un'ala chiusa al posto delle braccia. Quelle con il bordo colorato sono nuove. I pulsanti fanno fare l'azione al Omo Agent vero, sopra la barra dei messaggi.</p>
-      <h3>Azioni</h3>
-      <div class="actions" id="actions"></div>
-      <h3>Pose</h3>
-      <div class="poses" id="poses"></div>
-      <h3>Quando lo fa da solo</h3>
-      <p class="legend">Quando aspetta sta seduto sul bordo della barra, a sinistra del pulsante di invio, e non copre mai il testo. Sbatte l'occhio, e ogni tanto dondola le zampe, si guarda intorno o muove l'ala. Quando invii legge il libro, mentre esegue un comando si appoggia al palo, mentre risponde sbatte le ali sul posto e alla fine esulta con un saltino. Se fermi la risposta si sdraia un attimo. Dopo un minuto e mezzo senza fare niente si addormenta. Non parla mai, tranne quando serve: se invii senza modello ti dice di sceglierlo. Il resto lo fa solo se lo tocchi tu: clic per una mossa, doppio clic per ballare, trascinalo e torna al suo posto. Se dà fastidio, "Mostra Omo Agent" nel menu lo spegne.</p>
-    </div>
-  </div>
-</div>
 
 
 
-<script type="text/plain" id="demoSrc"><!doctype html>
-<html><head><meta charset="utf-8"><title>Pixel hummingbird</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#0f1a24}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}</style></head>
-<body><canvas id="c"></canvas><script>
-const c=document.getElementById('c'),g=c.getContext('2d');
-const BIRD=["....MMM....","...MMMMM..L","....MMMM.LL","OOOOTTWTLL.","....TTTTTLL",".....TTTTLL","......TTLL.",".......TL..","........L.."];
-const COL={M:'#d75fd7',O:'#ff8700',T:'#00afaf',W:'#ffffff',L:'#5fd7d7'};
-let W,H,P,flowers=[],sparks=[];
-function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Math.max(4,Math.round(Math.min(W,H)/90));
-  flowers=[];const n=Math.max(5,Math.round(W/(P*22)));
-  for(let i=0;i<n;i++)flowers.push({x:(i+.5)*W/n+(Math.random()-.5)*P*6,h:P*(9+Math.random()*9),ph:Math.random()*6.3,
-    col:['#d75fd7','#ff8700','#ffd23f','#ff5f87','#87d7ff'][i%5]});}
-addEventListener('resize',size);size();
-function px(x,y,col,s=P){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),s,s);}
-const mix=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')})`;
-function sky(t){const k=(Math.sin(t/9000)+1)/2,a=g.createLinearGradient(0,0,0,H);
-  a.addColorStop(0,mix([126,200,240],[40,42,104],k));a.addColorStop(1,mix([253,236,206],[255,150,88],k));g.fillStyle=a;g.fillRect(0,0,W,H);
-  const sx=W*.78,sy=H*(.16+k*.34),r=4;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+1)px(sx+x*P,sy+y*P,mix([255,246,184],[255,122,61],k));}
-function ground(){const y0=H-P*6;for(let x=0;x<W;x+=P){px(x,y0,'#3a8a40');
-  for(let y=y0+P;y<H;y+=P)px(x,y,((x/P+y/P)%2)?'#276b31':'#2c7535',P);} }
-function flower(f,t){const base=H-P*6,sway=Math.sin(t/900+f.ph)*P*1.6;
-  for(let i=0;i<f.h;i+=P){const k=i/f.h;px(f.x+sway*k,base-i,'#3f9a46');}
-  const hx=f.x+sway,hy=base-f.h;[[0,-1],[1,0],[0,1],[-1,0]].forEach(([dx,dy])=>{px(hx+dx*P,hy+dy*P,f.col);px(hx+dx*P*2,hy+dy*P*2,f.col);});
-  px(hx,hy,'#ffe066');return{x:hx,y:hy};}
-function bird(x,y,t,flip){const fl=(Math.floor(t/45)%2)?-P:0;
-  for(let r=0;r<BIRD.length;r++)for(let q=0;q<BIRD[r].length;q++){const ch=BIRD[r][q];if(ch==='.')continue;
-    const cx=flip?(10-q):q;const wy=(ch==='L'&&r<4)?fl:0;px(x+cx*P,y+r*P+wy,COL[ch]);}}
-let last=0;
-function frame(t){sky(t);ground();const heads=flowers.map(f=>flower(f,t));
-  const i=Math.floor(t/2600)%heads.length,j=(i+1)%heads.length,k=Math.min(1,(t%2600)/1600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-  const a=heads[i],b=heads[j],bx=a.x+(b.x-a.x)*e+P*1,by=a.y+(b.y-a.y)*e-Math.sin(e*Math.PI)*P*10-P*2+Math.sin(t/160)*P*.6;
-  const flip=b.x>a.x;bird(bx-(flip?P*11:0),by-P*4,t,flip);
-  if(k>=1&&Math.random()<.25)sparks.push({x:b.x+(Math.random()-.5)*P*6,y:b.y-P*2,v:-.4-Math.random()*.6,l:1});
-  sparks=sparks.filter(s=>(s.l-=.015)>0);sparks.forEach(s=>{s.y+=s.v;g.globalAlpha=s.l;px(s.x,s.y,'#fff6b0',Math.max(2,P/2));g.globalAlpha=1;});
-  requestAnimationFrame(frame);}
-requestAnimationFrame(frame);
-<\/script></body></html></script>
 <script>
-const POSES={"stand":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....",".......TTTTTTTT.....","........TTTTTT......","........TT..TT......","........TT..TT......","......TTTT..TTTT...."],"flap1":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.LL..",".....MMMMMMMMMMLL...",".OOOOOOTTTTWWTTLL...",".OOOOOOTTTTWWTLL....",".......TTTTTTTLL....",".......TTTTTTLL.....",".......TTTTTTLL.....",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","........TTTTTT......","........TT..TT......","........TT..TT......","......TTTT..TTTT...."],"flap2":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.LLL.",".......TTTTTTLLLL...",".......TTTTTTLLLL...",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","........TTTTTT......","........TT..TT......","........TT..TT......","......TTTT..TTTT...."],"cheer":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.LL..",".....MMMMMMMMMMLL...",".OOOOOOTTTTWWTTLL...",".OOOOOOTTTTWWTLL....",".......TTTTTTTLL....",".......TTTTTTLL.....",".......TTTTTTLL.....",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","........TTTTTT......","........TT..TT......","........TT..TT......","......TTTT..TTTT...."],"dance1":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.LLL.",".......TTTTTTLLLL...",".......TTTTTTLLLL...",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","........TTTTTT.TT...","........TT...TTTT...","........TT..........","......TTTT.........."],"dance2":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.LL..",".....MMMMMMMMMMLL...",".OOOOOOTTTTWWTTLL...",".OOOOOOTTTTWWTLL....",".......TTTTTTTLL....",".......TTTTTTLL.....",".......TTTTTTLL.....",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","....TT..TTTTTT......","....TTTT....TT......","............TT......","............TTTT...."],"walk1":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....",".......TTTTTTTT.....","........TTTTTT......","........TT..TT......",".......TT....TT.....","....TTTTT....TTTT..."],"walk2":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....",".......TTTTTTTT.....","........TTTTTT......",".........TTTT.......",".........TTTT.......","........TTTTT......."],"skate":["....................","....................","....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.LLL.",".......TTTTTTLLLL...",".......TTTTTTLLLL...",".......TTTTTTTT.....","........TTTTTT......","..R....TT....TT...R.","...RRRRRRRRRRRRRRR..",".....YY.......YY...."],"sit":["....................","....................","........MMMMMMM.....","........MMMMMMM.....","......MMMMMMMMMM....","......MMMMMMMMMM....","......MMMMMMMMMM....",".OOOOOOOTTTTWWTT....",".OOOOOOOTTTTWWTT....","........TTTTTTTT....","........TTTTTTTT....",".......LTTTTTTTTL...","......LLTTTTTTTTLL..",".....LLLTTTTTTTTLL..","....LLLLTTTTTTTTLLL.","GGGLLLLLTTTGTTTTLLLG","........TTT.TTT.....","........TTT.TTT.....","........TTT.TTT.....",".......TTTT.TTT....."],"sit2":["....................","....................","........MMMMMMM.....","........MMMMMMM.....","......MMMMMMMMMM....","......MMMMMMMMMM....","......MMMMMMMMMM....",".OOOOOOOTTTTWWTT....",".OOOOOOOTTTTWWTT....","........TTTTTTTT....","........TTTTTTTT....",".......LTTTTTTTTL...","......LLTTTTTTTTLL..",".....LLLTTTTTTTTLL..","....LLLLTTTTTTTTLLL.","GGGLLLLLTTTGTTTTLLLG","........TTT.TTT.....","........TTT.TTT.....",".......TTT..TTT.....","......TTT...TTT....."],"lean":["....................","....................","....................","................G...",".......MMMMMM...G...",".......MMMMMM...G...",".....MMMMMMMMMM.G...",".....MMMMMMMMMM.G...",".OOOOOOTTTTWWTT.G...",".OOOOOOTTTTWWTT.G...",".......TTTTTTTT.G...",".......TTTTTTTT.G...",".......TTTTTTLLLG...",".......TTTTTTLLLG...",".......TTTTTTTT.G...",".......TTTTTTTT.G...","........TTTTTT..G...","........TT..TT..G...","..........TT....G...",".......TTTTTTT..G..."],"lie":["....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","......MMMMMM........","......MMMMMM......TT","....MMMMMMMMMML...TT","....MMMMMMMMMMLL.TT.","OOOOOOTTTTWWTTLLTTT.","OOOOOOTTTTWWTTTTTTTT","......TTTTTTTTTTTT..","......TTTTTTTTTTTT.."],"fly1":["....................","....................","....................",".......MMMMMM.......",".......MMMMMM....LL.",".....MMMMMMMMMM.LLL.",".....MMMMMMMMMMLL...",".OOOOOOTTTTWWTTLL...",".OOOOOOTTTTWWTLL....",".......TTTTTTTLL....",".......TTTTTTLL.....",".......TTTTTTLL.....",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....","........TTTTTT......",".........TT.TT......","....................","....................","...................."],"fly2":["....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTTT.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTTLL...",".......TTTTTTTTLL...","........TTTTTT..LL..",".........TT.TT...LL.","....................","....................","...................."],"read":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....",".......TTTTTTTT.....","........TTTTTT......","WGGGGW..TT..TT......","WWGGWW..TT..TT......","GGGGGGTTTT..TTTT...."],"crouch":["....................","....................","....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....","........TTTTTT......","........TT..TT......","......TTTT..TTTT...."],"peek":["....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT....."],"tap":["....................","....................","....................","....................",".......MMMMMM.......",".......MMMMMM.......",".....MMMMMMMMMM.....",".....MMMMMMMMMM.....",".OOOOOOTTTTWWTT.....",".OOOOOOTTTTWWTT.....",".......TTTTTTTT.....",".......TTTTTTLL.....",".......TTTTTTLLL....",".......TTTTTTLLL....",".......TTTTTTTLL....",".......TTTTTTTT.....","........TTTTTT......","........TT..TTTTT...","........TT..TT......","......TTTT.........."]};
-const NEW_POSES=new Set(['flap1','flap2','walk2','sit2','fly1','fly2','read','crouch','peek','tap']);
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const app=$('#app'),root=document.documentElement;
-const COL={D:'#00808f',M:'#d43fce',O:'#fd8c21',W:'#f6fcfc',T:'#00a8be',L:'#72daeb',R:'#6e1e3c',Y:'#f0a528',G:'#969696'};
-
-/* ------------------------------------------------ pose canvases */
-function blinkOf(rows){const g=rows.map(r=>[...r]);for(let y=1;y<g.length;y++)for(let x=0;x<g[y].length;x++)if(g[y][x]==='W'&&g[y-1][x]==='M')g[y][x]='T';return g.map(r=>r.join(''))}
-function draw(rows,S,skipG){const c=document.createElement('canvas');c.width=20*S;c.height=20*S;const g=c.getContext('2d');
-  rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='.'||(skipG&&ch==='G'))return;g.fillStyle=COL[ch];g.fillRect(x*S,y*S,S,S)}));return c}
-const PX=3,BOX=20*PX,CV={},CVB={};
-for(const k in POSES){const sk=k.startsWith('sit');CV[k]=draw(POSES[k],PX,sk);CVB[k]=draw(blinkOf(POSES[k]),PX,sk)}
-
-/* ------------------------------------------------ mascot state */
-const el=$('#mascot'),cv=$('#mcv'),cx=cv.getContext('2d'),bubble=$('#bubble'),cwrap=$('#cwrap');
-const M={x:0,y:0,face:-1,anim:{seq:['stand'],fps:1,t0:0},lift:0,blinkAt:0,lastFrame:null,mode:'idle',token:0,dragging:false,clip:false};
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function W(){return cwrap.clientWidth}
-function home(){return W()-BOX-30}
-function clampX(x){return Math.max(0,Math.min(W()-BOX,x))}
-M.x=home();
-function setAnim(seq,fps=6){M.anim={seq:Array.isArray(seq)?seq:[seq],fps,t0:performance.now()}}
-function curPose(now){const a=M.anim;const i=Math.max(0,Math.floor((now-a.t0)/1000*a.fps))%a.seq.length;return CV[a.seq[i]]?a.seq[i]:'stand'}
-const OFFS={sit:13,sit2:13,fly1:-2,fly2:-2};
-function render(now){
-  const p=curPose(now);
-  if(now>M.blinkAt+4200)M.blinkAt=now;
-  const blink=now-M.blinkAt<130&&M.mode!=='sleep';
-  const key=p+(blink?'*':'');
-  if(key!==M.lastFrame){cx.clearRect(0,0,BOX,BOX);cx.drawImage(blink?CVB[p]:CV[p],0,0);M.lastFrame=key}
-  if(!M.dragging){
-    const hov=(p==='fly1'||p==='fly2')?Math.sin(now/170)*1.5:0;
-    el.style.transform=`translate(${M.x}px,${(OFFS[p]||0)+M.y+M.lift+hov}px)`;
-    el.style.clipPath=M.clip?`inset(0 0 ${Math.max(0,M.y)}px 0)`:'none';
-  }
-  cv.style.transform=M.face>0?'scaleX(-1)':'none';
-  requestAnimationFrame(render);
-}
-requestAnimationFrame(render);
-
-/* ------------------------------------------------ action runner */
-class Cancel extends Error{}
-function begin(mode='busy'){M.token++;M.mode=mode;M.lift=0;M.y=0;M.clip=false;return M.token}
-function alive(t){if(t!==M.token)throw new Cancel()}
-const wait=(ms,t)=>new Promise(r=>setTimeout(r,ms)).then(()=>alive(t));
-function tween(ms,fn,t){return new Promise((res,rej)=>{const t0=performance.now();(function step(now){if(t!==M.token)return rej(new Cancel());
-  const k=Math.min(1,Math.max(0,(now-t0)/ms));fn(k);k<1?requestAnimationFrame(step):res()})(t0)})}
-async function moveTo(x,speed,t,seq=['walk1','walk2'],fps=7){x=clampX(x);const x0=M.x,d=x-x0;if(Math.abs(d)<3)return;M.face=d>0?1:-1;setAnim(seq,fps);
-  await tween(Math.abs(d)/speed*1000,k=>{M.x=x0+d*k},t)}
-async function hop(h,ms,t){await tween(ms,k=>{M.y=-Math.sin(k*Math.PI)*h},t);M.y=0}
+/* ------------------------------------------------ notices */
+const bubble=$('#bubble'),cwrap=$('#cwrap');
+let lastInput=performance.now();
 function say(text,ms=2600){bubble.textContent=text;bubble.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>bubble.classList.remove('show'),ms)}
 function hush(){bubble.classList.remove('show')}
-function idle(){M.token++;M.mode='idle';M.lift=0;M.y=0;M.clip=false;M.face=-1;setAnim('sit');M.nextIdle=performance.now()+20000+Math.random()*20000}
-async function run(fn,mode){if(!shown)return;const sat=M.mode==='idle'&&fn!==A.look&&fn!==A.swing;const t=begin(mode);try{if(sat&&mode!=='sleep'&&mode!=='drag'){setAnim('crouch');await wait(90,t)}await fn(t);if(t===M.token)idle()}catch(e){if(!(e instanceof Cancel))console.error(e)}}
-async function backHome(t){if(Math.abs(M.x-home())>3)await moveTo(home(),90,t);M.face=-1}
-
-const A={
-  flap:t=>(async()=>{setAnim(['flap1','stand'],5);await wait(1200,t)})(),
-  jump:t=>(async()=>{setAnim('crouch');await wait(110,t);setAnim('flap1');await hop(18,340,t);setAnim('crouch');await wait(90,t)})(),
-  cheer:t=>(async()=>{setAnim(['flap1','flap2'],8);await hop(10,280,t);await hop(7,240,t)})(),
-  dance:t=>(async()=>{const seq=['dance1','flap2','dance2','flap1'];for(let i=0;i<8;i++){setAnim(seq[i%4]);M.face=i%2?1:-1;await hop(i%4===3?8:4,280,t)}M.face=-1})(),
-  skate:t=>(async()=>{const x0=M.x;await moveTo(Math.max(0,x0-160),220,t,['skate'],1);await wait(200,t);await moveTo(x0,220,t,['skate'],1);M.face=-1})(),
-  fly:t=>(async()=>{setAnim(['fly1','fly2'],14);await tween(300,k=>{M.lift=-14*k},t);await wait(1200,t);await tween(260,k=>{M.lift=-14*(1-k)},t)})(),
-  look:t=>(async()=>{setAnim('sit');M.face=1;await wait(900,t);M.face=-1;await wait(300,t)})(),
-  swing:t=>(async()=>{setAnim(['sit','sit2'],3);await wait(2400,t)})(),
-  sit:t=>(async()=>{setAnim('sit');await wait(4000,t)})(),
-  lean:t=>(async()=>{setAnim('lean');await wait(3000,t)})(),
-  read:t=>(async()=>{setAnim('read');await wait(3000,t)})(),
-  tap:t=>(async()=>{setAnim(['stand','tap'],4);await wait(1600,t)})(),
-  walk:t=>(async()=>{await moveTo(M.x-80,60,t);await wait(400,t);await backHome(t)})(),
-  hide:t=>(async()=>{M.clip=true;setAnim('stand');await tween(300,k=>{M.y=k*BOX},t);await wait(900,t);await tween(260,k=>{M.y=BOX-k*BOX*.45},t);await wait(800,t);await tween(220,k=>{M.y=BOX*.55*(1-k)},t);M.clip=false})(),
-  sleep:t=>(async()=>{M.mode='sleep';hush();setAnim('lie');for(;;){zz();await wait(1800,t)}})(),
-};
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
-function zz(){const z=document.createElement('span');z.className='zz';z.textContent='z';z.style.left=(M.x+BOX-14)+'px';z.style.bottom=(BOX*.55)+'px';cwrap.appendChild(z);setTimeout(()=>z.remove(),2500)}
-function act(name){run(A[name],name==='sleep'?'sleep':'busy')}
-
-/* idle: rare and small, never across the bar by himself */
-let lastInput=performance.now();
-setInterval(()=>{if(!shown||calm)return;const now=performance.now();
-  if(M.mode==='idle'&&now-lastInput>90000){act('sleep');return}
-  if(M.mode==='idle'&&now>M.nextIdle&&!M.dragging)act(pick(['swing','swing','look','flap']))
-},1000);
-function wake(){lastInput=performance.now();if(M.mode==='sleep')run(t=>A.jump(t))}
-addEventListener('pointermove',wake,{passive:true});
-addEventListener('keydown',wake);
-
-/* clicks, double clicks and drag (only when the user asks for it) */
-let down=null,clickTimer=null;
-el.addEventListener('pointerdown',e=>{e.preventDefault();const r=el.getBoundingClientRect();down={x:e.clientX,y:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top};el.setPointerCapture(e.pointerId)});
-el.addEventListener('pointermove',e=>{if(!down)return;
-  if(!M.dragging&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){M.dragging=true;begin('drag');el.classList.add('dragging');setAnim(['fly1','fly2'],14)}
-  if(M.dragging){const w=cwrap.getBoundingClientRect();const bx=e.clientX-w.left-down.ox,by=e.clientY-w.top-down.oy+BOX-1;
-    el.style.transform=`translate(${bx}px,${by}px)`;el.style.clipPath='none';if(e.movementX)M.face=e.movementX>0?1:-1;M._dx=bx;M._dy=by}});
-el.addEventListener('pointerup',e=>{const wasDrag=M.dragging;const d=down;down=null;
-  if(wasDrag){M.dragging=false;el.classList.remove('dragging');const sx=M._dx,sy=M._dy;
-    run(async t=>{M.x=sx;M.y=sy;setAnim(['fly1','fly2'],14);const tx=home();M.face=tx>sx?1:-1;
-      await tween(650,k=>{const e2=1-Math.pow(1-k,3);M.x=sx+(tx-sx)*e2;M.y=sy*(1-e2)},t);M.y=0;M.face=-1;setAnim('crouch');await wait(120,t)});return}
-  if(!d)return;
-  if(clickTimer){clearTimeout(clickTimer);clickTimer=null;act('dance');return}
-  clickTimer=setTimeout(()=>{clickTimer=null;act(pick(['flap','jump','cheer','skate','fly','hide']))},230)});
-
-/* show or hide him */
-let shown=true;try{shown=localStorage.getItem('colibri.mascot.shown')!=='0'}catch(e){}
-function setShown(v){shown=v;el.hidden=!v;$('#mascotToggle').setAttribute('aria-checked',String(v));const t2=document.getElementById('mascotToggle2');if(t2)t2.setAttribute('aria-checked',String(v));try{localStorage.setItem('colibri.mascot.shown',v?'1':'0')}catch(e){};if(v)idle()}
 
 /* ------------------------------------------------ theme, nav */
 function setTheme(t){root.dataset.theme=t;$('#themeIcon').setAttribute('href',t==='dark'?'#i-sun':'#i-moon');$('#themeText').textContent=t==='dark'?'Tema chiaro':'Tema scuro';try{localStorage.setItem('colibri.mascot.theme',t)}catch(e){}}
 setTheme(root.dataset.theme||'dark');
 $('#themeBtn').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
-function navToggle(){app.dataset.nav=app.dataset.nav==='open'?'closed':'open';setTimeout(()=>{if(M.mode==='idle')M.x=home();else M.x=clampX(M.x)},260)}
+function navToggle(){app.dataset.nav=app.dataset.nav==='open'?'closed':'open'}
 $('#navToggle').onclick=navToggle;$('#navClose').onclick=navToggle;
 
-/* ------------------------------------------------ gallery */
-const ACTS=[['Sbatte l\'ala','flap'],['Salta','jump'],['Esulta','cheer'],['Balla','dance'],['Skate','skate'],['Vola','fly'],['Si guarda intorno','look'],['Dondola le zampe','swing'],['Si appoggia','lean'],['Legge','read'],['Batte il piede','tap'],['Cammina','walk'],['Si nasconde','hide'],['Dorme','sleep']];
-$('#actions').innerHTML=ACTS.map(([l,k])=>`<button class="act" data-a="${k}">${l}</button>`).join('');
-$('#actions').onclick=e=>{const b=e.target.closest('.act');if(b){closeGallery();setTimeout(()=>act(b.dataset.a),150)}};
-const NAMES={stand:'In piedi',flap1:'Ala alzata',flap2:'Ala aperta',cheer:'Esulta',dance1:'Ballo 1',dance2:'Ballo 2',walk1:'Cammina 1',walk2:'Cammina 2',skate:'Skate',sit:'Seduto',sit2:'Dondola',lean:'Appoggiato',lie:'Sdraiato',fly1:'Vola 1',fly2:'Vola 2',read:'Legge',crouch:'Accovacciato',peek:'Sbircia',tap:'Batte il piede'};
-const posesEl=$('#poses');
-for(const k in POSES){const d=document.createElement('div');d.className='pose'+(NEW_POSES.has(k)?' new':'');const c=draw(k==='blink'?blinkOf(POSES.stand):POSES[k],4,false);d.appendChild(c);d.insertAdjacentHTML('beforeend',`<span>${NAMES[k]||k}</span>`);posesEl.appendChild(d)}
-function openGallery(){$('#gallery').classList.add('open')}
-function closeGallery(){$('#gallery').classList.remove('open')}
-$('#openGallery').onclick=openGallery;$('#galleryClose').onclick=closeGallery;
-$('#gallery').addEventListener('click',e=>{if(e.target.id==='gallery')closeGallery()});
-
-
-addEventListener('resize',()=>{M.x=M.mode==='idle'?home():clampX(M.x)});
 /* ================================================= settings and API */
 const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
@@ -1121,7 +937,7 @@ function renderModelMenus(){menu.innerHTML=menuHTML();menu2.innerHTML=menuHTML()
   $('#pickerText').textContent=model?pretty(model):(online?'Scegli modello':'Motore non raggiungibile');$('#chipModelName').textContent=model?pretty(model):'Nessun modello';
   if(typeof renderAgents==='function'&&document.getElementById('agentsGrid'))try{renderAgents()}catch(e){}
   const sel=$('#setModel');if(sel)sel.innerHTML=MODELS.map(m=>`<option value="${esc(m.id)}" ${m.id===model?'selected':''}>${esc(pretty(m.id))}</option>`).join('')||'<option>nessun modello</option>'}
-function chooseModel(id,quiet){model=id;ST.model=id;saveST();renderPlus();menu.classList.remove('open');menu2.classList.remove('open');app.classList.remove('menu-open');renderModelMenus();if(!quiet){run(t=>A.flap(t));ta.focus()}}
+function chooseModel(id,quiet){model=id;ST.model=id;saveST();renderPlus();menu.classList.remove('open');menu2.classList.remove('open');app.classList.remove('menu-open');renderModelMenus();if(!quiet){ta.focus()}}
 [menu,menu2].forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('.menu__item');if(!b)return;
   if(b.dataset.switch!==undefined){if(b.disabled)return;menu.classList.remove('open');menu2.classList.remove('open');app.classList.remove('menu-open');switchModel(b.dataset.switch,b.dataset.name);return}
   chooseModel(b.dataset.id)}));
@@ -1141,7 +957,7 @@ function setView(v){let sec=null;if(!document.getElementById('view-'+v)){const e
   $('#topTitle').textContent=v==='chat'?(cur?.title||'Nuova chat'):VIEW_TITLES[v];
   if(v!=='chat')app.dataset.preview='closed';
   if(v==='monitor')pollMonitor();if(v==='map')LM.full();if(v==='models'){loadModels();pollJobs()}
-  if(v==='chat'){fit();setTimeout(()=>{M.x=home()},30)}
+  if(v==='chat'){fit()}
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   if(sec)requestAnimationFrame(()=>stGo(sec,false));else if(v==='settings')requestAnimationFrame(stSpy)}
 /* Settings' side list scrolls its own page to a section and marks where the reader is; it never changes the page */
@@ -1177,7 +993,7 @@ function renderConvList(){const q=($('#navSearch').value||'').toLowerCase();let 
 $('#convList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(busy)return;CONVS=CONVS.filter(c=>c.id!==d.dataset.del);saveConvs();if(cur&&cur.id===d.dataset.del)newConv();renderConvList();return}
   const s=e.target.closest('.navsession');if(!s||busy)return;const c=CONVS.find(x=>x.id===s.dataset.id);if(!c)return;cur=c;setView('chat');app.dataset.preview='closed';renderThread();renderConvList();$('#topTitle').textContent=c.title});
 $('#navSearch').addEventListener('input',renderConvList);
-$('#newChat').onclick=()=>{if(busy)return;setView('chat');chips.innerHTML='';pending=[];pdocs=[];dchips.innerHTML='';newConv();act('flap')};
+$('#newChat').onclick=()=>{if(busy)return;setView('chat');chips.innerHTML='';pending=[];pdocs=[];dchips.innerHTML='';newConv()};
 
 /* ================================================= math: LaTeX to MathML, drawn by the browser itself
    Models write math as LaTeX. Each formula is cut out of the text before the markdown escapes it,
@@ -1662,7 +1478,7 @@ function renderPlus(){const mode=pictureMode();
   tl.firstChild.textContent=TOR&&TOR.ok?`Tor pronto (${TOR.kind==='browser'?'Tor Browser':'servizio tor'}, porta ${TOR.port})`:needTor?'Tor non attivo: Onion e Both ne hanno bisogno':'Tor non attivo (serve per Onion e Both)';
   $('#torInstall').hidden=!!(TOR&&TOR.ok)||!(TOR&&TOR.can_install)}
 $('#plusPop [data-k=reason]').insertAdjacentHTML('beforebegin','<button data-k="web"><svg class="ic ic--sm"><use href="#i-search"/></svg>Ricerca web<small id="webText">Spento</small></button><div class="webmodes" id="webModes" role="group" aria-label="Rete di ricerca" hidden><button data-wm="web" aria-pressed="false">Web</button><button data-wm="onion" aria-pressed="false">Onion</button><button data-wm="both" aria-pressed="false">Both</button></div><div class="torline" id="torLine" hidden><span></span><button id="torInstall" hidden>Installa Tor</button></div>');
-/* under the box, left of the send hint: the composer's top edge is the mascot's */
+/* under the box, left of the send hint */
 $('#hintText').insertAdjacentHTML('beforebegin','<button class="webchip" id="webChip" hidden title="La ricerca web è accesa: clic per spegnerla"><svg class="ic ic--xs"><use href="#i-search"/></svg>Ricerca web<span id="webChipMode"></span><svg class="ic ic--xs webchip__x"><use href="#i-x"/></svg></button><span class="spacer"></span>');
 $('#webChip').onclick=()=>{ST.web=false;saveST();renderPlus()};
 function readPicture(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>res(r.result);r.readAsDataURL(file)})}
@@ -1726,7 +1542,7 @@ $('#torInstall').onclick=async e=>{e.stopPropagation();const b=e.currentTarget,s
 function fit(){send.classList.toggle('ready',!busy&&(ta.value.trim().length>0||pending.length>0||pdocs.some(d=>d.ready)));
   if(!ta.getClientRects().length){ta.style.height='';return}
   ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,200)+'px'}
-ta.addEventListener('input',()=>{fit();lastInput=performance.now();if(!busy&&M.mode==='idle')M.face=-1});
+ta.addEventListener('input',()=>{fit();lastInput=performance.now()});
 function setPill(s,text){$('#pill').dataset.s=s;$('#pillText').textContent=text}
 /* a user turn with documents: their text first, each with its name, then what the user wrote */
 function msgText(m){if(!m.docs||!m.docs.length)return m.content||'';
@@ -1739,9 +1555,9 @@ async function submit(){let v=ta.value.trim();if((!v&&!pending.length&&!pdocs.le
   const docs=pdocs.map(d=>({name:d.name,pages:d.pages,text:d.text})),docImgs=readsImages()?pdocs.flatMap(d=>d.images):[];
   if(docs.length&&!v)v=tr('Leggi il documento e dimmi di cosa parla.');
   const um={role:'user',content:v,images:pending.concat(docImgs)};if(docs.length)um.docs=docs;
-  if(pending.length&&!pictureMode()){pending=[];chips.innerHTML='';fit();run(async t=>{setAnim('stand');say('Questo modello non legge immagini.',2600);await wait(2400,t)});return}
-  if(!online){run(async t=>{setAnim('stand');say('Il motore non risponde: guarda in Impostazioni.',3200);await wait(2600,t)});return}
-  if(!model){run(async t=>{M.face=-1;setAnim('stand');say('Prima scegli un modello qui sopra.',3000);await wait(2600,t)});$('#pickerBtn').classList.remove('nudge');void $('#pickerBtn').offsetWidth;$('#pickerBtn').classList.add('nudge');return}
+  if(pending.length&&!pictureMode()){pending=[];chips.innerHTML='';fit();say('Questo modello non legge immagini.',2600);return}
+  if(!online){say('Il motore non risponde: guarda in Impostazioni.',3200);return}
+  if(!model){say('Prima scegli un modello qui sopra.',3000);$('#pickerBtn').classList.remove('nudge');void $('#pickerBtn').offsetWidth;$('#pickerBtn').classList.add('nudge');return}
   if(!cur)newConv();
   if(!CONVS.includes(cur)){const tt=docs.length?docs[0].name:(v||'Immagine');cur.title=tt.length>42?tt.slice(0,40)+'...':tt;cur.t=Date.now();CONVS.unshift(cur)}
   cur.messages.push(um);pending=[];chips.innerHTML='';pdocs=[];dchips.innerHTML='';ta.value='';fit();
@@ -1769,7 +1585,7 @@ async function generate(cont){
   delete a.finish;delete a.error;renderThread();const node=thread.lastElementChild;
   send.classList.add('stop');$('#sendIcon').setAttribute('href','#i-stop');$('#hintText').textContent='Esc per fermare';
   const scroll=()=>{if(stick)stage.scrollTop=stage.scrollHeight;updateJump()};toBottom();
-  phase='reading';setPill('reading','Legge il prompt');const t=begin('work');setAnim('read');LM.begin();
+  phase='reading';setPill('reading','Legge il prompt');LM.begin();
   const lv=liveView(node,a);let raf=0;const paint=()=>{raf=0;lv.update();scroll()};const repaint=()=>{if(!raf)raf=requestAnimationFrame(paint)};paint();
   const t0=performance.now();let tFirst=0,finish=null,usage=null,gotContent=false,gotReason=false,nTok=0;
   const liveMeta=()=>{const now=performance.now(),el=tFirst?(now-tFirst)/1000:0,tps=el>.5&&nTok>1?(nTok-1)/el:0;
@@ -1810,8 +1626,8 @@ async function generate(cont){
         if(ev.compaction)a.compaction=ev.compaction;if(ev.usage)usage=ev.usage;
         const ch=ev.choices&&ev.choices[0];if(!ch)continue;const dl=ch.delta||{};
         if(dl.tool_calls)for(const tc of dl.tool_calls){const i=tc.index??calls.length,c=calls[i]||(calls[i]={id:'',name:'',args:''});if(tc.id)c.id=tc.id;if(tc.function?.name)c.name+=tc.function.name;if(tc.function?.arguments)c.args+=tc.function.arguments}
-        if(dl.reasoning_content){if(!tFirst)tFirst=performance.now();nTok++;roundReason+=dl.reasoning_content;a.reasoning=(a.reasoning||'')+dl.reasoning_content;if(!gotReason){gotReason=true;phase='gen';setPill('tool','Ragiona');if(M.token===t)setAnim('lean')}repaint()}
-        if(dl.content){if(!tFirst)tFirst=performance.now();nTok++;roundText+=dl.content;a.content+=dl.content;if(!gotContent){gotContent=true;phase='gen';setPill('gen','Scrive');if(M.token===t){setAnim(['fly1','fly2'],14);tween(300,k=>{M.lift=-8*k},t).catch(()=>{})}}repaint()}
+        if(dl.reasoning_content){if(!tFirst)tFirst=performance.now();nTok++;roundReason+=dl.reasoning_content;a.reasoning=(a.reasoning||'')+dl.reasoning_content;if(!gotReason){gotReason=true;phase='gen';setPill('tool','Ragiona')}repaint()}
+        if(dl.content){if(!tFirst)tFirst=performance.now();nTok++;roundText+=dl.content;a.content+=dl.content;if(!gotContent){gotContent=true;phase='gen';setPill('gen','Scrive')}repaint()}
         if(ch.finish_reason)finish=ch.finish_reason}
       if(ended||done)break}
     if(ended)rd.cancel().catch(()=>{});
@@ -1820,7 +1636,7 @@ async function generate(cont){
     if(!(useTools&&live.length)||round>=WEB_ROUNDS+1)break;
     /* the round as the model wrote it (so the server's saved state still matches), then the results */
     msgs.push({role:'assistant',content:roundText,...(roundReason.trim()?{reasoning_content:roundReason}:{}),tool_calls:live.map((c,i)=>({id:c.id||`call_${round}_${i}`,type:'function',function:{name:c.name,arguments:c.args||'{}'}}))});
-    phase='tool';setPill('tool','Cerca sul web');if(M.token===t)setAnim('read');
+    phase='tool';setPill('tool','Cerca sul web');
     for(const [i,c] of live.entries()){const res=round<WEB_ROUNDS?await runWebTool(c,a,ctl.signal):'Search limit reached for this answer: answer now with what you found, citing the sources.';repaint();msgs.push({role:'tool',tool_call_id:c.id||`call_${round}_${i}`,name:c.name,content:res})}
     if(a.content&&!a.content.endsWith('\n'))a.content+='\n\n';
     phase='reading';setPill('reading','Legge i risultati');repaint()}
@@ -1835,15 +1651,14 @@ async function generate(cont){
   if(raf)cancelAnimationFrame(raf);busy=false;phase=a.finish==='error'?'error':'idle';abortCtl=null;LM.end();
   saveConvs();renderThread();renderConvList();if(stick)toBottom();else updateJump();
   send.classList.remove('stop');$('#sendIcon').setAttribute('href','#i-up');$('#hintText').textContent='Invio per inviare · Shift+Invio per andare a capo';fit();
-  if(a.finish==='error'){setPill('idle','Errore');run(async t2=>{setAnim('lie');say('Qualcosa non va: guarda il messaggio.',2600);await wait(2600,t2)})}
-  else if(a.finish==='aborted'){setPill('idle','Fermato');run(async t2=>{setAnim('lie');await wait(1800,t2)})}
-  else{setPill('idle','Pronto');run(t2=>A.cheer(t2))}
+  if(a.finish==='error'){setPill('idle','Errore');say('Qualcosa non va: guarda il messaggio.',2600)}
+  else if(a.finish==='aborted'){setPill('idle','Fermato')}
+  else{setPill('idle','Pronto')}
   if(app.dataset.view==='monitor')pollMonitor()}
 function stop(){if(busy){stopFlag=true;abortCtl&&abortCtl.abort()}}
 send.onclick=()=>{if(busy)stop();else submit()};
 ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit()}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){stop();closeGallery()}
-  if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey)openGallery()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){stop()}});
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('#exportPop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;$('#exportPop').classList.remove('open');const msgs=cur.messages.map(m=>({role:m.role,content:m.content,...(m.reasoning?{reasoning:m.reasoning}:{})}));
   if(b.dataset.export==='md')download('conversazione.md',`# ${cur.title}\n\n`+msgs.map(m=>`**${m.role==='user'?'Tu':'Omo Agent'}**\n\n${m.content}`).join('\n\n---\n\n'),'text/markdown');
@@ -1855,11 +1670,11 @@ const frame=$('#frame');
 function openPanel(mode,html){if(html!=null){panelHTML=html;frame.srcdoc=html;$('#codeView').innerHTML=esc(html).split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${l}`).join('\n')}
   panelMode=mode;app.dataset.preview='open';$$('.ptab').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.ptab===mode)));
   frame.hidden=mode!=='preview';$('#codeView').hidden=mode!=='code';$('#panelMap').hidden=mode!=='experts';$('#ptabPrev').hidden=!panelHTML;$('#ptabCode').hidden=!panelHTML;
-  if(mode==='experts')LM.full();setTimeout(()=>{M.x=M.mode==='idle'?home():clampX(M.x)},260)}
+  if(mode==='experts')LM.full()}
 $$('.ptab').forEach(b=>b.onclick=()=>openPanel(b.dataset.ptab));
 $('#reloadBtn').onclick=()=>{if(panelHTML)frame.srcdoc=panelHTML};
 $('#fullBtn').onclick=()=>{const c=document.querySelector('.artifact-content');if(c.requestFullscreen)c.requestFullscreen()};
-$('#closePreview').onclick=()=>{app.dataset.preview='closed';panelMode='preview';setTimeout(()=>{M.x=home()},260)};
+$('#closePreview').onclick=()=>{app.dataset.preview='closed';panelMode='preview'};
 $('#mapBtn').onclick=()=>{if(app.dataset.preview==='open'&&panelMode==='experts'){app.dataset.preview='closed';panelMode='preview'}else openPanel('experts')};
 
 /* ================================================= live expert map */
@@ -2172,12 +1987,10 @@ loadAgents();
   sl.onchange=e=>setLang(e.target.value)}
 I18N_RENDER.push(()=>{for(const f of [renderSettings,renderAgents,renderConvList,renderSystem,renderConn,renderModelMenus,renderModelsPage,renderPlus,renderMonitor,renderProfiling]){try{f()}catch(e){}}});
 $('#probeBtn').onclick=async()=>{const s=$('#probeStatus');s.lastChild.textContent='Sondo...';await refresh()};
-$('#mascotToggle2').onclick=()=>setShown(!shown);
 
 /* ================================================= start */
 newConv();renderConvList();renderSettings();renderModelMenus();refresh().then(()=>LM.full());
 
-$('#mascotToggle').onclick=()=>setShown(!shown);setShown(shown);
 setView(location.hash.slice(1)||'chat');
 })();
 </script>

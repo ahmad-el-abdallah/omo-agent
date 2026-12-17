@@ -1,4 +1,4 @@
-/* The chat page's mascot (ui/index.html, const POSES), its poses as they are: 20 x 20 pixels.
+/* The terminal mascot (c/tools/mascot_poses.json), its poses as they are: 20 x 20 pixels.
    Written by tools/make_tui_mascot.py; do not edit by hand. A letter is a colour (MPAL in
    tui.c), '.' is empty. */
 enum { P_STAND, P_FLAP1, P_FLAP2, P_CHEER, P_DANCE1, P_DANCE2, P_WALK1, P_WALK2, P_SKATE, P_SIT, P_SIT2, P_LEAN, P_LIE, P_FLY1, P_FLY2, P_READ, P_CROUCH, P_PEEK, P_TAP, P_COUNT };

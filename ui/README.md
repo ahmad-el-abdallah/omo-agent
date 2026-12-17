@@ -68,7 +68,6 @@ passes on). That gives anyone who can reach the port those routes, with no key.
   with reasoning on. Results from a SearXNG instance when `--searx URL` or `OMEGA_SEARX`
   names one, else DuckDuckGo's plain HTML results (no key), its lite page where the first
   answers with its bot check; the pages' readable text only, at public addresses only.
-- **Mascot**: the hummingbird follows the turn (reading, reasoning, writing, done, stopped).
 
 - **Models**: what fits the machine the gateway runs on and how fast it would go, each model
   three ways (all in RAM, with the GPU, the experts streamed from the SSD); the models on its
