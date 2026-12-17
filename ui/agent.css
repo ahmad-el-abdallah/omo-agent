@@ -350,7 +350,7 @@ textarea.ag-skill-input{resize:vertical;min-height:54px;font:inherit;line-height
 .ag-side-select:hover:not(:disabled){background:var(--surface-2)}
 .ag-side-select.on{background:var(--accent-tint);color:var(--accent-text)}
 .ag-sel-box{display:grid;place-items:center;width:18px;height:18px;flex:none;border:1.5px solid var(--line);border-radius:5px;color:transparent;background:var(--surface);transition:background 120ms,border-color 120ms}
-.ag-sel-box.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.ag-sel-box.is-on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ag-sess.is-selected{background:var(--accent-tint)}
 .ag-side.is-selecting .ag-sess{padding-left:8px}
 .ag-group-head{display:flex;align-items:center;gap:7px;margin-top:8px;padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--ink-muted);font-size:12px;font-weight:700;letter-spacing:.03em;outline:none}
