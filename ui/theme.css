@@ -43,7 +43,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .msgdoc{background:var(--g
 html[data-theme="dark"] .msg-user{background:var(--accent-grad);border-color:transparent;color:var(--accent-ink)}
 html[data-theme="dark"] .send.ready,html[data-theme="dark"] .send.stop{background:var(--accent-grad);color:var(--accent-ink)}
 html[data-theme="dark"] .progress{background:var(--glass);border-color:var(--glass-line)}
-html[data-theme="dark"] .progress>i:not([data-tone]),html[data-theme="dark"] .progress:not([data-tone])>i{background:var(--accent-grad)}
+html[data-theme="dark"] .progress:not([data-tone])>i{background:var(--accent-grad)}
 html[data-theme="dark"] .rail{border-right-color:var(--glass-line)}
 html[data-theme="dark"] .railbtn[aria-current="page"]{background:var(--glass);color:var(--accent-text)}
 html[data-theme="dark"] .railbtn[aria-current="page"]::before{background:var(--accent-grad)}
