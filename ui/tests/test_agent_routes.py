@@ -157,7 +157,9 @@ class StaticTests(Base):
         ui = os.path.join(HERE, "..")
         agent_js = open(os.path.join(ui, "agent.js"), "rb").read().decode()
         agent_css = open(os.path.join(ui, "agent.css"), "rb").read().decode()
+        theme_css = open(os.path.join(ui, "theme.css"), "rb").read().decode()
         index = open(os.path.join(ui, "index.html"), "rb").read().decode()
+        self.assertEqual(self.raw("GET", "/theme.css", token=False)[2], theme_css)
         self.assertEqual(self.raw("GET", "/agent.js", token=False)[2], agent_js)
         self.assertEqual(self.raw("GET", "/agent.css", token=False)[2], agent_css)
         # a marker file OUTSIDE ui/, at known depths below it, to see whether any request can reach a file
@@ -179,7 +181,7 @@ class StaticTests(Base):
             text = body if isinstance(body, str) else json.dumps(body)
             self.assertNotIn(marker, text, path)
             if st == 200:                                                                         # only ever exactly one of the three known files
-                self.assertIn(text, (agent_js, agent_css, index), path)
+                self.assertIn(text, (agent_js, agent_css, theme_css, index), path)
             else:
                 self.assertNotIn("root:x:", text, path)                                          # (an /etc/passwd line)
             self.assertNotEqual(st, 500, path)

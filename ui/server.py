@@ -208,7 +208,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urllib.parse.urlparse(self.path).path
         name = "index.html" if path in ("/", "/index.html") else None
         kinds = {"/agent.js": ("agent.js", "application/javascript; charset=utf-8"),
-                 "/agent.css": ("agent.css", "text/css; charset=utf-8")}
+                 "/agent.css": ("agent.css", "text/css; charset=utf-8"),
+                 "/theme.css": ("theme.css", "text/css; charset=utf-8")}
         ctype = "text/html; charset=utf-8"
         if path in kinds:
             name, ctype = kinds[path]

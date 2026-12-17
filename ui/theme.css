@@ -1,0 +1,40 @@
+/* Omega theme tokens: the single source of colours. Loaded before the page style; agent.css reads the same names. */
+:root{
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Cascadia Code","SF Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);--dur:160ms;
+  --nav-w:272px;--rail:62px;
+}
+[data-theme="dark"]{
+  --bg:#0b0e17;--surface:#121726;--surface-2:#1a2033;--surface-3:#232a42;--line:#2b3454;--line-soft:#1d2440;
+  --ink:#e8eefc;--ink-soft:#c4cde6;--ink-muted:#9aa6c4;--icon:#c4cde6;
+  --accent:#7cf5e0;--accent-hover:#a3f8ea;--accent-ink:#07131a;--accent-tint:rgba(124,245,224,.13);--accent-text:#7cf5e0;
+  --accent-grad:linear-gradient(135deg,#7cf5e0,#8b7bff);
+  --glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.11);
+  --plum:#e07ae0;--plum-tint:rgba(224,122,224,.14);--plum-text:#eaa0ea;
+  --info:#3aa9ff;--info-tint:rgba(58,169,255,.12);--info-text:#7cc4ff;
+  --warn-tint:rgba(245,181,61,.12);--warn-text:#f8c96a;
+  --add:#4ad08a;--del:#ff7a88;
+  --code-bg:#080a12;
+  --sh-pop:0 16px 48px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.4);
+  --sh-bar:0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f7f7f6;--surface:#ffffff;--surface-2:#f1f1ef;--surface-3:#e9e9e6;--line:#dcdcd8;--line-soft:#ececea;
+  --ink:#1b1b1b;--ink-soft:#333333;--ink-muted:#6e6e6e;--icon:#333333;
+  --accent:#0a8c8c;--accent-hover:#077171;--accent-ink:#ffffff;--accent-tint:#e2f5f5;--accent-text:#067070;
+  --plum:#b440b4;--plum-tint:#f8e8f8;--plum-text:#8e2a8e;
+  --info:#0f8ff0;--info-tint:#e6f3ff;--info-text:#0666bd;
+  --warn-tint:#fff6e0;--warn-text:#8a5a00;
+  --add:#108a4a;--del:#c42a3a;
+  --code-bg:#15191d;
+  --sh-pop:0 10px 40px rgba(15,23,42,.12),0 1px 3px rgba(15,23,42,.06);
+  --sh-bar:0 10px 26px rgba(0,0,0,.06);
+  --accent-grad:linear-gradient(135deg,#0a8c8c,#5b4bd8);
+  --glass:var(--surface);--glass-line:var(--line);
+  color-scheme:light;
+}
+/* glass without backdrop-filter: flat translucent fills over a two-gradient background (cheap in WebKit) */
+[data-theme="dark"] body{background:radial-gradient(900px 600px at 0% 0%,rgba(139,123,255,.16),transparent 70%),radial-gradient(800px 600px at 100% 100%,rgba(124,245,224,.10),transparent 70%),var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

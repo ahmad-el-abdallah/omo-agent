@@ -550,7 +550,7 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(self.req("POST", "/agent/approve", {"approval_id": "nope", "decision": "allow"})[0], 404)
 
     def test_static_files_are_served_and_unknown_paths_404(self):
-        for path, kind in (("/agent.js", "javascript"), ("/agent.css", "css")):
+        for path, kind in (("/agent.js", "javascript"), ("/agent.css", "css"), ("/theme.css", "css")):
             c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=15)
             c.request("GET", path)
             r = c.getresponse()
