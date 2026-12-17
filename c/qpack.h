@@ -62,7 +62,7 @@ int omega_qpack_read_expert(const OmegaQpackReader *reader,
                            char *error, size_t error_capacity);
 
 /* Resolves projection.{weight,scales,biases} inside a caller-owned expert
- * blob and constructs Omega Agent's checked MLX affine descriptor. The view and
+ * blob and constructs Omo Agent's checked MLX affine descriptor. The view and
  * its pointers remain valid only as long as the blob remains valid.
  */
 int omega_qpack_affine_view(const OmegaQpackReader *reader,

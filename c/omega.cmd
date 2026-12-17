@@ -52,7 +52,7 @@ if "%~1"=="" (
     echo double-clicking one only flashes a window.
     echo.
     echo Getting a model, step by step:
-    echo     https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docs/quickstart.md
+    echo     https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docs/quickstart.md
     call :offer_setup
     exit /b 0
 )

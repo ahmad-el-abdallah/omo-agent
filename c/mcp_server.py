@@ -68,7 +68,7 @@ TOOLS = [
                      "and GPUs: Vulkan devices with type and memory, NVIDIA cards via nvidia-smi."),
      "inputSchema": _schema({"target_dir": {"type": "string",
                                             "description": "folder whose free space to report "
-                                                           "(default ~/omega-models)"}})},
+                                                           "(default ~/omo-models)"}})},
     {"name": "recommend_models", "title": "Recommend models",
      "description": ("Every downloadable model against this machine: download size, RAM needed, "
                      "whether it fits and why, with the recommended default marked."),

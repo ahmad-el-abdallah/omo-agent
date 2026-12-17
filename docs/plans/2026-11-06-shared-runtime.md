@@ -3,7 +3,7 @@
 ## Baseline and boundaries
 
 Inspected upstream `dev` at `5cfb55bd`, against the maintainer's sequence in
-https://github.com/ahmad-el-abdallah/omega-agent/discussions/1057:
+https://github.com/ahmad-el-abdallah/omo-agent/discussions/1057:
 family registry, serving codec, ExpertStore, then Engine/Session adapters.
 This is a contributor implementation plan, not an upstream release schedule.
 

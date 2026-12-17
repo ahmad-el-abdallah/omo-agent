@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Omega Agent",
+  "name": "Omo Agent",
   "description": "Run frontier mixture-of-experts models on consumer and heterogeneous hardware.",
   "colors": {
     "primary": "#00afaf",
@@ -52,11 +52,11 @@
     "links": [
       {
         "label": "Website",
-        "href": "https://ahmad-el-abdallah.github.io/omega-agent"
+        "href": "https://ahmad-el-abdallah.github.io/omo-agent"
       },
       {
         "label": "GitHub",
-        "href": "https://github.com/ahmad-el-abdallah/omega-agent",
+        "href": "https://github.com/ahmad-el-abdallah/omo-agent",
         "icon": "github"
       }
     ],
@@ -68,7 +68,7 @@
   },
   "footer": {
     "socials": {
-      "github": "https://github.com/ahmad-el-abdallah/omega-agent"
+      "github": "https://github.com/ahmad-el-abdallah/omo-agent"
     }
   }
 }

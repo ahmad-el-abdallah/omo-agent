@@ -123,7 +123,7 @@ class GateTests(Base):
     def test_preflights_are_never_granted(self):
         for route in POST_ROUTES + GET_ROUTES:
             st, h, _b = self.raw("OPTIONS", route, headers={"Origin": "https://evil.example.com", "Access-Control-Request-Method": "POST",
-                                                           "Access-Control-Request-Headers": "x-omega-code,x-omega-ui,content-type"})
+                                                           "Access-Control-Request-Headers": "x-omo-code,x-omega-ui,content-type"})
             self.assertFalse([k for k in h if k.startswith("access-control-")], (route, h))     # no CORS permission is ever sent
 
     def test_no_answer_carries_cors_headers_and_all_are_marked_uncacheable(self):

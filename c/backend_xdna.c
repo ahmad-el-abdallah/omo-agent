@@ -1,7 +1,7 @@
 /* Optional AMD XDNA2 helper binding -- the C side, which never touches XRT.
  *
  * The split mirrors backend_loader.c: the host resolves an optional native DLL
- * at runtime and links none of its dependencies, so an ordinary Omega Agent build
+ * at runtime and links none of its dependencies, so an ordinary Omo Agent build
  * has no XRT headers, no XRT import library and no XRT DLL import. Everything
  * that needs XRT lives in omega_xdna.dll, which this file loads and may refuse.
  *
@@ -1361,7 +1361,7 @@ static OmegaXdnaHard omega_xdna_engine_gates(OmegaXdnaFamily family,
 
     /*  5b in-memory byte layout.
      *
-     *     fmt=4 has TWO layouts in current Omega Agent. The classic PAIR layout
+     *     fmt=4 has TWO layouts in current Omo Agent. The classic PAIR layout
      *     puts elements 2j and 2j+1 in byte j; the K1 PLANAR layout puts
      *     elements k and k+32 in byte k of each 64-element block, and
      *     qt_planarize() rewrites the tensor IN PLACE when the grouped planar

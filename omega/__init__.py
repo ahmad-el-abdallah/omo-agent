@@ -1,4 +1,4 @@
-"""Omega Agent — tiny engine, immense model."""
+"""Omo Agent — tiny engine, immense model."""
 
 from omega._version import __version__
 

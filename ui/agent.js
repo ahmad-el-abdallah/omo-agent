@@ -1,4 +1,4 @@
-/* Omega Code: the coding-agent view. Everything that comes from the model, a file or a command is
+/* Omo Code: the coding-agent view. Everything that comes from the model, a file or a command is
    shown with textContent only (never innerHTML): this page holds the token that can run shell
    commands, so a rendering bug here would be a way to run them. Icons are built with the DOM API. */
 (function () {
@@ -96,7 +96,7 @@
   const SKILL_IC = 'M12 3 3.5 7.5 12 12l8.5-4.5zM3.5 12 12 16.5l8.5-4.5M3.5 16.5 12 21l8.5-4.5';       // stacked layers: used by nothing else on the page
   const skillsCount = h('span', 'ag-lcount');
   const skillsBtn = h('button', 'ag-iconbtn ag-skills-btn', drawn(SKILL_IC, 'ic--sm'), skillsCount);
-  skillsBtn.title = 'Skills: what Omega Code knows for new sessions'; skillsBtn.setAttribute('aria-label', 'Skills');
+  skillsBtn.title = 'Skills: what Omo Code knows for new sessions'; skillsBtn.setAttribute('aria-label', 'Skills');
   function renderSkillsBtn() { const n = S.skillCount || 0; skillsCount.textContent = n ? String(n) : ''; skillsCount.hidden = !n; }
   const head = h('div', 'ag-head', h('div', 'ag-wspill', drawn(FOLDER, 'ic--sm'), wsInput, wsHint, browseBtn), grantChip, slowChip, skillsBtn, modelBtn, fresh);
 
@@ -105,7 +105,7 @@
   const status = h('div', 'ag-status');
 
   const box = h('textarea', 'ag-input'); box.rows = 1;
-  box.placeholder = 'Ask Omega Code to work in this folder…  (Enter to send, Shift+Enter for a new line)';
+  box.placeholder = 'Ask Omo Code to work in this folder…  (Enter to send, Shift+Enter for a new line)';
   const modes = {};
   const modeBar = h('div', 'ag-modes');
   for (const [m, label, icon, tip] of [
@@ -200,7 +200,7 @@
   view.append(h('div', 'ag-layout', side, scrim, wrap), modelPop);
 
   // ---------------------------------------------------------------- the empty state
-  const emptyEl = h('div', 'ag-empty', h('div', 'ag-empty-title', 'Omega Code'),
+  const emptyEl = h('div', 'ag-empty', h('div', 'ag-empty-title', 'Omo Code'),
     h('div', 'ag-empty-sub', 'Work on a folder with your model: it reads files, edits them and runs commands on this computer, and asks before it changes anything.'));
   const chips = h('div', 'ag-chips');
   for (const text of ['Explain what this project does', 'Find and fix the failing tests', 'Add a README with usage instructions']) {
@@ -289,7 +289,7 @@
     model.textContent = S.switching ? 'switching model…' : S.model && S.model.id ? S.model.id + (S.model.ctx ? ' · ' + Math.round(S.model.ctx / 1024) + 'k' : '') : 'Model';
     const typed = box.value.trim() !== '';
     slowChip.hidden = !(S.speed && S.speed.slow);
-    slowChip.title = !(S.speed && S.speed.slow) ? '' : (S.speed.prefill_tps ? 'This model reads prompts at about ' + Math.round(S.speed.prefill_tps) + ' tokens a second here' : 'This model is treated as slow (set by OMEGA_AGENT_SLOW)') + ', so Omega Code uses shorter instructions, fewer tools and shorter tool outputs.';
+    slowChip.title = !(S.speed && S.speed.slow) ? '' : (S.speed.prefill_tps ? 'This model reads prompts at about ' + Math.round(S.speed.prefill_tps) + ' tokens a second here' : 'This model is treated as slow (set by OMEGA_AGENT_SLOW)') + ', so Omo Code uses shorter instructions, fewer tools and shorter tool outputs.';
     send.classList.toggle('is-stop', S.running);
     send.disabled = (!S.running && !typed) || S.switching;
     send.title = S.running ? 'Stop (Esc)' : 'Send (Enter)';
@@ -544,7 +544,7 @@
       const yes = h('button', 'ag-allow', ic('check', 'ic--xs'), 'Restart with ' + CTX_LABEL(c.ctx)), no = h('button', 'ag-deny', 'Cancel');
       yes.onclick = () => done(true); no.onclick = () => done(false);
       const box = h('div', 'ag-modal', h('div', 'ag-modal-title', ic('bolt', 'ic--sm ag-warn-ic'), 'Use a ' + CTX_LABEL(c.ctx) + ' context window for ' + name + '?'),
-        h('p', '', 'The engine restarts to change it (about a minute, and answers in progress stop). It is remembered for this model, also the next time Omega Agent opens.'),
+        h('p', '', 'The engine restarts to change it (about a minute, and answers in progress stop). It is remembered for this model, also the next time Omo Agent opens.'),
         h('p', '', c.warm_gb != null ? 'On this computer the conversation then takes ' + c.runtime_gb + ' GB of RAM and about ' + c.warm_gb + ' GB is left for warm experts (' + word + '). This is an estimate; the real speed is only known after it runs.'
                                     : 'No estimate is available for this size.'));
       if (c.level === 'no') box.append(h('p', 'ag-warn', 'The planner says the RAM budget cannot hold the minimum experts at this size: it may be very slow or fail to start. If it does not start, the previous setting comes back.'));
@@ -662,7 +662,7 @@
       const g = h('div', 'ag-lgroup', h('div', 'ag-lgroup-title', KIND_NAME[kind], h('span', 'ag-lsec-n', items.length ? String(items.length) : '')), h('div', 'ag-lgroup-help', KIND_HELP[kind]));
       g.dataset.kind = kind;
       if (!items.length) g.append(h('div', 'ag-side-empty', kind === 'always'
-        ? (scope === 'project' ? 'None for this project yet. When something fails and gets fixed, Omega Code offers to save it as a skill.' : 'None for every project yet.')
+        ? (scope === 'project' ? 'None for this project yet. When something fails and gets fixed, Omo Code offers to save it as a skill.' : 'None for every project yet.')
         : 'None yet. Add one below with the type “On request”, or move an Always-on skill here.'));
       for (const x of items.slice().reverse()) {
         const del = h('button', 'ag-sess-del', drawn(TRASH, 'ic--sm')); del.title = 'Forget this skill'; del.setAttribute('aria-label', 'Forget this skill');

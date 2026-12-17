@@ -1,6 +1,6 @@
 # GPU backends: CUDA and HIP/ROCm
 
-Omega Agent's GPU expert backend is **one source file** (`c/backend_cuda.cu`) compiled
+Omo Agent's GPU expert backend is **one source file** (`c/backend_cuda.cu`) compiled
 for either vendor through `c/backend_gpu_compat.h` — the same one-shim-header
 pattern `compat.h` uses for the Windows port. Compiled by nvcc the shim is a
 pass-through to `cuda_runtime.h` (the NVIDIA path is byte-identical to the
@@ -223,10 +223,10 @@ on real hardware is for (matrix below).
 
 ## Optional XDNA2 (Ryzen AI NPU) lane
 
-XDNA2 is an *optional compute lane*, not an engine and not a GPU. Omega Agent keeps
+XDNA2 is an *optional compute lane*, not an engine and not a GPU. Omo Agent keeps
 model semantics, routing, expert identity, weight ownership, scheduling and
 fallback; the lane executes one already-selected, already-qualified operation
-family and nothing else. Nothing about it is required to build or run Omega Agent.
+family and nothing else. Nothing about it is required to build or run Omo Agent.
 
 It runs on **Windows and Linux**, is **off by default**, and is **explicitly
 requested**. The qualified operations run in BF16, which is not the arithmetic
@@ -237,7 +237,7 @@ the normal path uses, so output may differ. On Linux the helper is
 
 | concern | answer |
 |---|---|
-| does ordinary Omega Agent need XRT? | **no** — no header, no import library, no DLL import |
+| does ordinary Omo Agent need XRT? | **no** — no header, no import library, no DLL import |
 | does the default build need an XDNA SDK? | **no** |
 | does a machine need an NPU? | **no** — absence is a normal machine, not an error |
 | does the default path use the lane? | **no** — it is never enabled by discovery |
@@ -355,7 +355,7 @@ be 6144x2048 cannot inherit this one's qualification.
 
 ### Artifact registry
 
-Omega Agent decides which artifact answers which operation, and whether that
+Omo Agent decides which artifact answers which operation, and whether that
 artifact may be trusted. The registry is a table compiled into
 `c/backend_xdna.c` carrying, per artifact, the logical filenames for the
 `.xclbin` and its instruction stream and the SHA256 of each.
@@ -365,7 +365,7 @@ match, or the operation declines. There is no tolerance and no "close enough".
 SHA256 is implemented in `backend_xdna.c` rather than taken from a system library
 so that the check has no external dependency.
 
-`STATIC_ARTIFACT_QUALIFIED` means Omega Agent knows this operation, holds a matching
+`STATIC_ARTIFACT_QUALIFIED` means Omo Agent knows this operation, holds a matching
 qualified artifact definition, and the bytes on disk are the bytes that were
 qualified. It does **not** mean a device exists, a context can be created, a
 weight has been prepared, a pointer is aligned, or that running on the NPU would
@@ -452,7 +452,7 @@ cl /nologo /LD /EHsc /std:c++17 /Zc:__cplusplus /O2 /MD /W3 ^
 
 `/Zc:__cplusplus` is required: without it MSVC reports `__cplusplus` as
 `199711L`, `xrt/detail/any.h` takes its Boost branch, and the build fails on a
-header Omega Agent does not use.
+header Omo Agent does not use.
 
 The host looks for `omega_xdna.dll` **beside the executable, by absolute path
 only** — no PATH search, no current directory, no application-directory

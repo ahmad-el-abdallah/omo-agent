@@ -1,4 +1,4 @@
-/* Omega Code: the coding-agent view. Uses the page's own theme variables (dark and light). */
+/* Omo Code: the coding-agent view. Uses the page's own theme variables (dark and light). */
 #view-agent{position:relative}
 #view-agent .ag-layout{display:flex;height:100%;min-height:0;position:relative}
 #view-agent .ag-wrap{display:flex;flex-direction:column;height:100%;min-height:0;padding:14px 18px 16px;gap:10px;max-width:940px;margin:0 auto;flex:1;min-width:0}
@@ -206,7 +206,7 @@
   .ag-side.is-open{z-index:40;width:min(272px,86vw);box-shadow:var(--sh-pop)}
   .ag-side.is-open + .ag-scrim{display:block;position:absolute;inset:0;z-index:39;background:rgba(0,0,0,.45)}
 }
-/* Omega Code has its own sessions list: the chat page's conversation sidebar (and its toggle) stays out of this view */
+/* Omo Code has its own sessions list: the chat page's conversation sidebar (and its toggle) stays out of this view */
 .app[data-view="agent"] .nav{visibility:hidden}           /* (not display:none: it would leave the grid, and the main column would slide into the 0-width track) */
 .app[data-view="agent"] #navToggle{display:none}
 .app[data-view="agent"][data-nav="open"]{grid-template-columns:var(--rail) 0 minmax(0,1fr) 0}
@@ -312,7 +312,7 @@
 .ag-lrow-text{font-size:13.5px;color:var(--ink);overflow-wrap:anywhere}
 .ag-ladd{display:flex;gap:8px;margin-top:6px;align-items:flex-start}
 
-/* ---- the context window choice (Models page card, and a row in Omega Code's model menu) */
+/* ---- the context window choice (Models page card, and a row in Omo Code's model menu) */
 .mctx{display:flex;flex-direction:column;gap:10px;padding:16px 18px}
 .mctx-title{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:700}
 .mctx-model{font-weight:500;color:var(--ink-muted);font-size:12.5px}

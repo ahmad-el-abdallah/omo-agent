@@ -64,13 +64,13 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(rc, 1, out)
         self.assertIn("Arch / Omarchy (pacman) and Debian / Ubuntu (apt)", out)
         self.assertIn("start-here.sh", out)                                         # and where to go instead
-        self.assertEqual(open(os.path.join(home, ".local/share/omega-agent/setup.status")).read().strip(), "failed")
+        self.assertEqual(open(os.path.join(home, ".local/share/omo-agent/setup.status")).read().strip(), "failed")
 
     def mode_line(self, args=(), env=None, installed_window=False):
         bin_dir, home = self.sandbox([("pacman", "exit 0"), ("make", "exit 1"), ("lspci", "exit 0")])
         if installed_window:
-            os.makedirs(os.path.join(home, ".local/share/omega-agent"))
-            open(os.path.join(home, ".local/share/omega-agent/omega_agent.py"), "w").write("")
+            os.makedirs(os.path.join(home, ".local/share/omo-agent"))
+            open(os.path.join(home, ".local/share/omo-agent/omo_agent.py"), "w").write("")
         e = {"HOME": home, "WAYLAND_DISPLAY": "", "DISPLAY": ""}
         e.update(env or {})
         rc, out = run(["--yes", "--model", "none", "--cpu", *args], path=bin_dir, env=e)

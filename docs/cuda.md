@@ -1,6 +1,6 @@
 # CUDA backend (Linux)
 
-Omega Agent includes an opt-in CUDA backend for model-resident tensors. Streaming
+Omo Agent includes an opt-in CUDA backend for model-resident tensors. Streaming
 experts deliberately remain on the original CPU path: copying an expert from
 NVMe to the GPU on every use would only replace the disk bottleneck with a PCIe
 bottleneck. Resident quantized tensors are uploaded lazily once and reused.
@@ -52,7 +52,7 @@ from disk only if CUDA later fails).
 
 `CUDA_EXPERT_GB=auto` fills each device up to measured free memory minus
 projected dense tensors and headroom. `PIN_GB=all` then loads the remaining
-routed experts into RAM **up to the `--ram` budget** (it clamps — [#229](https://github.com/ahmad-el-abdallah/omega-agent/issues/229)),
+routed experts into RAM **up to the `--ram` budget** (it clamps — [#229](https://github.com/ahmad-el-abdallah/omo-agent/issues/229)),
 eliminating decode-time disk misses when capacity permits. This mode is intended
 for dedicated high-memory inference hosts.
 
@@ -123,7 +123,7 @@ would invalidate the sidecar's fixed expert order.
 residual adds, router GEMMs and the shared expert run on the GPU while the CPU
 expert loop runs uninterrupted, with batched attention and grouped expert
 uploads at prefill. On a single-GPU host this also pays at decode (S=1):
-**+49%** measured on a 5070 Ti ([#273](https://github.com/ahmad-el-abdallah/omega-agent/issues/273)/#274);
+**+49%** measured on a 5070 Ti ([#273](https://github.com/ahmad-el-abdallah/omo-agent/issues/273)/#274);
 on multi-GPU hosts the per-layer P2P hops cancel the gain, so the decode gate is
 device-count aware. `OMEGA_CUDA_TC_W4A16=1` enables Tensor-Core int4×fp16 mixed
 dispatch for batched rows (pays at ≥16 rows).
@@ -500,7 +500,7 @@ python -m ledger.analyze out --steps 32 --ceiling-gbps <measured>
   measured 0.94–1.64 tok/s hot-first vs 0.29 tok/s filled without routing heat.
 - The GPU tier earns its VRAM only when the CPU is the weak link — a tuned
   AVX-512 CPU can match a 5090 on expert matmul
-  ([#101](https://github.com/ahmad-el-abdallah/omega-agent/issues/101)).
+  ([#101](https://github.com/ahmad-el-abdallah/omo-agent/issues/101)).
 
 ## Reproducible backend A/B without the full checkpoint
 

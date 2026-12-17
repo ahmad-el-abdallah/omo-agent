@@ -4,7 +4,7 @@
 /*
  * Public, engine-neutral layer-segment runtime.
  *
- * Omega Agent owns model math, weights, accelerators and sequence state.  A
+ * Omo Agent owns model math, weights, accelerators and sequence state.  A
  * distributed caller owns transport, placement, leases and network session
  * identifiers.  This API is the boundary between the two: adapters keep all
  * engine-specific objects opaque while callers can open a layer range, create
@@ -120,7 +120,7 @@ typedef struct {
 } OmegaSegmentRunRequest;
 
 /* Snapshot formats are private to the adapter and named by state_schema.
- * Streaming callbacks avoid a second full-state allocation in Omega Agent or in
+ * Streaming callbacks avoid a second full-state allocation in Omo Agent or in
  * a network daemon.  A callback returns zero on success, non-zero to abort. */
 typedef int (*OmegaSegmentWriteFn)(void *user_data, const void *data, size_t size);
 typedef int (*OmegaSegmentReadFn)(void *user_data, void *data, size_t size);

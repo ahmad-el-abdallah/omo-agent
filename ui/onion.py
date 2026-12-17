@@ -12,7 +12,7 @@ parser has saved-page fixtures in ui/tests; check them against the live site whe
 
 Every result carries its engine and a `filtered` flag. Paid listings are skipped, a click-tracking redirect is never followed, and
 a short **keyword screen** (SCREEN_TERMS) drops results, and refuses fetched pages, that match child-abuse terms. The screen is a
-minimal layer, not a guarantee. The engines that run are the owner's choice: `onion_engines` in ~/.config/omega-agent/config.json.
+minimal layer, not a guarantee. The engines that run are the owner's choice: `onion_engines` in ~/.config/omo-agent/config.json.
 
 A page is fetched only through Tor, with the name resolved by Tor. `.onion` pages may redirect to other `.onion` pages only.
 A clearnet page fetched in Onion mode also goes through Tor, to a public-looking name (no IP literal, no local or single-label
@@ -260,7 +260,7 @@ ENGINE_NAMES = tuple(e[0] for e in ENGINES)
 
 
 def enabled_engines():
-    """the engines that run: all of them, or the names in `onion_engines` of ~/.config/omega-agent/config.json (the owner's switch)"""
+    """the engines that run: all of them, or the names in `onion_engines` of ~/.config/omo-agent/config.json (the owner's switch)"""
     try:
         import model_profiles
         chosen = model_profiles.load().get("onion_engines")
@@ -282,7 +282,7 @@ def search(q, n=6):
     n = max(1, min(int(n), 10))
     engines = enabled_engines()
     if not engines:
-        raise ValueError("no onion search engine is enabled: see onion_engines in ~/.config/omega-agent/config.json (%s)" % ", ".join(ENGINE_NAMES))
+        raise ValueError("no onion search engine is enabled: see onion_engines in ~/.config/omo-agent/config.json (%s)" % ", ".join(ENGINE_NAMES))
     if not tor.detect()["ok"]:
         raise tor.TorUnavailable("Tor is not running: onion search needs it (start the tor service or Tor Browser)")
     started = time.monotonic()

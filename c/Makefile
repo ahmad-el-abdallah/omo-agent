@@ -3274,7 +3274,7 @@ ifeq ($(OMEGA_V4_SUPPORTED),1)
 include Makefile.deepseek-v4.units
 
 # Real engine-owned Segment adapters. These are CPU-baseline embedding
-# objects: ordinary Omega Agent executables do not link them, and GPU capability
+# objects: ordinary Omo Agent executables do not link them, and GPU capability
 # is advertised only after an adapter has a real backend implementation.
 SEGMENT_BUILD_DIR = build/segment
 SEGMENT_CPU_CFLAGS = $(filter-out -DOMEGA_CUDA -DOMEGA_ANS -DOMEGA_METAL \
@@ -3380,7 +3380,7 @@ segment-adapters: tests/test_segment_adapters_registration$(EXE)
 edge-adapters: tests/test_edge_adapters_registration$(EXE)
 	./tests/test_edge_adapters_registration$(EXE)
 
-# Maintainer/release gate. Paths point at generated/converted tiny Omega Agent
+# Maintainer/release gate. Paths point at generated/converted tiny Omo Agent
 # containers; see docs/segment-runtime.md for the exact generators.
 # OMP_NUM_THREADS defaults to a stable, non-single-threaded 2 for reproducible
 # reductions, but callers can override it to exercise a different schedule.

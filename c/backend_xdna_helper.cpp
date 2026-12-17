@@ -1,6 +1,6 @@
-// Optional AMD XDNA2 helper -- the ONLY component in Omega Agent that links XRT.
+// Optional AMD XDNA2 helper -- the ONLY component in Omo Agent that links XRT.
 //
-// This file is NOT part of an ordinary Omega Agent build. It compiles to
+// This file is NOT part of an ordinary Omo Agent build. It compiles to
 // omega_xdna.dll, which c/backend_xdna.c loads at runtime and may refuse. A
 // machine with no NPU, no XRT and no helper is a normal machine; the engine
 // simply keeps doing what it does today.

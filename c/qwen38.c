@@ -14,7 +14,7 @@
  * Runtime: SNAP=<dir>, optional Q38_MAXT, Q38_EXPERT_PREFETCH=0 and
  * Q38_EXPERT_PARALLEL_READS=0 A/B controls, and argv
  * `qwen38 <cache/layer> <reserved> [ref.json]`.  The second positional remains
- * reserved so Omega Agent's common cache-aware launcher ABI stays stable.
+ * reserved so Omo Agent's common cache-aware launcher ABI stays stable.
  */
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE
@@ -70,7 +70,7 @@ static int qwen38_max_ctx(void) {
 #include "tok_unicode_o200k.h"
 #include "qwen38_nfc.h"
 #include "omega_env.h"
-/* quant.h owns Omega Agent's authoritative E4M3 table.  This engine retains the
+/* quant.h owns Omo Agent's authoritative E4M3 table.  This engine retains the
  * Qwen sibling's established dense kernels, so rename quant.h's two generic
  * helpers while including it; every format-specific symbol keeps its shared
  * name and implementation. */

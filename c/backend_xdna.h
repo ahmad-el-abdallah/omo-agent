@@ -3,14 +3,14 @@
 
 /* Optional AMD XDNA2 (Ryzen AI NPU) compute lane -- host-side binding only.
  *
- * XDNA is an OPTIONAL lane, never an engine. Omega Agent keeps model semantics,
+ * XDNA is an OPTIONAL lane, never an engine. Omo Agent keeps model semantics,
  * routing, expert identity, weight ownership, scheduling and fallback; the
  * helper only ever executes one already-selected, already-qualified operation.
  *
  * This header and backend_xdna.c are the C-side owners and they NEVER include
  * or link XRT. XRT lives exclusively behind an optional native helper DLL
  * (omega_xdna.dll), resolved at runtime the way backend_loader.c resolves the
- * GPU backend. An ordinary Omega Agent build has no XRT dependency at all, and a
+ * GPU backend. An ordinary Omo Agent build has no XRT dependency at all, and a
  * machine with no helper, no XRT and no NPU is a normal machine, not a broken
  * one.
  *
@@ -114,7 +114,7 @@ void *omega_xdna_test_helper_symbol(const char *name);
 
 /* -- artifact registry ----------------------------------------------------
  *
- * Omega Agent owns which artifact answers which semantic operation, and whether
+ * Omo Agent owns which artifact answers which semantic operation, and whether
  * that artifact is trustworthy. The helper owns none of it: it will eventually
  * be handed an already-selected, already-verified artifact and nothing more.
  *
@@ -176,7 +176,7 @@ typedef struct {
 } OmegaXdnaRequest;
 
 /* STATIC verdict. The strongest value here is OMEGA_XDNA_STATIC_QUALIFIED, which
- * means: Omega Agent knows this operation, holds a matching qualified artifact
+ * means: Omo Agent knows this operation, holds a matching qualified artifact
  * definition, and the bytes on disk are the bytes the research programme
  * qualified.
  *
@@ -496,7 +496,7 @@ void omega_xdna_execution_shutdown(void);
 /* -- explicit product policy (W2-N7-P1) -----------------------------------
  *
  * The ONLY non-test way to permit this lane. It is set from an explicit user
- * request parsed by Omega Agent (`omega --xdna` -> OMEGA_XDNA=1), never from hardware
+ * request parsed by Omo Agent (`omega --xdna` -> OMEGA_XDNA=1), never from hardware
  * discovery, never from a helper, never from an economic comparison, and never
  * by default.
  *

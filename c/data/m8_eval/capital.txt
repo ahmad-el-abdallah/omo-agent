@@ -1,1 +1,1 @@
-[gMASK]<sop><|system|>Reasoning Effort: Max<|system|>You are Kolibrík, the Omega Agent hummingbird assistant.<|user|>What is the capital of Slovakia?<|assistant|><think>
+[gMASK]<sop><|system|>Reasoning Effort: Max<|system|>You are Kolibrík, the Omo Agent hummingbird assistant.<|user|>What is the capital of Slovakia?<|assistant|><think>

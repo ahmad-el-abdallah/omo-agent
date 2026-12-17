@@ -1,31 +1,31 @@
 # Project Overview
 
-**Omega Agent** is a dependency-light local LLM engine written in C with a Python launcher (`c/omega`). It is a complete "batteries-included" experience for running a 35-billion-parameter model on consumer hardware (8 GB VRAM).
+**Omo Agent** is a dependency-light local LLM engine written in C with a Python launcher (`c/omega`). It is a complete "batteries-included" experience for running a 35-billion-parameter model on consumer hardware (8 GB VRAM).
 
 ## What it includes
 
 | Component | Path | Purpose |
 |-----------|------|---------|
 | **Installer** | `install.sh` | One-command setup on Arch/Omarchy or Debian/Ubuntu (packages, CUDA check, build, model download, app install) |
-| **Desktop window** | `omarchy/omega_agent.py` | GTK3 + WebKit window; starts `omega web`, shows chat/Models page, stops engine on close |
-| **Web service** | `omarchy/omega_web.py` | `omega-web` — serves the same page on `http://127.0.0.1:8090` with no window; works headless, on servers, in containers |
-| **Omega Code** | `ui/agent/` | A coding agent built into the UI server: reads/edits files, runs commands, approvals, sessions, skills, project notes |
+| **Desktop window** | `omarchy/omo_agent.py` | GTK3 + WebKit window; starts `omega web`, shows chat/Models page, stops engine on close |
+| **Web service** | `omarchy/omo_web.py` | `omo-web` — serves the same page on `http://127.0.0.1:8090` with no window; works headless, on servers, in containers |
+| **Omo Code** | `ui/agent/` | A coding agent built into the UI server: reads/edits files, runs commands, approvals, sessions, skills, project notes |
 | **Model & measurements** | `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md` | Tested on ASUS TUF A15 (RTX 4060 8 GB, 16 GB RAM): IQ2_XS ~31 tok/s (fast), IQ3_S ~11 tok/s (quality) |
 
 ## Quick start
 
 ```sh
 # Arch / Omarchy / Debian / Ubuntu (desktop)
-curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash
-# → pick Fast (24 GB, ~31 tok/s) or Quality (31 GB, ~11 tok/s), installs `omega-agent` menu entry
+curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash
+# → pick Fast (24 GB, ~31 tok/s) or Quality (31 GB, ~11 tok/s), installs `omo-agent` menu entry
 
 # Server / headless (no window)
-curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash -s -- --mode web --yes
-omega-web start
+curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash -s -- --mode web --yes
+omo-web start
 # → open http://127.0.0.1:8090
 ```
 
-Close the desktop window or run `omega-web stop` — the engine stops and memory is freed.
+Close the desktop window or run `omo-web stop` — the engine stops and memory is freed.
 
 ## Model choice
 
@@ -48,11 +48,11 @@ Choose per model from the Models page: **8k, 16k, 32k, 64k**. Each size shows wh
 | RAM for the conversation | 5.6 GB | 6.4 GB | not measured |
 | Warm experts in RAM | 0.2 GB (3 per layer) | none | none |
 
-A bigger window keeps more history but takes RAM from experts → slower decoding. Omega Code compacts old steps automatically, so 16k is enough for most work.
+A bigger window keeps more history but takes RAM from experts → slower decoding. Omo Code compacts old steps automatically, so 16k is enough for most work.
 
 The same page renames a downloaded model (pencil, display name only) and deletes it (trash, after a confirmation): deleting removes the model folder and omega's own copy of the weights, and leaves GGUFs imported from your own folders where they are.
 
-## Omega Code (the coding agent)
+## Omo Code (the coding agent)
 
 Second item in the left rail. Works on one folder of yours with your local model.
 
@@ -72,7 +72,7 @@ Second item in the left rail. Works on one folder of yours with your local model
 |------|---------|
 | `docs/DEVELOPMENT.md` | Install, run, update, uninstall, build commands, test commands |
 | `docs/ARCHITECTURE.md` | Component diagram, data flow, window lifecycle, web service, config |
-| `docs/AGENT.md` | Omega Code full reference: architecture, tools, safety, skills, notes, routes |
+| `docs/AGENT.md` | Omo Code full reference: architecture, tools, safety, skills, notes, routes |
 | `docs/COOLPILOT.md` | coolpilot integration |
 | `docs/TROUBLESHOOTING.md` | Common issues, testing traps, WebKit vs Chromium, browser crash |
 

@@ -1,6 +1,6 @@
 /* affine_quant.h -- portable MLX affine-quantization contract and CPU oracle.
  *
- * This format is deliberately separate from QT fmt=4.  Omega Agent's fmt=4 stores
+ * This format is deliberately separate from QT fmt=4.  Omo Agent's fmt=4 stores
  * signed int4 values with multiplicative group scales; MLX stores unsigned
  * uint32-packed values and reconstructs each group as scale*q + bias.
  */

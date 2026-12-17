@@ -1,6 +1,6 @@
 /* Engine-owned XDNA artifact registry, integrity and STATIC eligibility.
  *
- * Omega Agent owns which artifact answers which semantic operation, and whether that
+ * Omo Agent owns which artifact answers which semantic operation, and whether that
  * artifact is trustworthy. The helper owns none of it. These tests run entirely
  * without XRT, without an NPU and without a real .xclbin: integrity here means
  * byte identity against a hash the research programme sealed, not semantic XDNA

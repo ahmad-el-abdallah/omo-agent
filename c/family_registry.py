@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Authoritative model-family registry for Omega Agent's Python control plane."""
+"""Authoritative model-family registry for Omo Agent's Python control plane."""
 
 import os
 from dataclasses import dataclass

@@ -1,5 +1,5 @@
 """The search mode: off, web, onion or both. One place decides which network a search or a page may use, so the chat page and
-Omega Code behave the same.
+Omo Code behave the same.
 
 - web   ordinary search and pages, direct (web.py, its address guard untouched)
 - onion everything through Tor: the onion search engines (onion.py), pages through Tor, no direct connection at all

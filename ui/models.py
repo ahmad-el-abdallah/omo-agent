@@ -122,7 +122,7 @@ def spath(name):
 
 
 def roots():
-    """Where models are: --models-dir, else the folder `omega setup` used (~/omega-models by
+    """Where models are: --models-dir, else the folder `omega setup` used (~/omo-models by
     default), and the folder of the model the gateway serves when it is elsewhere. Downloads
     go to the first."""
     if CFG.dirs:
@@ -158,13 +158,13 @@ def jsave(path, data):
 
 
 def http_json(url, timeout=30, headers=None):
-    req = urllib.request.Request(url, headers={"User-Agent": "omega-models/1", **(headers or {})})
+    req = urllib.request.Request(url, headers={"User-Agent": "omo-models/1", **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
 def http_range(url, start, end, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": "omega-models/1", "Range": "bytes=%d-%d" % (start, end)})
+    req = urllib.request.Request(url, headers={"User-Agent": "omo-models/1", "Range": "bytes=%d-%d" % (start, end)})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
@@ -1659,7 +1659,7 @@ def start(backend, models_dirs=(), state=None):
 class Handler(BaseHTTPRequestHandler):
     """alone on the engine's machine, for `omega ui --models-backend`: 127.0.0.1 only, a loopback
     Host, and on a POST the page's own header (no other site, no DNS rebinding)"""
-    server_version = "omega-models/1"
+    server_version = "omo-models/1"
 
     def log_message(self, *a):
         pass

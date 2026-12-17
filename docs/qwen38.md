@@ -1072,7 +1072,7 @@ incompatible tensor shapes fail during load.
 A/B diagnosis. It does not change the single-token decode path.
 
 The weights remain covered by the Qwen Community License 1.0 in the downloaded
-checkpoint. They are not redistributed by Omega Agent.
+checkpoint. They are not redistributed by Omo Agent.
 
 ## Vision
 

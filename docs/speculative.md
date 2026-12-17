@@ -218,7 +218,7 @@ operation reuses the buffer.
 The CPU fake-chain test checks capture values, source/destination strides and
 failure handling. It does not measure CUDA acceptance or speed. CUDA validation
 must compare plain and speculative greedy tokens on the same input and record
-accepted drafts per round. Splash measurements are not Omega Agent measurements.
+accepted drafts per round. Splash measurements are not Omo Agent measurements.
 
 ### Existing Qwen3.6/Qwen3.8 measurements
 

@@ -1,4 +1,4 @@
-# Omega Agent desktop
+# Omo Agent desktop
 
 The chat page (`ui/`, the one `omega ui` serves) in a window of its own. The
 window is a Tauri v2 shell with no second frontend: it shows the same page the

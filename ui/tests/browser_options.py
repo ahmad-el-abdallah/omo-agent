@@ -1,4 +1,4 @@
-"""Browser test of Omega Code's Think / effort / Search controls (optional: needs node + Playwright + Chromium; not part of `discover`).
+"""Browser test of Omo Code's Think / effort / Search controls (optional: needs node + Playwright + Chromium; not part of `discover`).
 
     python3 ui/tests/browser_options.py
 

@@ -1,4 +1,4 @@
-// Drives Omega Code's Think / effort / Search controls and the mode colors in Chromium (Playwright). Run through browser_options.py.
+// Drives Omo Code's Think / effort / Search controls and the mode colors in Chromium (Playwright). Run through browser_options.py.
 const { chromium } = require(process.env.PW + '/playwright');
 let PAGE = null;
 (async () => {

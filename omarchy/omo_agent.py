@@ -1,9 +1,9 @@
 #!/usr/bin/python3
-"""omega-agent: a small native window around omega's chat UI.
+"""omo-agent: a small native window around omega's chat UI.
 
 Starts `omega web` (or attaches to one already running), shows the chat in a
 WebKit window, and stops the service it started when the window closes.
-Config: ~/.config/omega-agent/config.json (created on first run).
+Config: ~/.config/omo-agent/config.json (created on first run).
 """
 import atexit
 import base64
@@ -28,15 +28,15 @@ gi.require_version("WebKit2", "4.1")
 from gi.repository import GLib, Gtk, WebKit2  # noqa: E402
 
 HOME = Path.home()
-CONF = Path(os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG") or HOME / ".config/omega-agent/config.json")
-DATA = HOME / ".local/share/omega-agent"
+CONF = Path(os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG") or HOME / ".config/omo-agent/config.json")
+DATA = HOME / ".local/share/omo-agent"
 LOG = DATA / "server.log"
 SETUP_STATUS = DATA / "setup.status"   # install.sh writes: running | ok | failed
-SETUP_URL = "https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh"
+SETUP_URL = "https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh"
 
 
 def find_omega():
-    for p in (HOME / "omega/c/omega", HOME / "Documents/omega-agent/c/omega", Path(__file__).resolve().parent.parent / "c/omega"):
+    for p in (HOME / "omega/c/omega", HOME / "Documents/omo-agent/c/omega", Path(__file__).resolve().parent.parent / "c/omega"):
         if p.exists():
             return str(p)
     return str(HOME / "omega/c/omega")
@@ -44,9 +44,9 @@ def find_omega():
 
 DEFAULTS = {
     "omega": find_omega(),
-    "model": str(HOME / "omega-models/qwen4-uncensored.omega"),
+    "model": str(HOME / "omo-models/qwen4-uncensored.omega"),
     # what "Repair install" and the welcome page's model cards run; $@ carries --model fast|quality (in a terminal, so sudo can ask for a password)
-    "setup_cmd": ('for d in "$HOME/omega-agent" "$HOME/Documents/omega-agent"; do '
+    "setup_cmd": ('for d in "$HOME/omo-agent" "$HOME/Documents/omo-agent"; do '
                   'if [ -x "$d/install.sh" ]; then exec "$d/install.sh" "$@"; fi; done; '
                   f'curl -fsSL {SETUP_URL} | bash -s -- "$@"'),
     "vram": 8,
@@ -59,7 +59,7 @@ DEFAULTS = {
         "OMEGA_CUDA_CHAIN_POOL_GB": "1.5",
     },
     "extra_args": [],
-    # per-model settings over the defaults above, e.g. {"/home/me/omega-models/big": {"vram": 7, "ctx": 8192, "ram": 8,
+    # per-model settings over the defaults above, e.g. {"/home/me/omo-models/big": {"vram": 7, "ctx": 8192, "ram": 8,
     # "env": {"OMEGA_CUDA_CHAIN_POOL_GB": "1.0"}}}; the model picker (a model switch) uses them too (ui/model_profiles.py)
     "models": {},
 }
@@ -180,7 +180,7 @@ def xdg_open(target):
         subprocess.Popen(["xdg-open", str(target)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          stdin=subprocess.DEVNULL, start_new_session=True)
     except OSError as e:
-        print(f"omega-agent: cannot open {target}: {e}")
+        print(f"omo-agent: cannot open {target}: {e}")
 
 
 CHIP = {"ok": "#3fb950", "busy": "#e3b341", "bad": "#f85149", "idle": "#6e7681"}
@@ -197,7 +197,7 @@ def load_config():
         CONF.parent.mkdir(parents=True, exist_ok=True)
         CONF.write_text(json.dumps(DEFAULTS, indent=2) + "\n")
     except (OSError, ValueError) as e:
-        print(f"omega-agent: ignoring bad config {CONF}: {e}")
+        print(f"omo-agent: ignoring bad config {CONF}: {e}")
     return cfg
 
 
@@ -238,7 +238,7 @@ def with_profile(cmd, env, cfg):
         spec.loader.exec_module(mod)
         return mod.apply(cmd, env, cfg["model"], cfg=cfg)
     except Exception as e:   # noqa: BLE001 - starting must not depend on it
-        print(f"omega-agent: no per-model settings applied: {e}")
+        print(f"omo-agent: no per-model settings applied: {e}")
         return cmd, env
 
 
@@ -285,7 +285,7 @@ class App:
         if cuda:
             self.env["PATH"] = f"{cuda}/bin:{self.env.get('PATH', '')}"
 
-        self.win = Gtk.Window(title="Omega Agent")
+        self.win = Gtk.Window(title="Omo Agent")
         self.win.set_default_size(1100, 760)
         # Persistent storage: chats, settings and dismissed dialogs live in localStorage,
         # which a default WebView would drop at every launch.
@@ -302,13 +302,13 @@ class App:
         self.poll_id = None
         self.stage = -1
         self.ready = False
-        bar = Gtk.HeaderBar(show_close_button=True, title="Omega Agent")
+        bar = Gtk.HeaderBar(show_close_button=True, title="Omo Agent")
         self.chip = Gtk.Label()
         bar.pack_start(self.chip)
         bar.pack_end(self.build_menu())
         self.win.set_titlebar(bar)
         self.set_chip("busy", "Starting")
-        self.show("Starting Omega Agent", kind="busy")
+        self.show("Starting Omo Agent", kind="busy")
         self.win.show_all()
 
         try:
@@ -341,7 +341,7 @@ class App:
         item("Show log", "log", True)
         item("Open data folder", "folder")
         self.repair_item = item("Repair install…", "setup", True)
-        item("About Omega Agent", "about", True)
+        item("About Omo Agent", "about", True)
         menu.show_all()
         btn = Gtk.MenuButton()
         btn.set_popup(menu)
@@ -404,9 +404,9 @@ class App:
             self.about()
 
     def about(self):
-        d = Gtk.AboutDialog(transient_for=self.win, modal=True, program_name="Omega Agent", logo_icon_name="omega",
+        d = Gtk.AboutDialog(transient_for=self.win, modal=True, program_name="Omo Agent", logo_icon_name="omega",
                             comments="A local LLM engine, chat and coding agent.\nThe model runs on this machine.",
-                            website="https://github.com/ahmad-el-abdallah/omega-agent", website_label="github.com/ahmad-el-abdallah/omega-agent",
+                            website="https://github.com/ahmad-el-abdallah/omo-agent", website_label="github.com/ahmad-el-abdallah/omo-agent",
                             license_type=Gtk.License.APACHE_2_0)
         d.run()
         d.destroy()
@@ -480,7 +480,7 @@ class App:
         self.set_chip("busy", "Setting up")
         DATA.mkdir(parents=True, exist_ok=True)
         SETUP_STATUS.write_text("running\n")
-        self.show("Setting up Omega Agent…", "A terminal window opened: follow it there (it may ask for your password to install CUDA). "
+        self.show("Setting up Omo Agent…", "A terminal window opened: follow it there (it may ask for your password to install CUDA). "
                   "This page continues by itself when it finishes.", kind="busy")
         # The wrapper always leaves ok/failed in the status file: pipefail so a failed `curl | bash`
         # counts, and a trap so closing the terminal mid-run counts as failed too.
@@ -531,7 +531,7 @@ class App:
         gone = self.missing()
         if gone:
             self.set_chip("idle", "Not set up")
-            self.show("Welcome to Omega Agent", "A large language model that runs on your own computer. "
+            self.show("Welcome to Omo Agent", "A large language model that runs on your own computer. "
                       "Pick a model to download; the installer builds the engine and sets everything up.",
                       cards=[("Recommended", "Fast", "IQ2_XS · 24 GB download · about 31 tokens/s", "fast"),
                              ("Best answers", "Quality", "IQ3_S · 31 GB download · about 11 tokens/s", "quality")],
@@ -539,7 +539,7 @@ class App:
                       detail="Not found yet: " + ", ".join(gone))
             return
         if health(self.api):
-            self.show("Attaching to the running Omega Agent…", kind="busy")
+            self.show("Attaching to the running Omo Agent…", kind="busy")
             return  # attach: never stop what we did not start
         self.api = next_free(self.api)
         self.ui = next_free(self.ui)
@@ -559,12 +559,12 @@ class App:
                                          preexec_fn=die_with_parent)
         except OSError as e:
             self.set_chip("bad", "Could not start")
-            self.show("Could not start Omega Agent", f"{e}\n\n{' '.join(cmd)}", kind="error",
+            self.show("Could not start Omo Agent", f"{e}\n\n{' '.join(cmd)}", kind="error",
                       actions=[("Try again", "retry", True), ("Repair install…", "setup", False)])
             return
         self.started_by_us = True
         self.set_chip("busy", "Loading the model")
-        self.show("Loading the model", "Omega Agent is moving the model into GPU and system memory.", steps=True)
+        self.show("Loading the model", "Omo Agent is moving the model into GPU and system memory.", steps=True)
 
     def poll(self):
         if self.stopping:
@@ -612,7 +612,7 @@ class App:
             self.ui_proc = start_ui(self.cfg["omega"], self.api, self.ui, self.env, open(DATA / "ui.log", "w"))
         except OSError as e:
             self.ui_proc = None
-            print(f"omega-agent: cannot start the chat page: {e}")
+            print(f"omo-agent: cannot start the chat page: {e}")
 
     def on_load_failed(self, view, event, uri, error):
         """the page itself could not be loaded (connection refused): bring it back and try again"""
@@ -658,8 +658,8 @@ class App:
         if self.stopping:
             return True
         self.stopping = True
-        self.win.set_title("Omega Agent: stopping…")
-        self.show("Stopping Omega Agent…", "Freeing the model's memory.", kind="busy")
+        self.win.set_title("Omo Agent: stopping…")
+        self.show("Stopping Omo Agent…", "Freeing the model's memory.", kind="busy")
         threading.Thread(target=self.stop_service, daemon=True).start()
         return True  # keep the window until the service is down
 

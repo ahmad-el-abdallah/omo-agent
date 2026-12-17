@@ -13,11 +13,11 @@ bandwidth":
 |---|---|---|
 | 75 MB/s | 4 KiB random, QD1, Python | latency-bound small blocks, not expert-slab traffic |
 | 3683 MB/s | 128 KiB, QD32 | warm page cache, not the device |
-| 675 MB/s | unbuffered, 4 KiB-aligned lengths | a confounded run whose proposed 64 KiB length effect was later refuted ([#863](https://github.com/ahmad-el-abdallah/omega-agent/issues/863)) |
+| 675 MB/s | unbuffered, 4 KiB-aligned lengths | a confounded run whose proposed 64 KiB length effect was later refuted ([#863](https://github.com/ahmad-el-abdallah/omo-agent/issues/863)) |
 | about 2900–3000 MB/s | unbuffered, 64 KiB-multiple, QD4+ | the useful result for that host and workload |
 
 The third row is deliberately retained as a retraction. A controlled rerun did
-not reproduce the claimed length effect, so Omega Agent did not carry the proposed
+not reproduce the claimed length effect, so Omo Agent did not carry the proposed
 64 KiB rounding patch. Correcting a mechanism is part of the benchmark record,
 not something to hide from it.
 
@@ -73,13 +73,13 @@ prompt record. See [benchmarks.md](benchmarks.md) for current measurements,
 platform-specific I/O constraints.
 
 This protocol originated with the measurements and draft contributed by
-[@outtodata in #867](https://github.com/ahmad-el-abdallah/omega-agent/issues/867), including
+[@outtodata in #867](https://github.com/ahmad-el-abdallah/omo-agent/issues/867), including
 their later correction of the #863 explanation.
 
 ## Compare HTTP serving with a fixed workload
 
 `c/tools/benchmark_http_serving.py` uses the OpenAI-compatible streaming chat
-endpoint and Python's standard library. Run it against Omega Agent, SGLang, or vLLM
+endpoint and Python's standard library. Run it against Omo Agent, SGLang, or vLLM
 with the same workload and generation settings. This measures the whole HTTP
 request path, including server queueing and prefill, unlike a steady-decode-only
 engine benchmark. No performance comparison is implied by providing the tool.
@@ -248,7 +248,7 @@ Goodput still divides qualifying completions by the entire batch wall time,
 including the drain after the last scheduled arrival. Keep rate, concurrency,
 request count, latency targets and timing basis equal across compared reports.
 
-### Repeated Omega Agent / SGLang / vLLM baseline
+### Repeated Omo Agent / SGLang / vLLM baseline
 
 The [three-engine baseline protocol](baselines/README.md) provides a manifest,
 rotating run plan and C1/C4/C8/C16 collector using this HTTP harness. Its comparison

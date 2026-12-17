@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plan, collect and summarize an Omega Agent/SGLang/vLLM HTTP baseline."""
+"""Plan, collect and summarize an Omo Agent/SGLang/vLLM HTTP baseline."""
 import argparse
 import datetime
 import hashlib

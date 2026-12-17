@@ -1,11 +1,11 @@
 [Unit]
-Description=Omega Agent web service (http://127.0.0.1:8090)
+Description=Omo Agent web service (http://127.0.0.1:8090)
 After=network-online.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/omega-web run
-ExecStop=%h/.local/bin/omega-web stop
+ExecStart=%h/.local/bin/omo-web run
+ExecStop=%h/.local/bin/omo-web stop
 Restart=on-failure
 RestartSec=10
 TimeoutStopSec=90

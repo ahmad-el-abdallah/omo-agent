@@ -1,4 +1,4 @@
-"""Thinking on/off, its effort, and online search in Omega Code: what reaches the gateway, what the tools do, who is asked,
+"""Thinking on/off, its effort, and online search in Omo Code: what reaches the gateway, what the tools do, who is asked,
 what is remembered, and the speed the page shows. A scripted fake gateway; the web is stubbed (no network).
 
     python3 -m unittest discover -s ui/tests

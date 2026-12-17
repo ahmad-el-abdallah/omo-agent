@@ -1,37 +1,37 @@
 _Read the read me in [English](README.md)._
 
 
-# Guida an Omega Agent - Motore di Inferenza Locale
+# Guida an Omo Agent - Motore di Inferenza Locale
 
-Una guida semplice per eseguire **Omega Agent**, un motore di inferenza locale basato su GLM 5.2, senza conoscenze di programmazione. Se hai già Docker installato, sei a buon punto.
+Una guida semplice per eseguire **Omo Agent**, un motore di inferenza locale basato su GLM 5.2, senza conoscenze di programmazione. Se hai già Docker installato, sei a buon punto.
 
 ---
 
 ## 📋 Sommario
 
-- [Cosa è Omega Agent?](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#cosa-%C3%A8-Omega)
-- [Cosa serve](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#cosa-serve)
-    - [Hardware](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#hardware)
-    - [Software](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#software)
-- [Come iniziare](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#come-iniziare)
-    - [Passo 1: Scarica il modello](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#passo-1-scarica-il-modello)
-    - [Passo 2: Scarica il Dockerfile di Omega Agent](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#passo-2-scarica-il-dockerfile-di-Omega)
-    - [Passo 3: Compila l'immagine Docker](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#passo-3-compila-limmagine-docker)
-    - [Passo 4: Avvia Omega Agent](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#passo-4-avvia-Omega)
-    - [Cosa significa quel comando?](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#cosa-significa-quel-comando)
-    - [Usare Omega Agent](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#usare-Omega)
-- [Entrare nel container](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#entrare-nel-container)
-- [Risoluzione dei problemi](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#risoluzione-dei-problemi)
-- [Note tecniche](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#note-tecniche)
-- [Domande frequenti](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#domande-frequenti)
-- [Supporto e contributi](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#supporto-e-contributi)
-- [Testing on a low resource PC](https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/README.IT.md#test-su-un-pc-con-poche-risorse)
+- [Cosa è Omo Agent?](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#cosa-%C3%A8-Omega)
+- [Cosa serve](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#cosa-serve)
+    - [Hardware](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#hardware)
+    - [Software](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#software)
+- [Come iniziare](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#come-iniziare)
+    - [Passo 1: Scarica il modello](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#passo-1-scarica-il-modello)
+    - [Passo 2: Scarica il Dockerfile di Omo Agent](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#passo-2-scarica-il-dockerfile-di-Omega)
+    - [Passo 3: Compila l'immagine Docker](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#passo-3-compila-limmagine-docker)
+    - [Passo 4: Avvia Omo Agent](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#passo-4-avvia-Omega)
+    - [Cosa significa quel comando?](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#cosa-significa-quel-comando)
+    - [Usare Omo Agent](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#usare-Omega)
+- [Entrare nel container](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#entrare-nel-container)
+- [Risoluzione dei problemi](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#risoluzione-dei-problemi)
+- [Note tecniche](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#note-tecniche)
+- [Domande frequenti](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#domande-frequenti)
+- [Supporto e contributi](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#supporto-e-contributi)
+- [Testing on a low resource PC](https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/README.IT.md#test-su-un-pc-con-poche-risorse)
 
 ---
 
-## Cosa è Omega Agent?
+## Cosa è Omo Agent?
 
-Omega Agent è un'applicazione che ti permette di eseguire un modello di intelligenza artificiale (GLM 5.2) direttamente sul tuo computer, senza connettersi a server esterni. È possbile anche farlo girare in Docker, che isola l'applicazione dal resto del sistema.
+Omo Agent è un'applicazione che ti permette di eseguire un modello di intelligenza artificiale (GLM 5.2) direttamente sul tuo computer, senza connettersi a server esterni. È possbile anche farlo girare in Docker, che isola l'applicazione dal resto del sistema.
 
 > **Nota importante**: Il modello è molto grande. Attendi anche diversi minuti per una risposta a una domanda semplice, specialmente con poca RAM. Alla fine di questo readme vedrai il risultato sul mio PC (senza scheda grafica discreta) e arrivo a 0.01 token al secondo.
 
@@ -48,7 +48,7 @@ Omega Agent è un'applicazione che ti permette di eseguire un modello di intelli
 | 32 GB | ✅ Sì | Il minimo (ma vedi sezione memoria su Windows) |
 | 48+ GB | ✅ Sì | Meglio |
 
-Inoltre: un **disco SSD veloce** è essenziale. Omega Agent usa il disco come memoria aggiuntiva. Con una scheda grafica NVidia è ancora meglio.
+Inoltre: un **disco SSD veloce** è essenziale. Omo Agent usa il disco come memoria aggiuntiva. Con una scheda grafica NVidia è ancora meglio.
 
 ### Software
 
@@ -94,11 +94,11 @@ Se sei su Windows e non riesci con Python:
 
 ---
 
-### Passo 2: Scarica il Dockerfile di Omega Agent
+### Passo 2: Scarica il Dockerfile di Omo Agent
 
-1. Vai a: https://github.com/ahmad-el-abdallah/omega-agent/blob/main/docker/Dockerfile
+1. Vai a: https://github.com/ahmad-el-abdallah/omo-agent/blob/main/docker/Dockerfile
 2. Clicca il pulsante **Download** (icona ⬇️) in alto a destra
-3. Salva il file in una cartella (es. `C:\LLM\Omega Agent`)
+3. Salva il file in una cartella (es. `C:\LLM\Omo Agent`)
 
 ---
 
@@ -122,7 +122,7 @@ Attendi che finisca (pochi minuti). Se tutto va bene, vedrai: `Successfully tagg
 
 ---
 
-### Passo 4: Avvia Omega Agent
+### Passo 4: Avvia Omo Agent
 
 Apri il terminale e digita il comando sottostante (sostituisci `C:\LLM\models\glm-5.2` con il percorso reale del tuo PC):
 
@@ -163,13 +163,13 @@ docker run --rm -it --name omega-c \
 | `--rm` | Cancella il container quando chiudi |
 | `-it` | Modalità interattiva (puoi scrivere e leggere) |
 | `-v "PERCORSO:/app/glm-5.2"` | Collega il tuo modello dentro il container |
-| `-e OMEGA_MODEL=/app/glm-5.2` | Dice an Omega Agent dove trovare il modello |
+| `-e OMEGA_MODEL=/app/glm-5.2` | Dice an Omo Agent dove trovare il modello |
 | `omega-i` | Nome dell'immagine Docker |
-| `./omega chat` | Avvia Omega Agent in modalità chat |
+| `./omega chat` | Avvia Omo Agent in modalità chat |
 
 ---
 
-### Usare Omega Agent
+### Usare Omo Agent
 
 Una volta avviato, vedrai un prompt come questo:
 
@@ -271,7 +271,7 @@ Ora sei dentro Linux. Digita `exit` per uscire.
 **Cause possibili**:
 1. Il disco è lento
 2. Hai poca RAM
-3. Omega Agent sta usando il disco come memoria aggiuntiva (normale)
+3. Omo Agent sta usando il disco come memoria aggiuntiva (normale)
 
 **Come controllare la velocità del disco:**
 
@@ -356,7 +356,7 @@ Poi riprova il comando `hf_download`.
 
 ### Perché il disco è importante?
 
-Omega Agent usa il disco come "RAM aggiuntiva" virtuale (paging). Un disco **veloce** è cruciale per prestazioni decenti.
+Omo Agent usa il disco come "RAM aggiuntiva" virtuale (paging). Un disco **veloce** è cruciale per prestazioni decenti.
 
 - **SSD NVMe** (consigliato): 1-15 GB/sec
 - **SSD SATA**: 0.5-1 GB/sec
@@ -392,17 +392,17 @@ R: Sì, in parte:
 - Riduci la complessità delle domande
 - Usa `:reset` per cancellare la memoria e alleggerire il carico
 
-**D: Posso usare Omega Agent senza Docker?**  
-R: Omega Agent è nato così, ma questa guida assume Docker. Per compilare da sorgente, vedi il repository GitHub.
+**D: Posso usare Omo Agent senza Docker?**  
+R: Omo Agent è nato così, ma questa guida assume Docker. Per compilare da sorgente, vedi il repository GitHub.
 
 **D: Quanta connessione internet mi serve dopo aver scaricato il modello?**  
-R: Zero. Omega Agent funziona completamente offline.
+R: Zero. Omo Agent funziona completamente offline.
 
 ---
 
 ## Supporto e contributi
 
-Se trovi errori o hai suggerimenti per migliorare questa guida, aprici una issue o una pull request sul repository GitHub di Omega Agent.
+Se trovi errori o hai suggerimenti per migliorare questa guida, aprici una issue o una pull request sul repository GitHub di Omo Agent.
 
 Buon divertimento! 🐦
 
@@ -415,7 +415,7 @@ Nel primo caso ho fatto una domanda in italiano, nel secondo in giapponese, e ne
 ```
 PS C:\quack\llm\omega_glm\docker> docker run --rm -it --name omega-c -v "C:\quack\llm\models\glm-5.2:/app/glm-5.2" -e OMEGA_MODEL=/app/glm-5.2 omega-i ./omega chat
 
-     ▄▀▀▀▄  ▄        Omega Agent v1.0
+     ▄▀▀▀▄  ▄        Omo Agent v1.0
   ▄▄▄▄▀▀▀▀▄▀▀        tiny engine, immense model
       ▀▀▀▀▀▀▀        GLM-5.2 · 744B MoE · int4 · streaming CPU
         ▀▀▀▀         chat · glm-5.2 · ram -GB · topp off
@@ -427,7 +427,7 @@ PS C:\quack\llm\omega_glm\docker> docker run --rm -it --name omega-c -v "C:\quac
   │ › Quanti abitanti ha la Cina?                                                                  │
   ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-  ◆ Omega Agent
+  ◆ Omo Agent
   La Cina è attualmente il paese più popoloso al mondo (sebbene, secondo alcune stime recenti, sia stata ormai superata dall'India).
 
   La popolazione totale della Repubblica Popolare Cinese è di circa 1,41 miliardi di abitanti (dati del 2020-2022 circa).
@@ -437,7 +437,7 @@ PS C:\quack\llm\omega_glm\docker> docker run --rm -it --name omega-c -v "C:\quac
   │ › 漫画「ワンピース」の主人公の名前を教えてください。名前だけで、それ以上のコメントはありません。                                              │
   ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-  ◆ Omega Agent
+  ◆ Omo Agent
   ルフィ
   └─ 2 tok · 0.01 tok/s · hit 1% · RSS 16.7 GB · 260s
 
@@ -445,7 +445,7 @@ PS C:\quack\llm\omega_glm\docker> docker run --rm -it --name omega-c -v "C:\quac
   │ › 漫画「ワンピース」の主人公の名前を教えてください。名前だけで、それ以上のコメントはありません。イタリア語で返信                                      │
   ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 
-  ◆ Omega Agent
+  ◆ Omo Agent
   Il nome del protagonista di One Piece è Monkey D. Luffy.
   └─ 14 tok · 0.02 tok/s · hit 2% · RSS 17.3 GB · 593s
 

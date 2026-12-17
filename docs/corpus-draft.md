@@ -50,7 +50,7 @@ this buys the least. The feature is opt-in for exactly that reason — unset
 `OMEGA_DRAFT_CORPUS` and nothing about decoding changes.
 
 Related: deep drafts from this source are what surfaced
-[#689](https://github.com/ahmad-el-abdallah/omega-agent/issues/689) — speculative verify
+[#689](https://github.com/ahmad-el-abdallah/omo-agent/issues/689) — speculative verify
 batches at `S>=8` diverging from the unbatched path by a near-tie token on CUDA.
 That is a separate, open bug in the verify path rather than in this draft
 source, but a large `OMEGA_DRAFT_CORPUS` hit rate is the easiest way to reach it.

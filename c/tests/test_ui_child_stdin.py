@@ -51,7 +51,7 @@ class ChildStdinTest(unittest.TestCase):
     def test_setup_flow_children_outside_the_foreground_server(self):
         self.assertEqual(calls_without_stdin(FLOW, FLOW_FOREGROUND), [])
 
-    def test_omega_web_gives_the_ui_no_stdin_pipe(self):
+    def test_omo_web_gives_the_ui_no_stdin_pipe(self):
         src = (ROOT / "c" / "omega").read_text(encoding="utf-8")
         at = src.index('"--exit-with-parent", str(os.getpid())]')
         line = src[at:src.index("\n", at)]

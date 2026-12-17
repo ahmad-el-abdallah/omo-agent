@@ -1,4 +1,4 @@
-"""Unit tests for Qwen/Qwen4-35B-A3B (qwen4_moe) support across Omega Agent."""
+"""Unit tests for Qwen/Qwen4-35B-A3B (qwen4_moe) support across Omo Agent."""
 import json
 import math
 import struct

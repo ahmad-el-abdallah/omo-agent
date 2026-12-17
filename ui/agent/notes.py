@@ -25,7 +25,7 @@ from . import toolcalls
 DIRNAME = ".omega"
 MAIN = "PROJECT.md"
 STATE_ROOT = os.path.join(os.path.dirname(os.environ.get("OMEGA_AGENT_STATE") or os.path.join(
-    os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omega-code", "state.json")), "notes")
+    os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omo-code", "state.json")), "notes")
 CAPS = {False: 1800, True: 700}             # PROJECT.md characters a session reads (True: a slow model)
 INDEX_CHARS = {False: 500, True: 300}
 INDEX_LINES = 8
@@ -160,7 +160,7 @@ def block(workspace, lean=False, window=None):
         if not os.path.isdir(notes_dir(workspace)) or not _topics(workspace):
             return "" if lean else NO_NOTES
     elif not trusted(workspace, MAIN, files):
-        return ("\n\nThe folder has %s/%s, but Omega Code did not write it here (a repository can ship its own). It is NOT loaded; "
+        return ("\n\nThe folder has %s/%s, but Omo Code did not write it here (a repository can ship its own). It is NOT loaded; "
                 "it stays ignored." % (DIRNAME, MAIN))
     else:
         text = sanitize(text)

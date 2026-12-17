@@ -1,6 +1,6 @@
 # Architecture
 
-How the pieces fit together: the engine, the gateway, the page server, Omega Code, and the two ways to run them (desktop window or web service).
+How the pieces fit together: the engine, the gateway, the page server, Omo Code, and the two ways to run them (desktop window or web service).
 
 ## Components
 
@@ -13,13 +13,13 @@ How the pieces fit together: the engine, the gateway, the page server, Omega Cod
 │           │ local HTTP                                            │
 │  c/openai_server.py     ── OpenAI-compatible gateway (/v1, /health)│
 │           ▲                                                       │
-│  ui/server.py           ── chat page, Models page, Omega Code   │
+│  ui/server.py           ── chat page, Models page, Omo Code   │
 │           ▲                 (stdlib only, 127.0.0.1:8890)          │
 └───────────┼──────────────────────────────────────────────────────┘
             │
    ┌────────┴─────────┐
    │                  │
-omarchy/omega_agent.py   omarchy/omega_web.py
+omarchy/omo_agent.py   omarchy/omo_web.py
 GTK3 + WebKit window     headless page on 127.0.0.1:8090
 (starts/stops the        (same page in a browser; never takes
  service with it)         over an engine it did not start)
@@ -27,8 +27,8 @@ GTK3 + WebKit window     headless page on 127.0.0.1:8090
 
 - **Engine** (`c/`): the C/CUDA engine. MoE models keep hot experts in VRAM, warm ones in RAM, cold ones on SSD.
 - **Gateway** (`c/openai_server.py`): OpenAI-compatible API, plus the UI's own routes (models, health, proxy).
-- **Page server** (`ui/server.py`): the chat UI, Models page and the `/agent/*` routes for Omega Code. Standard library only.
-- **Omega Code** (`ui/agent/`): a server-side tool loop; the page is a viewer and approver (see [AGENT.md](AGENT.md)).
+- **Page server** (`ui/server.py`): the chat UI, Models page and the `/agent/*` routes for Omo Code. Standard library only.
+- **Omo Code** (`ui/agent/`): a server-side tool loop; the page is a viewer and approver (see [AGENT.md](AGENT.md)).
 - **Window / web service** (`omarchy/`): thin front ends that own the process lifecycle.
 
 ## Ports
@@ -37,18 +37,18 @@ GTK3 + WebKit window     headless page on 127.0.0.1:8090
 |---|---|---|
 | API | **8100** | gateway (`/health`, `/v1/chat/completions`, `/models/*`) |
 | Page | **8890** | `ui/server.py`, used by the desktop window |
-| Web | **8090** | `omega-web`'s page (it proxies to the API) |
+| Web | **8090** | `omo-web`'s page (it proxies to the API) |
 
 Port 8000 is deliberately avoided: something else on the reference machine already uses it.
 
-## Desktop window (`omarchy/omega_agent.py`)
+## Desktop window (`omarchy/omo_agent.py`)
 
-A GTK3 + WebKit2 (4.1) window around `ui/server.py`. `omarchy/omega-agent` is a launcher; the installer copies both to `~/.local/share/omega-agent/` and `~/.local/bin/`. The Tauri project in `desktop/` is not used.
+A GTK3 + WebKit2 (4.1) window around `ui/server.py`. `omarchy/omo-agent` is a launcher; the installer copies both to `~/.local/share/omo-agent/` and `~/.local/bin/`. The Tauri project in `desktop/` is not used.
 
 **Lifecycle**
 
 1. If `/health` already answers on the API port, **attach** (do not stop the engine on close).
-2. Otherwise start `c/omega web --model M --vram V --ctx C --ram R --port P --ui-port U --no-browser` in its own session (`start_new_session=True`, `PR_SET_PDEATHSIG`), logging to `~/.local/share/omega-agent/server.log`. Free ports are chosen if the configured ones are taken.
+2. Otherwise start `c/omega web --model M --vram V --ctx C --ram R --port P --ui-port U --no-browser` in its own session (`start_new_session=True`, `PR_SET_PDEATHSIG`), logging to `~/.local/share/omo-agent/server.log`. Free ports are chosen if the configured ones are taken.
 3. Show a "loading the model" page while `/health` returns 503 (about 5–10 s), then load `http://127.0.0.1:<ui_port>/`.
 4. On close (window, SIGINT, SIGTERM): `omega stop --port P`, then `killpg` as a fallback. Measured ~3.6 s; engine, ports and pidfile all gone.
 5. If `omega` or `model` is missing: a **welcome page** with Fast / Quality model cards; a card (or **Repair install…** in the menu) runs `setup_cmd` in a terminal (`xdg-terminal-exec`, with `--model fast|quality` as `$@`) and polls `setup.status` (`running` / `ok` / `failed`).
@@ -61,12 +61,12 @@ A GTK3 + WebKit2 (4.1) window around `ui/server.py`. `omarchy/omega-agent` is a 
 
 - Run with **`/usr/bin/python3`**: the mise Python cannot import `gi`.
 - `WEBKIT_DISABLE_DMABUF_RENDERER=1` is set; without it WebKit fails on this Wayland setup.
-- Chats and settings live in WebKit storage under `~/.local/share/omega-agent/webdata` (persistent).
-- After updating the repo, copy `omarchy/omega_agent.py` to `~/.local/share/omega-agent/` (the window runs that copy).
+- Chats and settings live in WebKit storage under `~/.local/share/omo-agent/webdata` (persistent).
+- After updating the repo, copy `omarchy/omo_agent.py` to `~/.local/share/omo-agent/` (the window runs that copy).
 
-## Web service (`omarchy/omega_web.py`)
+## Web service (`omarchy/omo_web.py`)
 
-`omega-web` serves the same page on **http://127.0.0.1:8090** with no window and no GTK: for servers, cloud machines and containers.
+`omo-web` serves the same page on **http://127.0.0.1:8090** with no window and no GTK: for servers, cloud machines and containers.
 
 | Command | Does |
 |---|---|
@@ -74,17 +74,17 @@ A GTK3 + WebKit2 (4.1) window around `ui/server.py`. `omarchy/omega-agent` is a 
 | `run` | foreground (systemd / container) |
 | `stop` | stops what it started |
 | `status` | running?, address, engine state, model, log path |
-| `logs [-n 50]` | tail of `~/.local/share/omega-agent/web.log` |
+| `logs [-n 50]` | tail of `~/.local/share/omo-agent/web.log` |
 
 **Behaviour**
 
-- Same settings as the window (`~/.config/omega-agent/config.json`); `web_port` (8090) is optional.
+- Same settings as the window (`~/.config/omo-agent/config.json`); `web_port` (8090) is optional.
 - If 8090 is taken it refuses (you asked for that address). A busy API port that is not an engine is skipped to the next free one.
 - **An engine that already runs is used, not taken over**: it starts only the page in front of it, and `stop` stops only that. An engine it started itself is stopped with `omega stop --port`.
 - **Local only**: every address is `127.0.0.1`; there is no listen-elsewhere option (the agent can run commands). For a remote machine use an SSH tunnel with the same port on both ends: `ssh -L 8090:127.0.0.1:8090 user@host`.
 - Not set up: says exactly what is missing and exits 3.
 
-**systemd.** `--service` installs and enables `~/.config/systemd/user/omega-web.service` (`ExecStart=omega-web run`). On a server, `loginctl enable-linger $USER` keeps it running after logout.
+**systemd.** `--service` installs and enables `~/.config/systemd/user/omo-web.service` (`ExecStart=omo-web run`). On a server, `loginctl enable-linger $USER` keeps it running after logout.
 
 ## Per-model engine settings (`ui/model_profiles.py`)
 
@@ -92,14 +92,14 @@ Settings tuned for one model can crash the next. The config can hold per-model o
 
 ```json
 "models": {
-  "/home/you/omega-models/qwen3-coder-30b": {
+  "/home/you/omo-models/qwen3-coder-30b": {
     "vram": 7, "ctx": 8192, "ram": 8,
     "env": { "OMEGA_CUDA_CHAIN_POOL_GB": "1.0" }
   }
 }
 ```
 
-The settings file is `~/.config/omega-agent/config.json`; `OMEGA_CONFIG` (or the older `OMEGA_APP_CONFIG`) points the window, `omega-web`, the page server and `model_profiles` at another one. `model_profiles.apply()` rewrites `--vram/--ctx/--ram` and the environment for the model being started: its own profile, else the defaults. Used by `ui/models.py` `switch_model` and `omarchy/omega_agent.py` `start_service`. Paths are compared by real location. A profile may also hold `"name"`: the display name the user gave the model on the Models page (pencil next to the name; an empty name restores the original). It never renames the folder, so paths and ids stay valid. The context window chosen on the Models page is saved the same way (`model_profiles.set_ctx`). The trash button deletes the model's folder, omega's own `gguf/<name>` copy of the weights and this entry (`/models/delete`); GGUF files elsewhere, or ones another installed model still points at, stay on the disk.
+The settings file is `~/.config/omo-agent/config.json`; `OMEGA_CONFIG` (or the older `OMEGA_APP_CONFIG`) points the window, `omo-web`, the page server and `model_profiles` at another one. `model_profiles.apply()` rewrites `--vram/--ctx/--ram` and the environment for the model being started: its own profile, else the defaults. Used by `ui/models.py` `switch_model` and `omarchy/omo_agent.py` `start_service`. Paths are compared by real location. A profile may also hold `"name"`: the display name the user gave the model on the Models page (pencil next to the name; an empty name restores the original). It never renames the folder, so paths and ids stay valid. The context window chosen on the Models page is saved the same way (`model_profiles.set_ctx`). The trash button deletes the model's folder, omega's own `gguf/<name>` copy of the weights and this entry (`/models/delete`); GGUF files elsewhere, or ones another installed model still points at, stay on the disk.
 
 ## Where the page and engine launcher are customised
 
@@ -116,8 +116,8 @@ Everything for the window, web service and agent is **new files** (`omarchy/`, `
 ```
 c/                     engine + launcher (omega, openai_server.py, qwen36.c, qwen38.c, …)
 ui/                    chat UI (server.py, index.html, models.py) + the agent
-  agent/               Omega Code server side (see AGENT.md)
-  agent.js, agent.css  Omega Code page
+  agent/               Omo Code server side (see AGENT.md)
+  agent.js, agent.css  Omo Code page
   theme.css            colour tokens + glass layer (see docs/THEME.md)
   model_profiles.py    per-model engine flags
   tests/               unit, browser and real-model tests
@@ -130,5 +130,5 @@ desktop/, docker/, site/, tests/
 ## Tests that cover this
 
 - `ui/tests/test_app_recover.py`: the window starts the page when it is down.
-- `ui/tests/test_omega_web.py`: web service lifecycle and attaching to a running engine.
+- `ui/tests/test_omo_web.py`: web service lifecycle and attaching to a running engine.
 - `ui/tests/test_installer.py`: installer syntax, options, package lists, root without sudo.

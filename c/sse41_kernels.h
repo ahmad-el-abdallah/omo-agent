@@ -1,7 +1,7 @@
 #ifndef OMEGA_SSE41_KERNELS_H
 #define OMEGA_SSE41_KERNELS_H
 /*
- * sse41_kernels.h — shared SSE 4.1 primitives for Omega Agent engines.
+ * sse41_kernels.h — shared SSE 4.1 primitives for Omo Agent engines.
  *
  * The engines (c/deepseek_v4.c, c/omega_glm.c, c/kimi_k3.c, c/olmoe.c, c/inkling.c)
  * have an `#if defined(__AVX2__)` dispatch for fast paths and fall through to scalar

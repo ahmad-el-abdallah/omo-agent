@@ -34,7 +34,7 @@ MAX_WATCHERS = 16           # long polls and event streams at once: each one hol
 _watchers = threading.BoundedSemaphore(MAX_WATCHERS)
 SYSTEM_DIRS = ("/etc", "/usr", "/bin", "/sbin", "/lib", "/lib32", "/lib64", "/boot", "/proc", "/sys", "/dev", "/root", "/var", "/run")
 STATE_FILE = os.environ.get("OMEGA_AGENT_STATE") or os.path.join(            # OMEGA_AGENT_STATE: tests keep out of the real home
-    os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omega-code", "state.json")
+    os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omo-code", "state.json")
 SESSIONS_DIR = os.path.join(os.path.dirname(STATE_FILE), "sessions")      # saved sessions live beside the state file
 
 
@@ -57,7 +57,7 @@ class Service:
         # No default: the agent reads freely inside its workspace, so the user chooses it (never "everything in home")
         ws = os.environ.get("OMEGA_AGENT_WORKSPACE") or saved.get("workspace") or ""
         self.workspace = os.path.realpath(ws) if ws and os.path.isdir(ws) and not _system_dir(os.path.realpath(ws)) else None
-        # the owner's choice (Dec 2026): Omega Code starts in Auto (edits and commands inside the workspace run without asking; risky
+        # the owner's choice (Dec 2026): Omo Code starts in Auto (edits and commands inside the workspace run without asking; risky
         # ones, anything outside the workspace and skills still ask). Plan or Build last time is not resumed: a start is always Auto.
         self.mode = "auto"
         # the model settings the page's Think / effort / Search controls set; remembered across restarts

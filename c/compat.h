@@ -651,7 +651,7 @@ static inline void omega_print_launcher_help(const char *engine, const char *by_
         "\n"
         "The launcher needs Python 3 and picks the right engine for the model.\n"
         "(Running the engine by hand: %s)\n"
-        "Getting a model, step by step: https://github.com/ahmad-el-abdallah/omega-agent"
+        "Getting a model, step by step: https://github.com/ahmad-el-abdallah/omo-agent"
         "/blob/main/docs/quickstart.md\n",
         engine, run, run, run, run, by_hand);
     omega_hold_console();

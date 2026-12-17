@@ -92,7 +92,7 @@ class GLM53MirrorRoutingTests(unittest.TestCase):
         self.assertIn("(startup bandwidth probe)", SRC)
 
         # The old prototype silently used equal weights. That would violate
-        # Omega Agent's documented default mirror semantics.
+        # Omo Agent's documented default mirror semantics.
         self.assertNotIn("(equal fallback)", SRC)
         self.assertNotIn("using equal weights", SRC)
 

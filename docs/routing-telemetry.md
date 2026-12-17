@@ -2,11 +2,11 @@
 
 *The canonical reference for `.omega_usage` and `ROUTE_TRACE=`, and for `route_trace.h`,
 the header both are implemented in. Background and design discussion in
-[#700](https://github.com/ahmad-el-abdallah/omega-agent/issues/700).*
+[#700](https://github.com/ahmad-el-abdallah/omo-agent/issues/700).*
 
 ## Why one header
 
-Seven of Omega Agent's eight engines use this header: `omega_glm.c` (GLM-5.2),
+Seven of Omo Agent's eight engines use this header: `omega_glm.c` (GLM-5.2),
 `kimi_k3.c`, `inkling.c`, `olmoe.c`, `deepseek_v4.c`, `qwen38.c`, and
 `glm53.c`. Qwen3.6 is the one existing exception. The learning cache described in
 [tuning.md](tuning.md) is only as good as the history it reads. Before

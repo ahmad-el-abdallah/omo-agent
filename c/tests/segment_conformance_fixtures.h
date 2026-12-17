@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 /*
- * Dependency-free contract fixtures for every Omega Agent model family.
+ * Dependency-free contract fixtures for every Omo Agent model family.
  *
  * These are deliberately not model adapters and do not execute model math.
  * They model the distinct remote-state topologies so the common Segment ABI

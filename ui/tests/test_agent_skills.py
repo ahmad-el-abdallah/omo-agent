@@ -1,4 +1,4 @@
-"""Skills: what Omega Code saves from its mistakes for later sessions (ui/agent/skills.py), the `save_skill` tool and its card, the
+"""Skills: what Omo Code saves from its mistakes for later sessions (ui/agent/skills.py), the `save_skill` tool and its card, the
 step after a failed run that offers to save one, and the /agent/skills routes. A scripted fake gateway; files in temp folders.
 
     python3 -m unittest discover -s ui/tests

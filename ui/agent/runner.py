@@ -451,14 +451,14 @@ class Session:
             self.emit("status", phase="probe", since=time.time())
             c.tool_support, c.tool_support_model = toolcalls.probe(c, self.cancel), c.model_id
             if c.tool_support == "none":
-                self.emit("notice", level="warn", text="This model did not make a tool call in a simple test, so Omega Code may not "
+                self.emit("notice", level="warn", text="This model did not make a tool call in a simple test, so Omo Code may not "
                           "work well with it. A model trained for tool calling (such as Qwen) is needed to read and change files.")
         if speed.forced() is None and (c.prefill_tps is None or c.speed_model != c.model_id):
             self.emit("status", phase="speed", since=time.time())
             c.prefill_tps, c.speed_model = speed.measure(c, self.cancel), c.model_id
         if c.is_slow() and not self.slow_noted:
             self.slow_noted = True                # once per session: the "slow model" chip says it from then on
-            self.emit("notice", level="info", text="This model reads prompts slowly here (%s), so Omega Code is using shorter instructions "
+            self.emit("notice", level="info", text="This model reads prompts slowly here (%s), so Omo Code is using shorter instructions "
                       "and shorter tool outputs to keep each step quick. Steps can still take a minute or two; a bigger quant or more RAM "
                       "would make this model faster." % (speed.describe(c.prefill_tps) if c.prefill_tps else "forced by OMEGA_AGENT_SLOW"))
 

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""omega-web: run Omega Agent as a web service on localhost (no window, no GTK, standard library only), for a server, a cloud machine, or a desktop.
+"""omo-web: run Omo Agent as a web service on localhost (no window, no GTK, standard library only), for a server, a cloud machine, or a desktop.
 
-    omega-web start [--port 8090] [--no-wait]   start in the background; prints the address when it answers
-    omega-web run   [--port 8090]               the same, in the foreground (for systemd or a container); Ctrl+C / SIGTERM stops it
-    omega-web stop | status | logs [-n 50]
+    omo-web start [--port 8090] [--no-wait]   start in the background; prints the address when it answers
+    omo-web run   [--port 8090]               the same, in the foreground (for systemd or a container); Ctrl+C / SIGTERM stops it
+    omo-web stop | status | logs [-n 50]
 
-It reads the SAME settings as the desktop window, ~/.config/omega-agent/config.json (model, vram, ctx, ram, api_port, env, extra_args, and the
+It reads the SAME settings as the desktop window, ~/.config/omo-agent/config.json (model, vram, ctx, ram, api_port, env, extra_args, and the
 per-model profile of ui/model_profiles.py), so one setup serves both ways. The page is served on 127.0.0.1:8090 (key web_port in that file, or --port);
 the engine's API stays on 127.0.0.1:<api_port>. Nothing here ever binds another address: to reach a remote machine, forward the port yourself
 (for example ssh -L 8090:127.0.0.1:8090 host: use the same number on both ends, the page answers only to Host 127.0.0.1:8090 or localhost:8090).
 
 If an engine already answers on the API port (the desktop window's, or one you started) it is used as it is: only the page's server is started,
-and `stop` stops only what this command started, never the engine it attached to. Log: ~/.local/share/omega-agent/web.log.
+and `stop` stops only what this command started, never the engine it attached to. Log: ~/.local/share/omo-agent/web.log.
 """
 import argparse
 import json
@@ -34,23 +34,23 @@ def home():
 
 def paths():
     h = home()
-    data = h / ".local/share/omega-agent"
-    return {"conf": Path(os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG") or h / ".config/omega-agent/config.json"), "data": data, "log": data / "web.log", "state": data / "web.json"}
+    data = h / ".local/share/omo-agent"
+    return {"conf": Path(os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG") or h / ".config/omo-agent/config.json"), "data": data, "log": data / "web.log", "state": data / "web.json"}
 
 
 def find_omega():
-    for p in (home() / "omega/c/omega", home() / "Documents/omega-agent/c/omega", Path(__file__).resolve().parent.parent / "c/omega"):
+    for p in (home() / "omega/c/omega", home() / "Documents/omo-agent/c/omega", Path(__file__).resolve().parent.parent / "c/omega"):
         if p.exists():
             return str(p)
     return str(home() / "omega/c/omega")
 
 
 def defaults():
-    # the same defaults as the desktop window (omarchy/omega_agent.py), so one config file serves both
+    # the same defaults as the desktop window (omarchy/omo_agent.py), so one config file serves both
     env = {"OMEGA_CUDA_CHAIN_POOL_GB": "1.5"}
     if Path("/opt/cuda").exists():
         env["CUDA_HOME"] = "/opt/cuda"
-    return {"omega": find_omega(), "model": str(home() / "omega-models/qwen4-uncensored.omega"), "vram": 8, "ctx": 16384, "ram": 9,
+    return {"omega": find_omega(), "model": str(home() / "omo-models/qwen4-uncensored.omega"), "vram": 8, "ctx": 16384, "ram": 9,
             "api_port": 8100, "web_port": WEB_PORT, "env": env, "extra_args": [], "models": {}}
 
 
@@ -64,7 +64,7 @@ def load_config():
     except FileNotFoundError:
         pass
     except (OSError, ValueError) as e:
-        print("omega-web: ignoring bad config %s: %s" % (paths()["conf"], e), file=sys.stderr)
+        print("omo-web: ignoring bad config %s: %s" % (paths()["conf"], e), file=sys.stderr)
     return cfg
 
 
@@ -160,11 +160,11 @@ def launch(args, foreground=False):
     api = int(cfg["api_port"])
     st = running()
     if st:
-        print("omega-web is already running: http://127.0.0.1:%d (pid %d, %s)" % (st["web_port"], st["pid"], st["mode"]))
+        print("omo-web is already running: http://127.0.0.1:%d (pid %d, %s)" % (st["web_port"], st["pid"], st["mode"]))
         return 0
     gone = missing(cfg)
     if gone:
-        print("Omega Agent is not set up here. Missing:\n  " + "\n  ".join(gone) + "\nRun the installer (./install.sh --mode web), then try again.", file=sys.stderr)
+        print("Omo Agent is not set up here. Missing:\n  " + "\n  ".join(gone) + "\nRun the installer (./install.sh --mode web), then try again.", file=sys.stderr)
         return 3
     if not port_free(web):
         print("port %d is already in use: stop what uses it, or choose another with --port (or web_port in %s)" % (web, p["conf"]), file=sys.stderr)
@@ -178,7 +178,7 @@ def launch(args, foreground=False):
     try:
         cmd, env = build_command(cfg, api, web, attach)
     except OSError as e:
-        print("omega-web:", e, file=sys.stderr)
+        print("omo-web:", e, file=sys.stderr)
         return 3
     p["data"].mkdir(parents=True, exist_ok=True)
     log = open(p["log"], "w")
@@ -212,7 +212,7 @@ def launch(args, foreground=False):
             break
         time.sleep(0.5)
     else:
-        print("it did not answer within %d s: see `omega-web logs`" % limit, file=sys.stderr)
+        print("it did not answer within %d s: see `omo-web logs`" % limit, file=sys.stderr)
         return 1
     if foreground:
         while proc.poll() is None and not stopping:
@@ -226,7 +226,7 @@ def launch(args, foreground=False):
 def stop():
     st = read_state()
     if not st:
-        print("omega-web is not running")
+        print("omo-web is not running")
         return 0
     pid = st.get("pid")
     if alive(pid):
@@ -265,13 +265,13 @@ def status():
     st = running()
     cfg = load_config()
     if not st:
-        print("omega-web: not running")
+        print("omo-web: not running")
         gone = missing(cfg)
         if gone:
             print("not set up: missing " + "; ".join(gone))
         return 1
     api, web = st["api_port"], st["web_port"]
-    print("omega-web: running (pid %d, %s) since %s" % (st["pid"], st["mode"], time.strftime("%H:%M:%S", time.localtime(st["started"]))))
+    print("omo-web: running (pid %d, %s) since %s" % (st["pid"], st["mode"], time.strftime("%H:%M:%S", time.localtime(st["started"]))))
     print("  page   http://127.0.0.1:%d  %s" % (web, "answers" if page_up(web) else "not answering yet"))
     print("  engine port %d  %s" % (api, {"ok": "ready", "loading": "loading the model", None: "not answering"}[health(api)]))
     print("  model  %s" % st.get("model"))
@@ -290,7 +290,7 @@ def tail(n):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="omega-web", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="omo-web", description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("start", "run"):
         sp = sub.add_parser(name)

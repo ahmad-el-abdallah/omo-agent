@@ -4,7 +4,7 @@ A step-by-step guide for first-time users on **Linux**, **Windows**, and **macOS
 No prior experience with C, CUDA, or model conversion is assumed. If you get
 stuck, `./omega doctor` (below) tells you exactly what's missing.
 
-> **What you're setting up:** Omega Agent runs a very large Mixture-of-Experts model
+> **What you're setting up:** Omo Agent runs a very large Mixture-of-Experts model
 > (e.g. GLM-5.2, 744B parameters) on a normal machine by streaming the model's
 > experts from disk instead of needing them all in RAM. The engine is a single
 > C program; Python is only used once, to prepare the model files.
@@ -22,7 +22,7 @@ top folder.
 **Linux and macOS:**
 
 ```bash
-git clone https://github.com/ahmad-el-abdallah/omega-agent
+git clone https://github.com/ahmad-el-abdallah/omo-agent
 cd omega
 ./start-here.sh
 ```
@@ -69,7 +69,7 @@ omega setup
 Your machine
   CPU     13th Gen Intel(R) Core(TM) i7-1355U, 6 cores (12 threads), AVX2, AVX_VNNI
   RAM     27.3 GB (24.7 GB free now)
-  Disk    787 GB free in /home/me/omega-models
+  Disk    787 GB free in /home/me/omo-models
   GPU     Intel(R) Iris(R) Xe Graphics via Vulkan 1.3 (integrated, shares RAM)
   System  Ubuntu 24.04 LTS
 
@@ -107,7 +107,7 @@ Windows). `c/omega status` shows what is installed, whether it runs, its
 addresses and the speed of the last answer. To pick another model:
 `./start-here.sh --reconfigure`.
 
-**On WSL** keep the model on the Linux disk (the default, `~/omega-models`),
+**On WSL** keep the model on the Linux disk (the default, `~/omo-models`),
 never under `/mnt/c`. If WSL's own network is much slower than Windows' (it can
 be: 63 KB/s against 3.3 MB/s was measured on one machine), the setup offers to
 download through Windows' `curl.exe` into the same folder.
@@ -140,7 +140,7 @@ CPU-only by default.
 
 > **Shortcut — skip sections 1 and 2 entirely.** Prebuilt archives are published
 > for **Linux, macOS and Windows** on the
-> [Releases page](https://github.com/ahmad-el-abdallah/omega-agent/releases): unpack one,
+> [Releases page](https://github.com/ahmad-el-abdallah/omo-agent/releases): unpack one,
 > install [Python 3](https://www.python.org/downloads/), and jump straight to
 > [step 3](#3-get-the-model). The engine ships ready to run and the `omega`
 > launcher finds it next to itself — no compiler, no renaming, no configuration.
@@ -186,7 +186,7 @@ You have two options.
 
 **Option A — download a prebuilt binary (no compiler needed).**
 Grab `omega-<version>-windows-x86_64.zip` from the
-[Releases page](https://github.com/ahmad-el-abdallah/omega-agent/releases) and unzip it.
+[Releases page](https://github.com/ahmad-el-abdallah/omo-agent/releases) and unzip it.
 Inside you'll find:
 
 | File | What it is |
@@ -241,7 +241,7 @@ brew install libomp git python  # OpenMP for multithreading
 ## 2. Get the code and build the engine
 
 ```bash
-git clone https://github.com/ahmad-el-abdallah/omega-agent
+git clone https://github.com/ahmad-el-abdallah/omo-agent
 cd omega/c
 ./setup.sh
 ```
@@ -280,16 +280,16 @@ head, so speculative decoding stays off:
 Group scales matter: the older per-row int4 containers
 (`mateogrgic/…-int4-with-int8-mtp`, `jlnsrk/…`) measure ~9pp worse on quality
 benchmarks and are the root cause of the think-mode loops and never-terminating
-generations in [#455](https://github.com/ahmad-el-abdallah/omega-agent/issues/455) — the
+generations in [#455](https://github.com/ahmad-el-abdallah/omo-agent/issues/455) — the
 gs64 container cured every failing case in that report. (The int8 MTP head is
 also required: plain int4 heads disable speculative decoding, see
-[#8](https://github.com/ahmad-el-abdallah/omega-agent/issues/8).)
+[#8](https://github.com/ahmad-el-abdallah/omo-agent/issues/8).)
 
 Download it into a folder on a fast disk, e.g. `/nvme/glm52_i4` (Linux/macOS) or
 `D:\glm52_i4` (Windows). It is about **429 GB**, so make sure you have the space.
 
 The MTP head must be **int8, not int4** (int4 gives 0% draft acceptance,
-[#8](https://github.com/ahmad-el-abdallah/omega-agent/issues/8)). Check it with
+[#8](https://github.com/ahmad-el-abdallah/omo-agent/issues/8)). Check it with
 `ls -l <model>/out-mtp-*`: int8 (correct) is `3527131672 / 5366238584 / 1065950496`
 as three files, or a single `out-mtp-00000.safetensors` of `9959321520` bytes
 (the current upload of the recommended container ships it as one file: same
@@ -378,7 +378,7 @@ On Windows, in the MSYS2 UCRT64 shell (section 1):
 
 ```bash
 pacman -S --needed git make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libgomp
-git clone https://github.com/ahmad-el-abdallah/omega-agent
+git clone https://github.com/ahmad-el-abdallah/omo-agent
 cd omega/c
 make qwen36.exe ARCH=x86-64-v2
 ```

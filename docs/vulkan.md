@@ -1,6 +1,6 @@
 # Vulkan backend (any GPU with a Vulkan 1.2 driver)
 
-Omega Agent includes an opt-in Vulkan compute backend that runs the whole GLM
+Omo Agent includes an opt-in Vulkan compute backend that runs the whole GLM
 decode compute path on any GPU a Vulkan driver can see — no CUDA, no ROCm.
 That includes cards the vendor stacks have dropped (ROCm 7 removed Polaris:
 an RX 580 runs here via RADV) and, measured on an RX 9070 (RDNA4), it is

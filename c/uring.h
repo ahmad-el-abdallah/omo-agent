@@ -1,7 +1,7 @@
 #ifndef OMEGA_URING_H
 #define OMEGA_URING_H
 
-/* Minimal Linux io_uring reader.  Omega Agent owns the ring from one thread, queues
+/* Minimal Linux io_uring reader.  Omo Agent owns the ring from one thread, queues
  * a batch of positioned reads, and reaps CQEs without a userspace spin loop. */
 #ifdef __linux__
 

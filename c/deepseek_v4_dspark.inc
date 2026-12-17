@@ -1,4 +1,4 @@
-/* ================= Omega Agent DSpark-SSD: complete native drafter =============
+/* ================= Omo Agent DSpark-SSD: complete native drafter =============
  *
  * This is an original C implementation of the architecture described by the
  * DeepSeek-V4 checkpoint's own inference/model.py.  It intentionally does not

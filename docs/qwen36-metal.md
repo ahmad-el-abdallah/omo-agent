@@ -264,7 +264,7 @@ make -C c qwen36-canonical
 ```
 
 It repacks the same INT4 values, without requantization. The scales that
-Omega Agent's converter (`c/tools/convert_qwen36.py`) writes from a BF16
+Omo Agent's converter (`c/tools/convert_qwen36.py`) writes from a BF16
 checkpoint are max|w| / 7 of a bfloat16 max|w| (1e-12 / 7 for an all-zero
 group): when every scale is one, the file stores that bfloat16 in 2 bytes and
 the reader divides it by 7 again into the same F32 bits (layout 2, checked

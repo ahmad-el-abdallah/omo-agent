@@ -5,7 +5,7 @@
  * bytes the engine computes when it converts them at load. The engine maps
  * it and takes the matrices from it instead of converting them at start.
  *
- * Layout, in the host's byte order (little-endian on every target Omega Agent
+ * Layout, in the host's byte order (little-endian on every target Omo Agent
  * builds for):
  *   header  "QWEN36Q8", u32 version, u32 count, u64 fingerprint, u64 bytes
  *   table   count entries: name[104], i32 in, i32 out, u64 q, u64 scales

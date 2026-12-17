@@ -1,6 +1,6 @@
 # Environment Variables
 
-Reference for the environment variables read by the Omega Agent engine.
+Reference for the environment variables read by the Omo Agent engine.
 
 **Baseline generated from `dev @ def8419`** by scanning every `getenv()` / `getenv_utf8()` site in `c/*.c`, `c/*.h`, `c/*.cu` and `c/*.mm`. Individual entries are also maintained with their owning source. Defaults and behavior are taken from the source; see [MAINTAINING-DOCS.md](MAINTAINING-DOCS.md) to regenerate the full inventory after the code changes.
 

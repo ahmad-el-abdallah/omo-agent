@@ -1,4 +1,4 @@
-"""omega-web (omarchy/omega_web.py): the web service on localhost, with a FAKE engine launcher and a fake page server, so no model or GPU is needed.
+"""omo-web (omarchy/omo_web.py): the web service on localhost, with a FAKE engine launcher and a fake page server, so no model or GPU is needed.
 
     python3 -m unittest discover -s ui/tests
 """
@@ -20,7 +20,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "omarchy"))
-import omega_web as cw  # noqa: E402
+import omo_web as cw  # noqa: E402
 
 FAKE_OMEGA = '''#!%(py)s
 import http.server, json, os, socketserver, sys, threading, time
@@ -220,7 +220,7 @@ class StartStopTests(Base):
 class ForegroundTests(Base):
     def test_run_stays_in_the_foreground_and_stops_on_sigterm(self):
         env = dict(os.environ)
-        p = subprocess.Popen([sys.executable, os.path.join(ROOT, "omarchy", "omega_web.py"), "run"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        p = subprocess.Popen([sys.executable, os.path.join(ROOT, "omarchy", "omo_web.py"), "run"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         try:
             deadline = time.time() + 30
             while time.time() < deadline and not cw.page_up(self.web):

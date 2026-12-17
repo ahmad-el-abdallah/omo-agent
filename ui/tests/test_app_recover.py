@@ -1,6 +1,6 @@
 """The desktop window brings the chat page back when the engine runs and the page does not ("connection refused" after a model switch).
 
-omarchy/omega_agent.py needs GTK; the tests stub it, so they run anywhere. The page server started is the real ui/server.py."""
+omarchy/omo_agent.py needs GTK; the tests stub it, so they run anywhere. The page server started is the real ui/server.py."""
 import importlib
 import json
 import os
@@ -25,8 +25,8 @@ def load_app_module():
     sys.modules["gi.repository"] = fake.repository
     sys.path.insert(0, os.path.join(REPO, "omarchy"))
     try:
-        sys.modules.pop("omega_agent", None)
-        return importlib.import_module("omega_agent")
+        sys.modules.pop("omo_agent", None)
+        return importlib.import_module("omo_agent")
     finally:
         sys.path.pop(0)
         for k, v in saved.items():

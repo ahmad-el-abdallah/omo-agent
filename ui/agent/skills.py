@@ -1,4 +1,4 @@
-"""Skills: what Omega Code learned, kept for later sessions, like a small library of skills (called lessons until Dec 2026).
+"""Skills: what Omo Code learned, kept for later sessions, like a small library of skills (called lessons until Dec 2026).
 
 The model's weights never change, so it would make the same mistake in every new session. A skill has a short TITLE and a body that is
 a sentence or a short procedure ("run the tests: make -C c test, then ..."), up to MAX_CHARS and MAX_LINES; the user approved it. Every NEW
@@ -22,7 +22,7 @@ import uuid
 
 def _data_dir():
     return os.path.dirname(os.environ.get("OMEGA_AGENT_STATE") or os.path.join(
-        os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omega-code", "state.json"))
+        os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omo-code", "state.json"))
 
 
 ROOT = os.path.join(_data_dir(), "skills")

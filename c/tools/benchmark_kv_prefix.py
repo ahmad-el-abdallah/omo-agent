@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure cross-slot KV prefix adoption through Omega Agent's mux protocol."""
+"""Measure cross-slot KV prefix adoption through Omo Agent's mux protocol."""
 
 import argparse
 import json

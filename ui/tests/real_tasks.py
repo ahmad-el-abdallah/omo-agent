@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Omega Code against a REAL model: a few fixed tasks, each graded by looking at what is left on disk.
+"""Omo Code against a REAL model: a few fixed tasks, each graded by looking at what is left on disk.
 
 Not part of `unittest discover` (it needs the omega window's engine and takes minutes). Run it against a running omega:
 
@@ -241,7 +241,7 @@ def main():
                                                                                     row["tool_calls"], row["asked"], row["max_prompt_tokens"], row["note"]), flush=True)
     failed = [r for r in results if not r["ok"]]
     # put back what the tasks changed: the server saves its workspace (and settings) to the real state file, and the omega window
-    # would otherwise open Omega Code on the last task's temp folder
+    # would otherwise open Omo Code on the last task's temp folder
     back = {k: state[k] for k in ("mode", "thinking", "effort", "search") if k in state}
     if state.get("workspace"):
         back["workspace"] = state["workspace"]
@@ -249,7 +249,7 @@ def main():
         agent.req("POST", "/agent/sessions/new")
         agent.req("POST", "/agent/config", back)
     except Exception:   # noqa: BLE001
-        print("could not restore the workspace and settings: check Omega Code's workspace box")
+        print("could not restore the workspace and settings: check Omo Code's workspace box")
     try:
         end = agent.connect()                       # the speed is measured on the first message: now it is known
         sp = end.get("speed") or {}

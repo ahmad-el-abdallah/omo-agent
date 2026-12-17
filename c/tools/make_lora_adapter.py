@@ -1,4 +1,4 @@
-"""Create a omega-lora-v1 adapter directory for an Omega Agent snapshot.
+"""Create a omega-lora-v1 adapter directory for an Omo Agent snapshot.
 
 Writes adapter.safetensors (F32 lora_A [rank,I] / lora_B [O,rank]) + adapter.json
 with the base fingerprint computed from config.json — the same FNV-1a over the

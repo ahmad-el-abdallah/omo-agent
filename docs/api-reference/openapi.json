@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Omega Agent HTTP API",
+    "title": "Omo Agent HTTP API",
     "version": "1.0.0",
     "description": "OpenAI- and Anthropic-compatible inference endpoints plus local scheduler and dashboard telemetry."
   },
@@ -255,9 +255,9 @@
           "tools": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
           "tool_choice": { "oneOf": [{ "type": "string" }, { "type": "object", "additionalProperties": true }] },
           "reasoning_effort": { "type": "string" },
-          "enable_thinking": { "type": "boolean", "description": "Omega Agent extension for model reasoning output." },
-          "cache_slot": { "type": "integer", "minimum": 0, "maximum": 15, "description": "Omega Agent extension selecting an isolated KV context." },
-          "context_compaction": { "type": "string", "enum": ["auto", "off"], "description": "Omega Agent extension: auto summarizes the conversation's first messages when it outgrows the context, instead of answering context_length_exceeded." },
+          "enable_thinking": { "type": "boolean", "description": "Omo Agent extension for model reasoning output." },
+          "cache_slot": { "type": "integer", "minimum": 0, "maximum": 15, "description": "Omo Agent extension selecting an isolated KV context." },
+          "context_compaction": { "type": "string", "enum": ["auto", "off"], "description": "Omo Agent extension: auto summarizes the conversation's first messages when it outgrows the context, instead of answering context_length_exceeded." },
           "x_omega_ignore_leading_stop": { "type": "boolean", "description": "Ignore leading stop markers until non-whitespace output begins." }
         }
       },
@@ -315,7 +315,7 @@
           "usage": { "$ref": "#/components/schemas/Usage" },
           "compaction": {
             "type": "object",
-            "description": "Omega Agent extension, present when the turn ran on a summary of the conversation's first messages (context_compaction).",
+            "description": "Omo Agent extension, present when the turn ran on a summary of the conversation's first messages (context_compaction).",
             "properties": {
               "summarized_messages": { "type": "integer" },
               "summary": { "type": "string" }

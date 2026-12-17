@@ -107,7 +107,7 @@ class TorCase(unittest.TestCase):
         self.saved = (tor.PORTS, dict(tor.KIND), dict(tor._cache), model_profiles.CONFIG, list(onion.SCREEN_TERMS))
         tor._cache.update(at=0.0, val=None)
         self._cfgdir = tempfile.mkdtemp(prefix="onion-cfg-")
-        model_profiles.CONFIG = os.path.join(self._cfgdir, "config.json")           # never the owner's ~/.config/omega-agent/config.json
+        model_profiles.CONFIG = os.path.join(self._cfgdir, "config.json")           # never the owner's ~/.config/omo-agent/config.json
 
     def tearDown(self):
         tor.PORTS, tor.KIND = self.saved[0], self.saved[1]

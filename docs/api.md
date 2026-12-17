@@ -524,13 +524,13 @@ behavior.
 ## Connect a coding CLI or editor
 
 The API is OpenAI-compatible, so most coding CLIs and editor extensions work by
-pointing them at Omega Agent as an *OpenAI-compatible* provider. Three settings:
+pointing them at Omo Agent as an *OpenAI-compatible* provider. Three settings:
 
 - **Base URL** — `http://localhost:8000/v1`
 - **Model** — `glm-5.2-omega` (or whatever you pass to `--model-id`)
 - **API key** — any non-empty string, e.g. `local`
 
-Omega Agent needs **no** API key by default, but many clients refuse to start without
+Omo Agent needs **no** API key by default, but many clients refuse to start without
 one — give them any dummy value. The key is only enforced if you set `OMEGA_API_KEY`.
 
 Smoke-test the endpoint first (no key needed unless you set one):
@@ -557,12 +557,12 @@ aider --model openai/glm-5.2-omega     # the openai/ prefix routes to OPENAI_API
   "$schema": "https://charm.land/crush.json",
   "providers": {
     "omega": {
-      "name": "Omega Agent",
+      "name": "Omo Agent",
       "type": "openai-compat",
       "base_url": "http://localhost:8000/v1/",
       "api_key": "local",
       "models": [
-        { "name": "GLM-5.2 (Omega Agent)", "id": "glm-5.2-omega",
+        { "name": "GLM-5.2 (Omo Agent)", "id": "glm-5.2-omega",
           "context_window": 131072, "default_max_tokens": 1024 }
       ]
     }
@@ -590,7 +590,7 @@ KV configuration actually allows.
       "models": [
         {
           "id": "glm-5.2-omega",
-          "name": "GLM-5.2 (Omega Agent)",
+          "name": "GLM-5.2 (Omo Agent)",
           "contextWindow": 131072,
           "maxTokens": 1024
         }
@@ -607,7 +607,7 @@ the request inside what the gateway accepts by default. If you serve GLM-5.2
 and want its reasoning block, set `"reasoning": true` on the model and drop
 `supportsReasoningEffort` — the standard `reasoning_effort` field enables
 thinking on that engine. Then select the model with `pi --list-models` or the
-`/model` picker (`omega / GLM-5.2 (Omega Agent)`).
+`/model` picker (`omega / GLM-5.2 (Omo Agent)`).
 
 `contextWindow` is only the client's budget display — set it to whatever your
 KV configuration actually allows. Tool calling in pi works on the engines in

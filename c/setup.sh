@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Omega Agent — installazione su una macchina nuova (Linux x86-64, macOS, Windows/MinGW).
+# Omo Agent — installazione su una macchina nuova (Linux x86-64, macOS, Windows/MinGW).
 # Compila il motore e fa un self-test. Il MODELLO (~372 GB int4) va copiato a parte
 # o rigenerato con: omega convert --model <dir-su-ext4/NVMe>
 set -e
 cd "$(dirname "$0")"
-echo "🐦 Omega Agent — setup"
+echo "🐦 Omo Agent — setup"
 
 UNAME_S=$(uname -s)
 OMP_PROBE=".omega-omp-probe-$$"

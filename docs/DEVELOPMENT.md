@@ -1,6 +1,6 @@
 # Development Setup
 
-Complete guide for installing, running, updating, and developing Omega Agent on Arch/Omarchy or Debian/Ubuntu with NVIDIA.
+Complete guide for installing, running, updating, and developing Omo Agent on Arch/Omarchy or Debian/Ubuntu with NVIDIA.
 
 ## Requirements
 
@@ -20,14 +20,14 @@ Complete guide for installing, running, updating, and developing Omega Agent on 
 ### One-line (recommended)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash
 ```
 
 ### From a clone (read the script first)
 
 ```sh
-git clone https://github.com/ahmad-el-abdallah/omega-agent ~/omega-agent
-cd ~/omega-agent && ./install.sh
+git clone https://github.com/ahmad-el-abdallah/omo-agent ~/omo-agent
+cd ~/omo-agent && ./install.sh
 ```
 
 ### Options
@@ -54,8 +54,8 @@ The installer is **idempotent**: run again safely; it only does what's missing.
    - Debian/Ubuntu: `build-essential git python3 curl pciutils ca-certificates` (+ GTK/WebKit for `app`/`both`)
 3. **NVIDIA / CUDA**: Checks `lspci` + `nvidia-smi -L`. If driver fails, warns and builds CPU-only. If `/opt/cuda/bin/nvcc` missing, installs Arch `cuda` package (or prints `sudo apt-get install -y nvidia-cuda-toolkit` on Debian/Ubuntu). Exports `CUDA_HOME=/opt/cuda`.
 4. **Build** in `c/`: `qwen36` and `qwen38` with `make ... ARCH=native CUDA=1 CUDA_HOME=/opt/cuda CUDA_ARCH=native`; falls back to CPU on failure. GLM engine `omega` built after (optional).
-5. **Model** (optional): Downloads Qwen4-35B-A3B Uncensored from Hugging Face (AtomicChat), resumable with `curl -C -`, verified against pinned SHA-256. Second shard (11.5 GB n-gram table) is byte-identical across quants → hardlinked, not downloaded twice. Imports via `c/omega import` into `~/omega-models/`.
-6. **App**: Copies `omarchy/omega_agent.py` → `~/.local/share/omega-agent/`, launcher → `~/.local/bin/omega-agent`, menu entry → `~/.local/share/applications/omega.desktop`. Writes `~/.config/omega-agent/config.json` with defaults.
+5. **Model** (optional): Downloads Qwen4-35B-A3B Uncensored from Hugging Face (AtomicChat), resumable with `curl -C -`, verified against pinned SHA-256. Second shard (11.5 GB n-gram table) is byte-identical across quants → hardlinked, not downloaded twice. Imports via `c/omega import` into `~/omo-models/`.
+6. **App**: Copies `omarchy/omo_agent.py` → `~/.local/share/omo-agent/`, launcher → `~/.local/bin/omo-agent`, menu entry → `~/.local/share/applications/omega.desktop`. Writes `~/.config/omo-agent/config.json` with defaults.
 
 ### Where things go
 
@@ -63,18 +63,18 @@ The installer is **idempotent**: run again safely; it only does what's missing.
 |------|---------|
 | `~/omega` | Repository (when installed via `curl \| bash`) |
 | `~/models/` | Downloaded GGUF files |
-| `~/omega-models/` | Imported models (read GGUFs in place) |
-| `~/.config/omega-agent/config.json` | App settings: model, memory split, context, ports |
-| `~/.local/share/omega-agent/` | Window copy, logs, browser storage |
-| `~/.local/share/omega-code/` | Omega Code sessions, skills, notes, state |
-| `~/.local/bin/omega-agent`, `~/.local/bin/omega-web` | Commands |
+| `~/omo-models/` | Imported models (read GGUFs in place) |
+| `~/.config/omo-agent/config.json` | App settings: model, memory split, context, ports |
+| `~/.local/share/omo-agent/` | Window copy, logs, browser storage |
+| `~/.local/share/omo-code/` | Omo Code sessions, skills, notes, state |
+| `~/.local/bin/omo-agent`, `~/.local/bin/omo-web` | Commands |
 | `~/.local/share/applications/omega.desktop` | Menu entry |
 
 ## Run
 
 ### Desktop app
 
-- Open **Omega Agent** from the application menu, or run `omega-agent`.
+- Open **Omo Agent** from the application menu, or run `omo-agent`.
 - Window starts engine (~10 s), shows chat. **Closing the window stops the engine** and frees memory.
 - Ports: engine on **8100**, page on **8890**. If taken, picks free ones.
 - "Set up / repair" button opens `install.sh` in a terminal if config missing.
@@ -86,17 +86,17 @@ The installer is **idempotent**: run again safely; it only does what's missing.
 ./install.sh --mode web --yes         # or --mode both for both
 
 # Run
-omega-web start                     # background, prints READY http://127.0.0.1:8090
-omega-web status                    # running? address, engine state, model, log path
-omega-web logs -n 50                # last lines of ~/.local/share/omega-agent/web.log
-omega-web stop                      # stops what it started
-omega-web run                       # foreground (for systemd / containers)
+omo-web start                     # background, prints READY http://127.0.0.1:8090
+omo-web status                    # running? address, engine state, model, log path
+omo-web logs -n 50                # last lines of ~/.local/share/omo-agent/web.log
+omo-web stop                      # stops what it started
+omo-web run                       # foreground (for systemd / containers)
 ```
 
-- Same settings as window: `~/.config/omega-agent/config.json` (`model`, `vram`, `ctx`, `ram`, `api_port` 8100, `web_port` 8090, per-model profiles).
+- Same settings as window: `~/.config/omo-agent/config.json` (`model`, `vram`, `ctx`, `ram`, `api_port` 8100, `web_port` 8090, per-model profiles).
 - **Local only**: listens on `127.0.0.1` only. For remote machine: `ssh -L 8090:127.0.0.1:8090 user@host` (same port both ends).
-- If engine already running on API port, `omega-web` attaches to it and `stop` stops only the page.
-- `--service`: installs `~/.config/systemd/user/omega-web.service` (`ExecStart=omega-web run`), enables it. On server: `loginctl enable-linger $USER`.
+- If engine already running on API port, `omo-web` attaches to it and `stop` stops only the page.
+- `--service`: installs `~/.config/systemd/user/omo-web.service` (`ExecStart=omo-web run`), enables it. On server: `loginctl enable-linger $USER`.
 
 ### Engine directly (what the app runs for you)
 
@@ -105,7 +105,7 @@ omega-web run                       # foreground (for systemd / containers)
 export CUDA_HOME=/opt/cuda PATH=/opt/cuda/bin:$PATH
 
 # Start engine + page
-c/omega web --model ~/omega-models/qwen4-uncensored-iq2xs.omega \
+c/omega web --model ~/omo-models/qwen4-uncensored-iq2xs.omega \
   --vram 8 --ctx 16384 --ram 9 --port 8100 --ui-port 8890 --no-browser
 
 # Stop (always pass --port, default is 8000)
@@ -117,7 +117,7 @@ c/omega logs -n 50          # last log lines
 c/omega doctor              # read-only check
 c/omega plan --model <dir> --vram 8 --ctx 16384   # VRAM/RAM/SSD split
 c/omega tune --model <dir>  # measure and save fastest profile
-c/omega import <first-shard>.gguf --out ~/omega-models/<name>.omega
+c/omega import <first-shard>.gguf --out ~/omo-models/<name>.omega
 c/omega tui --model <dir>   # terminal chat
 ```
 
@@ -133,12 +133,12 @@ make -C c qwen38 qwen36 ARCH=native
 
 ## Settings
 
-`~/.config/omega-agent/config.json` (shared by window and `omega-web`):
+`~/.config/omo-agent/config.json` (shared by window and `omo-web`):
 
 ```json
 {
-  "omega": "~/omega-agent/c/omega",
-  "model": "~/omega-models/qwen4-uncensored-iq2xs.omega",
+  "omega": "~/omo-agent/c/omega",
+  "model": "~/omo-models/qwen4-uncensored-iq2xs.omega",
   "vram": 8,
   "ctx": 16384,
   "ram": 9,
@@ -147,9 +147,9 @@ make -C c qwen38 qwen36 ARCH=native
   "web_port": 8090,
   "env": { "CUDA_HOME": "/opt/cuda", "OMEGA_CUDA_CHAIN_POOL_GB": "1.5" },
   "extra_args": [],
-  "setup_cmd": "~/omega-agent/install.sh",
+  "setup_cmd": "~/omo-agent/install.sh",
   "models": {
-    "/home/you/omega-models/qwen3-coder-30b": { "vram": 7, "ctx": 8192, "ram": 8, "env": { "OMEGA_CUDA_CHAIN_POOL_GB": "1.0" } }
+    "/home/you/omo-models/qwen3-coder-30b": { "vram": 7, "ctx": 8192, "ram": 8, "env": { "OMEGA_CUDA_CHAIN_POOL_GB": "1.0" } }
   }
 }
 ```
@@ -160,7 +160,7 @@ make -C c qwen38 qwen36 ARCH=native
 ## Update
 
 ```sh
-cd ~/omega-agent && git pull && ./install.sh
+cd ~/omo-agent && git pull && ./install.sh
 ```
 
 - Rebuilds only what changed, keeps models and settings, copies new window.
@@ -170,15 +170,15 @@ cd ~/omega-agent && git pull && ./install.sh
 
 ```sh
 # Stop if running
-~/omega-agent/c/omega stop --port 8100
+~/omo-agent/c/omega stop --port 8100
 
-# Remove Omega Agent's data
-rm -rf ~/omega-agent ~/models/qwen4-35b-a3b-uncensored ~/models/qwen4-35b-a3b-uncensored-iq2xs ~/omega-models
-rm -rf ~/.config/omega-agent ~/.local/share/omega-agent ~/.local/share/omega-code
-rm -f ~/.local/bin/omega-agent ~/.local/bin/omega-web ~/.local/share/applications/omega.desktop
+# Remove Omo Agent's data
+rm -rf ~/omo-agent ~/models/qwen4-35b-a3b-uncensored ~/models/qwen4-35b-a3b-uncensored-iq2xs ~/omo-models
+rm -rf ~/.config/omo-agent ~/.local/share/omo-agent ~/.local/share/omo-code
+rm -f ~/.local/bin/omo-agent ~/.local/bin/omo-web ~/.local/share/applications/omega.desktop
 ```
 
-**Check each path first**, especially if you keep other models in `~/models` or `~/omega-models`. Model files are 24–44 GB.
+**Check each path first**, especially if you keep other models in `~/models` or `~/omo-models`. Model files are 24–44 GB.
 
 ## Testing
 
@@ -189,11 +189,11 @@ rm -f ~/.local/bin/omega-agent ~/.local/bin/omega-web ~/.local/share/application
 | Graded tasks against real model (needs running engine) | `python3 ui/tests/real_tasks.py` |
 | README checks (families, banner) and settings-doc checks | `cd c && python3 -m unittest tests.test_family_registry tests.test_settings_doc_subcommands` (read the root `README.md`: keep its version banner and every model-family name) |
 | Installer tests | `python3 ui/tests/test_installer.py` |
-| Web service tests | `python3 ui/tests/test_omega_web.py` |
+| Web service tests | `python3 ui/tests/test_omo_web.py` |
 | Search modes (fake SOCKS5 standing in for Tor) | `python3 -m unittest ui.tests.test_webmodes ui.tests.test_agent_search_modes` |
 | Web guard unchanged | `cd c && python3 -m unittest tests.test_ui_web_rebinding tests.test_ui_web_ddg tests.test_ui_gateway tests.test_ui_page_routes_peer` |
 
-**Important**: Run tests with `OMEGA_AGENT_STATE=<scratch file>` set — the agent keeps its settings/skills next to that path. A test talking to the real server would otherwise write into your real `~/.local/share/omega-code/`.
+**Important**: Run tests with `OMEGA_AGENT_STATE=<scratch file>` set — the agent keeps its settings/skills next to that path. A test talking to the real server would otherwise write into your real `~/.local/share/omo-code/`.
 
 ### Testing the installer
 
@@ -202,7 +202,7 @@ Never test against the real home. Use an isolated fake `$HOME` (a CUDA build tak
 ```sh
 S=<scratch>/e2e; mkdir -p $S/home && cd $S; REAL_MODELS=$HOME/models   # capture before HOME changes
 HOME=$S/home OMEGA_MODELS_DIR=$REAL_MODELS \
-  bash -c 'curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash -s -- --yes'
+  bash -c 'curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash -s -- --yes'
 ```
 
 Expect: clone to `$S/home/omega`, `build ok: qwen38 is a CUDA build`, `setup.status` = `ok`, the menu entry and config in the fake home, and the real model files byte-for-byte unchanged (compare `stat` before and after). Arguments reach a piped script only through `bash -s --`. The scratch tmpfs has about 7 GB: enough for a shallow clone plus the build, not a model. Not verified: the paths that install packages or CUDA, and the model download branch (this machine already has them).
@@ -213,7 +213,7 @@ Expect: clone to `$S/home/omega`, `build ok: qwen38 is a CUDA build`, `setup.sta
 
 ## Reference machine and performance
 
-The numbers below are from the machine Omega Agent was built on; treat them as a baseline, not a promise.
+The numbers below are from the machine Omo Agent was built on; treat them as a baseline, not a promise.
 
 **Hardware**: ASUS TUF Gaming A15 (FA507NVR), AMD Ryzen 7 with a Radeon 680M iGPU, **NVIDIA RTX 4060 Laptop, 8188 MiB**, 16 GB RAM (about 14 GiB usable), 952 GB SSD, 16 threads. Omarchy (Arch) + Hyprland on Wayland, `nvidia-open-dkms` 615.x, **CUDA 13.4 at `/opt/cuda`**, system Python 3.14. The desktop uses about 0.3 GB of VRAM, so about 7.3 GB is free when the engine starts.
 
@@ -223,7 +223,7 @@ The numbers below are from the machine Omega Agent was built on; treat them as a
 |---|---|
 | `~/models/qwen4-35b-a3b-uncensored-iq2xs/` | AtomicChat's Qwen4-35B-A3B-Uncensored **AD-IQ2_XS** (12.7 + 11.5 GB), the default |
 | `~/models/qwen4-35b-a3b-uncensored/` | the same model's **AD-IQ3_S** (19.6 + 11.5 GB; the second shard is the n-gram table) |
-| `~/omega-models/qwen4-uncensored-iq2xs.omega`, `~/omega-models/qwen4-uncensored.omega` | import directories (`omega import`, link mode: GGUFs read in place); picker names set in each `config.json` |
+| `~/omo-models/qwen4-uncensored-iq2xs.omega`, `~/omo-models/qwen4-uncensored.omega` | import directories (`omega import`, link mode: GGUFs read in place); picker names set in each `config.json` |
 
 The second shard is byte-identical in every quant (same SHA-256), so the two folders share one hardlinked file. Both imports resolve to the same API model id (`qwen4-35b-a3b-omega`). Architecture `qwen4exp`, 40 layers, 256 routed experts (8 per token) + 1 shared, about 3B active parameters. Text only (the 0.9 GB `mmproj` was not downloaded, so picture requests return 400).
 
@@ -253,7 +253,7 @@ The second shard is byte-identical in every quant (same SHA-256), so the two fol
 | `Q38_MTP=1` on IQ3_S | 5.4–6.3 | 7.5 | never: the verify copies run on the CPU |
 | `Q38_MTP=1` on IQ2_XS | 38.9–41.9 short | 159 | **never**: on a 9k prompt it loses VRAM, the device is lost and the engine falls to 0.3 tok/s |
 
-**Tried and dropped: Qwen3-Coder-30B-A3B** (Dec 2026). `~/omega-models/qwen3-coder-30b` (qwen36 engine, int4, 19.4 GB on disk, 8.1–8.3 GB of cold experts). With Qwen4's flags the GPU ran out of memory and the OOM killer killed the engine. With `--vram 7 --ctx 8192 --ram 8` and pool 1.0 GB it no longer crashes, but a cold 822–1197-token prompt takes 190–335 s (3.6–4.7 prompt tok/s), decode about 4 tok/s, and prefill reads about 900 MB/s from the SSD. Qwen4 on the same machine reads a cold 994-token prompt in 14.5 s. Not usable for the agent on this hardware; its profile remains as the per-model override example.
+**Tried and dropped: Qwen3-Coder-30B-A3B** (Dec 2026). `~/omo-models/qwen3-coder-30b` (qwen36 engine, int4, 19.4 GB on disk, 8.1–8.3 GB of cold experts). With Qwen4's flags the GPU ran out of memory and the OOM killer killed the engine. With `--vram 7 --ctx 8192 --ram 8` and pool 1.0 GB it no longer crashes, but a cold 822–1197-token prompt takes 190–335 s (3.6–4.7 prompt tok/s), decode about 4 tok/s, and prefill reads about 900 MB/s from the SSD. Qwen4 on the same machine reads a cold 994-token prompt in 14.5 s. Not usable for the agent on this hardware; its profile remains as the per-model override example.
 
 **Context costs**: a 16k window takes 5.2 GB, 32k 5.8–6.0 GB, 64k 6.2 GB of the 9 GB RAM budget, and the warm-expert cache shrinks to none, so decode drops about 29% at 32k and 50% at 64k (see [AGENT.md](AGENT.md#context-window-size)).
 
@@ -262,12 +262,12 @@ The second shard is byte-identical in every quant (same SHA-256), so the two fol
 ```
 install.sh                    # one-command installer (pacman/apt; app/web/both; idempotent)
 omarchy/
-  omega_agent.py              # GTK/WebKit window (starts omega web, stops on close)
-  omega-agent                 # 3-line launcher
-  omega_web.py              # web service (same page on 127.0.0.1:8090)
-  omega-web                 # 2-line launcher
-  omega-web.service         # systemd user service template
-ui/agent/                     # Omega Code server side
+  omo_agent.py              # GTK/WebKit window (starts omega web, stops on close)
+  omo-agent                 # 3-line launcher
+  omo_web.py              # web service (same page on 127.0.0.1:8090)
+  omo-web                 # 2-line launcher
+  omo-web.service         # systemd user service template
+ui/agent/                     # Omo Code server side
   runner.py                   # Session: loop, event log, approvals, Stop
   llm.py                      # streaming gateway client
   tools.py                    # read_file, edit_file, bash (own pg, timeout, output cap)
@@ -283,7 +283,7 @@ ui/agent/                     # Omega Code server side
   context.py                  # compaction (prune + digest)
   speed.py                    # slow-model detection
   model_profiles.py           # per-model engine flags
-ui/agent.js, ui/agent.css     # Omega Code page
+ui/agent.js, ui/agent.css     # Omo Code page
 ui/model_profiles.py          # per-model engine flags (also used by window)
 ui/tor.py, onion.py, webmodes.py  # search modes: Tor + SOCKS5 client, the four onion engines and onion pages, which network a call may use
 ui/tests/                     # unit, browser, and real-model tests

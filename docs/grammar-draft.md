@@ -1,9 +1,9 @@
 # Grammar-forced speculative drafts
 
 *The canonical reference for the `GRAMMAR=` draft source (method F). History: idea in
-[#48](https://github.com/ahmad-el-abdallah/omega-agent/issues/48), implementation in
-[#70](https://github.com/ahmad-el-abdallah/omega-agent/pull/70), consolidated write-up with A/B
-measurements and corrections in [#146](https://github.com/ahmad-el-abdallah/omega-agent/issues/146).*
+[#48](https://github.com/ahmad-el-abdallah/omo-agent/issues/48), implementation in
+[#70](https://github.com/ahmad-el-abdallah/omo-agent/pull/70), consolidated write-up with A/B
+measurements and corrections in [#146](https://github.com/ahmad-el-abdallah/omo-agent/issues/146).*
 
 ## The mechanism in one paragraph
 

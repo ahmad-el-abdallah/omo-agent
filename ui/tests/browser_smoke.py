@@ -124,9 +124,9 @@ class BrowserSmoke(unittest.TestCase):
         self.assertNotIn("fatal", out, out)
         self.assertEqual(out["errors"], [])
         s = out["steps"]
-        self.assertEqual(s["railOrder"][:3], ["chat", "agent", "monitor"])    # Omega Code is second, right after Chat
-        self.assertEqual(s["railTip"], "Omega Code")
-        self.assertEqual(s["viewTitle"], "Omega Code")
+        self.assertEqual(s["railOrder"][:3], ["chat", "agent", "monitor"])    # Omo Code is second, right after Chat
+        self.assertEqual(s["railTip"], "Omo Code")
+        self.assertEqual(s["viewTitle"], "Omo Code")
         self.assertEqual(s["emptyShownAtStart"], 1)
         self.assertTrue(s["sendDisabledWhenEmpty"])
         self.assertIn("workspace", s["noWorkspace"])

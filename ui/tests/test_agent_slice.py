@@ -16,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, ".."))
-_DATA = tempfile.mkdtemp(prefix="omega-code-test-")
+_DATA = tempfile.mkdtemp(prefix="omo-code-test-")
 os.environ["OMEGA_AGENT_PROBE"] = "0"            # the tool-support probe is an extra model call: only its own tests turn it on
 os.environ["XDG_DATA_HOME"] = _DATA            # the agent's state file goes here, never to the real home
 os.environ.pop("OMEGA_AGENT_WORKSPACE", None)
@@ -385,7 +385,7 @@ class LoopTests(unittest.TestCase):
 
     def test_the_model_is_told_who_it_is_and_which_model_runs_it(self):
         from agent import prompts
-        self.assertIn("Omega Code", prompts.SYSTEM)
+        self.assertIn("Omo Code", prompts.SYSTEM)
         self.assertIn("not Claude", prompts.SYSTEM)
         self.assertTrue(prompts.environment("/w", "build", "qwen4-uncensored").startswith("[model: qwen4-uncensored | workspace: /w"))
         self.assertIn("model: unknown", prompts.environment("/w", "build"))

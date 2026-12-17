@@ -12,8 +12,8 @@
  *
  * Version 2 additionally exposes final-head logits. Sampling policy and RNG
  * remain with the serving caller, while every model-specific final transform
- * and output-head implementation stays owned by Omega Agent. Registration is
- * explicit; ordinary Omega Agent executables do not use this API.
+ * and output-head implementation stays owned by Omo Agent. Registration is
+ * explicit; ordinary Omo Agent executables do not use this API.
  */
 
 #include <stddef.h>

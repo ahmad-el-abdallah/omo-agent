@@ -2,12 +2,12 @@
 #define OMEGA_SEGMENT_ADAPTERS_H
 
 /*
- * Explicit registration entry points for Omega Agent's built-in model adapters.
+ * Explicit registration entry points for Omo Agent's built-in model adapters.
  *
  * Each engine owns its implementation and is normally linked as a separate
  * executable/object.  A Segment consumer links the engines it wants and calls
  * the matching functions before the first adapter lookup.  The ordinary
- * Omega Agent CLI/server paths do not call these functions, so adding an adapter
+ * Omo Agent CLI/server paths do not call these functions, so adding an adapter
  * cannot change standalone inference or initialization order.
  */
 

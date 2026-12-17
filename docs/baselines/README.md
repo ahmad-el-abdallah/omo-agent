@@ -1,4 +1,4 @@
-# Omega Agent, SGLang and vLLM serving baseline
+# Omo Agent, SGLang and vLLM serving baseline
 
 This is a reproducible collection protocol, **not a measured performance ranking**.
 `c/tools/benchmark_baseline.py` reuses the existing HTTP harness. It does not start,
@@ -41,7 +41,7 @@ Choose the comparison explicitly:
 | `matched_artifact` | All three weight inventory hashes, formats and quantization descriptions must match | Matched-artifact performance observations, conditional on external quality and configuration checks |
 | `deployment` | Shared source model/tokenizer/template and workload; engine artifacts may differ | A comparison of complete deployment configurations, **not an isolated engine speedup** |
 
-An Omega Agent converted INT4 artifact and a vLLM NVFP4 checkpoint belong in
+An Omo Agent converted INT4 artifact and a vLLM NVFP4 checkpoint belong in
 `deployment`, even if they originated from the same model. Matching labels or
 hashes does not prove equal quality or backend numerical behavior.
 
@@ -68,9 +68,9 @@ least reach the largest concurrency; this does not guarantee sustained occupancy
 
 The plan rotates engine order to reduce systematic order bias:
 
-1. Omega Agent, SGLang, vLLM.
-2. SGLang, vLLM, Omega Agent.
-3. vLLM, Omega Agent, SGLang.
+1. Omo Agent, SGLang, vLLM.
+2. SGLang, vLLM, Omo Agent.
+3. vLLM, Omo Agent, SGLang.
 
 After manually starting the selected engine with the recorded configuration:
 

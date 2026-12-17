@@ -376,7 +376,7 @@ jobs:
             *"engine is not built"*) echo "FAIL: omega cannot find the packaged engine"; exit 1 ;;
           esac
           # The program name is plain ASCII "omega_glm" -- exactly what the banner prints.
-          # (The v1.1.0 tag build failed here when the banner still said "Omega Agent".)
+          # (The v1.1.0 tag build failed here when the banner still said "Omo Agent".)
           echo "$out" | grep -q "omega_glm" || { echo "FAIL: omega did not run"; exit 1; }
           echo "OK: omega locates the engine in the published archive"
           # Same reasoning for the chat UI: the files are there and its modules import.

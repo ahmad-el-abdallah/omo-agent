@@ -25,7 +25,7 @@ __nv_cvt_float_to_fp8(float v, int sat, int fmt) {
 #endif
 
 /* Native conversion follows the same approach as Naruto's
- * cuda_deepseek_quantization.cuh. Keep Omega Agent's ties-to-even and positive
+ * cuda_deepseek_quantization.cuh. Keep Omo Agent's ties-to-even and positive
  * zero convention; Naruto's software encoder uses a different tie rule. */
 __device__ __forceinline__ float e4m3(uint8_t bits) {
 #if defined(__HIP__) || defined(__HIP_PLATFORM_AMD__)

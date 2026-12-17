@@ -4021,8 +4021,8 @@ static const Cmd CMDS[] = {
     {"Copia l'ultima risposta", "Copy the last answer", "ctrl+y", 12},
     {"Copia l'ultimo blocco di codice", "Copy the last code block", "ctrl+k", 13},
     {"Conversazioni a lato", "Conversations sidebar", "ctrl+b", 5},
-    {"Omega Agent: le sue mosse", "Hummingbird: its moves", "", 8},
-    {"Mostra o nascondi il Omega Agent", "Show or hide the hummingbird", "", 9},
+    {"Omo Agent: le sue mosse", "Hummingbird: its moves", "", 8},
+    {"Mostra o nascondi il Omo Agent", "Show or hide the hummingbird", "", 9},
     {"Language: English", "Lingua: italiano", "", 6},
     {"Esci", "Quit", "ctrl+q", 7},
 };
@@ -4191,7 +4191,7 @@ static void draw_palette(void) {
         put(x, y + r, 0x2502, LINE, S2, 0);
         put(x + w - 1, y + r, 0x2502, LINE, S2, 0);
     }
-    text(x + 2, y + 1, w - 10, pal.mode == 2 ? T("Omega Agent", "Hummingbird") : pal.mode ? T("Modelli", "Models") : T("Comandi", "Commands"),
+    text(x + 2, y + 1, w - 10, pal.mode == 2 ? T("Omo Agent", "Hummingbird") : pal.mode ? T("Modelli", "Models") : T("Comandi", "Commands"),
          INK, S2, A_BOLD);
     textr(x + w - 2, y + 1, 4, "esc", FAINT, S2, 0);
     put(x + 2, y + 2, 0x203a, ACC, S2, A_BOLD);

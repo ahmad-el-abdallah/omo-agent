@@ -30,7 +30,7 @@
  *     format is a separate change.
  *
  * The affine format boundary holds: these blobs are unsigned uint32-packed
- * MLX Q4/Q8 with scale AND bias, never Omega Agent's signed-int4 QT fmt=4, and
+ * MLX Q4/Q8 with scale AND bias, never Omo Agent's signed-int4 QT fmt=4, and
  * they never enter the QT fmt namespace.
  *
  * Single-threaded by contract: only the engine's MoE loop touches the store

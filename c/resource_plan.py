@@ -2935,7 +2935,7 @@ _HIPINFO_UNITS = {"B": 1, "KB": 1024, "MB": 1024 ** 2,
 
 
 def _hipinfo_executable():
-    """Locate hipInfo.exe, preferring the runtime Omega Agent will actually bind.
+    """Locate hipInfo.exe, preferring the runtime Omo Agent will actually bind.
 
     rocm-smi does not exist on Windows -- neither the HIP SDK installer nor a
     source build ships it -- so the rocm-smi probe below finds nothing there and
@@ -3113,7 +3113,7 @@ def plans_placement(gpu):
     are not the same thing. ``free_bytes`` normally carries both, because a
     discrete card's free VRAM *is* the budget. It is ``None`` for a device that
     exists and is worth reporting but whose free memory has not been qualified
-    as an Omega Agent budget -- today, a Windows AMD part found through hipInfo,
+    as an Omo Agent budget -- today, a Windows AMD part found through hipInfo,
     where the GPU and the host draw on one physical pool and the relationship
     between the runtime's free figure and host-available memory has not been
     measured.

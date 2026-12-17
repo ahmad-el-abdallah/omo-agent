@@ -417,7 +417,7 @@ def content_text(content, param):
     parts = []
     for index, part in enumerate(content):
         if not isinstance(part, dict) or part.get("type") not in ("text", "input_text"):
-            raise APIError(400, "Omega Agent currently supports text message content only.",
+            raise APIError(400, "Omo Agent currently supports text message content only.",
                            f"{param}.{index}", "unsupported_content_type")
         if not isinstance(part.get("text"), str):
             raise APIError(400, "Text content parts require a string `text` field.",
@@ -2711,7 +2711,7 @@ def _muse_content(content, where):
     out = []
     for index, part in enumerate(content):
         if not isinstance(part, dict) or part.get("type") not in ("text", "input_text", "output_text"):
-            raise APIError(400, "Omega Agent currently supports text message content only.",
+            raise APIError(400, "Omo Agent currently supports text message content only.",
                            f"{where}.{index}", "unsupported_content_type")
         if not isinstance(part.get("text"), str):
             raise APIError(400, "Text content parts require a string `text` field.", f"{where}.{index}.text")
@@ -6016,7 +6016,7 @@ def _anthropic_block_text(blocks, param, images=None):
             images.append(_anthropic_image_part(block, where))
             continue
         if not isinstance(block, dict) or block.get("type") != "text":
-            raise APIError(400, "Omega Agent currently supports text blocks only here.",
+            raise APIError(400, "Omo Agent currently supports text blocks only here.",
                            where, "unsupported_content_type")
         if not isinstance(block.get("text"), str):
             raise APIError(400, "Text blocks require a string `text` field.", f"{where}.text")
@@ -6116,7 +6116,7 @@ def anthropic_to_openai(body):
                                    where, "unsupported_content_type")
                 carried.extend(pictures)
             else:
-                raise APIError(400, "Omega Agent supports `text`, `image`, `tool_use` and "
+                raise APIError(400, "Omo Agent supports `text`, `image`, `tool_use` and "
                                "`tool_result` content blocks only.", f"{where}.type",
                                "unsupported_content_type")
         # tool results precede the user's own text: they answer the previous assistant turn
@@ -6470,19 +6470,19 @@ def generation_options(body, limit):
     if isinstance(n, bool) or not isinstance(n, int):
         raise APIError(400, "`n` must be an integer.", "n", "invalid_value")
     if n != 1:
-        raise APIError(400, "Omega Agent currently supports `n=1` only.", "n", "unsupported_value")
+        raise APIError(400, "Omo Agent currently supports `n=1` only.", "n", "unsupported_value")
     best_of = body.get("best_of", 1)
     if best_of is not None and (isinstance(best_of, bool) or not isinstance(best_of, int)):
         raise APIError(400, "`best_of` must be an integer.", "best_of", "invalid_value")
     if best_of not in (None, 1):
-        raise APIError(400, "Omega Agent currently supports `best_of` equal to 1 only.",
+        raise APIError(400, "Omo Agent currently supports `best_of` equal to 1 only.",
                        "best_of", "unsupported_value")
     logit_bias = body.get("logit_bias")
     if logit_bias not in (None, {}):
-        raise APIError(400, "Omega Agent does not support a non-empty `logit_bias` yet.",
+        raise APIError(400, "Omo Agent does not support a non-empty `logit_bias` yet.",
                        "logit_bias", "unsupported_value")
     if body.get("suffix") is not None:
-        raise APIError(400, "Omega Agent does not support `suffix` infill yet.",
+        raise APIError(400, "Omo Agent does not support `suffix` infill yet.",
                        "suffix", "unsupported_parameter")
     modalities = body.get("modalities")
     if modalities is not None:
@@ -6491,10 +6491,10 @@ def generation_options(body, limit):
             raise APIError(400, "`modalities` must be a non-empty array of strings.",
                            "modalities", "invalid_value")
         if "audio" in modalities:
-            raise APIError(400, "Omega Agent does not support audio output via `modalities`.",
+            raise APIError(400, "Omo Agent does not support audio output via `modalities`.",
                            "modalities", "unsupported_value")
         if any(item != "text" for item in modalities):
-            raise APIError(400, "Omega Agent supports only text output via `modalities`.",
+            raise APIError(400, "Omo Agent supports only text output via `modalities`.",
                            "modalities", "unsupported_value")
     # `tools`/`functions` are handled by render_chat (declaration) + parse_tool_calls (output).
     validate_tools(body)
@@ -11075,7 +11075,7 @@ class APIHandler(BaseHTTPRequestHandler):
 
     def anthropic_messages(self, body, request_id):
         if body.get("top_k") not in (None, [], ""):
-            raise APIError(400, "Omega Agent does not support `top_k` (top-k sampling) yet.",
+            raise APIError(400, "Omo Agent does not support `top_k` (top-k sampling) yet.",
                            "top_k", "unsupported_value")
         client_stops = body.get("stop_sequences")
         if client_stops is None:
@@ -11422,7 +11422,7 @@ class APIHandler(BaseHTTPRequestHandler):
             self.generation(body, prompt, request_id, False)
             return
         if not isinstance(prompt, str):
-            raise APIError(400, "Omega Agent currently requires `prompt` to be a string.", "prompt")
+            raise APIError(400, "Omo Agent currently requires `prompt` to be a string.", "prompt")
         if not prompt:
             raise APIError(400, "`prompt` must not be empty.", "prompt")
         self.generation(body, prompt, request_id, False)

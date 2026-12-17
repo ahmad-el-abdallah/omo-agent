@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Move an earlier install's data to Omega Agent's names. Safe to run again: it only moves what is still under an old name and
+"""Move an earlier install's data to Omo Agent's names (two generations: the first name -> Omega, Omega -> Omo). Safe to run again: it only moves what is still under an old name and
 never overwrites something that already exists under the new one.  `migrate_legacy.py --dry-run` prints what it would do.
 
 What moves (old -> new):
@@ -10,6 +10,10 @@ What moves (old -> new):
   ~/.local/bin, menu entry, icon, systemd unit
   --folder OLD NEW              the project folder was renamed: skills and notes are keyed by a hash of the folder path, and sessions
                                 and settings remember it, so they are re-keyed too.
+Omega -> Omo (the second step, runs after the first):
+  ~/.config/omega-agent -> ~/.config/omo-agent, ~/.local/share/omega-agent -> omo-agent, ~/.local/share/omega-code -> omo-code,
+  ~/omega-models -> ~/omo-models, the launchers omega-agent/omega-web -> omo-agent/omo-web, the menu entry and the systemd unit.
+  The engine keeps its names (c/omega, OMEGA_*, *.omega model folders, the "omega" key of config.json).
 The old names are written split up so the project's own text search stays clean of them.
 """
 import hashlib
@@ -139,15 +143,50 @@ def sha16(path):
 def migrate_folder(old, new):
     """the project folder moved from old to new: re-key what was filed under it"""
     old, new = Path(old).resolve() if Path(old).exists() else Path(old), Path(new)
-    data = HOME / ".local/share/omega-code"
+    data = HOME / ".local/share/omo-code"
     for sub in ("skills", "notes"):
         a, b = data / sub / f"{sha16(old)}.json", data / sub / f"{sha16(new)}.json"
         move(a, b)
     for f in [data / "state.json", *sorted((data / "sessions").glob("*/meta.json"))]:
         rewrite_file(f, lambda t: t.replace(str(old), str(new)))
-    cfg = HOME / ".config/omega-agent/config.json"
+    cfg = HOME / ".config/omo-agent/config.json"
     if cfg.exists():
         rewrite_file(cfg, lambda t: t.replace(str(old), str(new)))
+
+
+def omo_text(text):
+    home = str(HOME)
+    text = text.replace(f"{home}/Documents/omega-agent", f"{home}/Documents/omo-agent")
+    for a, b in (("omega-agent", "omo-agent"), ("omega_agent", "omo_agent"), ("omega-web", "omo-web"), ("omega_web", "omo_web"),
+                 ("omega-code", "omo-code"), ("omega-models", "omo-models"), ("Omega Agent", "Omo Agent"), ("Omega Code", "Omo Code")):
+        text = text.replace(a, b)
+    return text
+
+
+def migrate_omega_to_omo():
+    for a, b in ((".config/omega-agent", ".config/omo-agent"), (".local/share/omega-agent", ".local/share/omo-agent"),
+                 (".local/share/omega-code", ".local/share/omo-code"), ("omega-models", "omo-models")):
+        move(HOME / a, HOME / b)
+    cfg = HOME / ".config/omo-agent/config.json"
+    if cfg.exists():
+        rewrite_file(cfg, omo_text)
+    models = HOME / "omo-models"
+    if models.is_dir():
+        for d in sorted(p for p in models.iterdir() if p.is_dir()):
+            for name in ("config.json", "gguf.json", ".omega_analysis.json", ".omega-download.json"):
+                if (d / name).is_file():
+                    rewrite_file(d / name, omo_text)
+    app = HOME / ".local/share/omo-agent"
+    for old, new in (("omega_agent.py", "omo_agent.py"), ("omega_web.py", "omo_web.py")):
+        move(app / old, app / new)
+    for old, new in (("omega-agent", "omo-agent"), ("omega-web", "omo-web")):
+        move(HOME / ".local/bin" / old, HOME / ".local/bin" / new)
+    move(HOME / ".local/share/applications/omega-agent.desktop", HOME / ".local/share/applications/omo-agent.desktop")
+    move(HOME / ".config/systemd/user/omega-web.service", HOME / ".config/systemd/user/omo-web.service")
+    for f in (HOME / ".local/bin/omo-agent", HOME / ".local/bin/omo-web", HOME / ".local/share/applications/omo-agent.desktop",
+              HOME / ".config/systemd/user/omo-web.service"):
+        if f.is_file():
+            rewrite_file(f, omo_text)
 
 
 def main():
@@ -157,6 +196,7 @@ def main():
     migrate_models()
     migrate_config()
     migrate_launchers()
+    migrate_omega_to_omo()
     if "--folder" in sys.argv:
         i = sys.argv.index("--folder")
         migrate_folder(sys.argv[i + 1], sys.argv[i + 2])

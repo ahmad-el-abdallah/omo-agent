@@ -1,6 +1,6 @@
 # OLMoE as a second ExpertStore consumer
 
-Continuation of https://github.com/ahmad-el-abdallah/omega-agent/discussions/1057, based on
+Continuation of https://github.com/ahmad-el-abdallah/omo-agent/discussions/1057, based on
 upstream dev `5cfb55bd`. Serving transport work is tracked separately in #2654.
 
 ## Implemented boundary

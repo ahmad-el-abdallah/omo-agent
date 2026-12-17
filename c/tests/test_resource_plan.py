@@ -797,7 +797,7 @@ class ResourcePlanTest(unittest.TestCase):
 
     # --- identity-only devices -------------------------------------------
     # A device can be discovered without its free memory being qualified as a
-    # Omega Agent placement budget. That is the state of a Windows AMD device found
+    # Omo Agent placement budget. That is the state of a Windows AMD device found
     # through hipInfo: the runtime may well report a free figure, but on an
     # integrated part it describes the same physical pages the host RAM tier is
     # already counting. Until a later slice qualifies that relationship, such a
@@ -1046,7 +1046,7 @@ memInfo.free:                     23.50 GB (97%)
             with mock.patch.object(sys, "platform", "win32"), \
                  mock.patch.dict(os.environ, env, clear=False):
                 self.assertEqual(_hipinfo_executable(), chosen / "hipInfo.exe")
-            # With no Omega Agent-specific runtime selected, the SDK root is used.
+            # With no Omo Agent-specific runtime selected, the SDK root is used.
             with mock.patch.object(sys, "platform", "win32"), \
                  mock.patch.dict(os.environ, {"HIP_PATH": str(stale.parent)}, clear=True):
                 self.assertEqual(_hipinfo_executable(), stale / "hipInfo.exe")

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "omega-engine"
 dynamic = ["version"]
-description = "Omega Agent: a local LLM engine and coding agent"
+description = "Omo Agent: a local LLM engine and coding agent"
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
@@ -46,8 +46,8 @@ vision = [   # pictures through the gateway (the towers' preprocessors)
 omega = "omega.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/ahmad-el-abdallah/omega-agent"
-Issues = "https://github.com/ahmad-el-abdallah/omega-agent/issues"
+Homepage = "https://github.com/ahmad-el-abdallah/omo-agent"
+Issues = "https://github.com/ahmad-el-abdallah/omo-agent/issues"
 
 [tool.setuptools.dynamic]
 version = {attr = "omega._version.__version__"}

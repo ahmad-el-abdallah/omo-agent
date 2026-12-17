@@ -359,7 +359,7 @@ with `"capabilities": ["image_generation"]` and its size rules;
 ## Edit one reference image
 
 Install Pillow in the Python environment that runs `omega`. Pass a PNG,
-JPEG, or WebP reference with `--image`. Omega Agent resizes it once for the
+JPEG, or WebP reference with `--image`. Omo Agent resizes it once for the
 text encoder and the DiT. Use the generation options above for output
 size, steps, and seed.
 
@@ -407,7 +407,7 @@ Measured on a server with 8 Zen 4 cores (AVX-512, 8 OpenMP threads), 768x512,
 - Without VNNI the transformer takes the f32 activations. An i5-10500H (6 cores, AVX2 and FMA,
   32 GB) drew 512x512 at 8 steps in 7.7 min with `omega run` (load included) and at 12 steps in
   10.9 min, peak RSS about 15.5 GB
-  ([#2221](https://github.com/ahmad-el-abdallah/omega-agent/issues/2221)).
+  ([#2221](https://github.com/ahmad-el-abdallah/omo-agent/issues/2221)).
 - For reference, the diffusers pipeline in PyTorch runs the same step in
   17.2 s in bf16 on the same machine, and its f32 run peaked at 31.8 GB of
   RAM; omega stays within 9 GB and needs neither Python nor torch to

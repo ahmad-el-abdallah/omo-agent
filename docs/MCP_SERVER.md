@@ -66,7 +66,7 @@ A client that only takes a command line: `python3 /home/me/omega/c/omega mcp`.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `detect_hardware` | `target_dir` (optional) | RAM total and free, free disk in `target_dir` (default `~/omega-models`) with the WSL `/mnt/<drive>` warning, CPU name and features, the Vulkan device the engine would use (type, memory budget), NVIDIA cards, and a `summary` text |
+| `detect_hardware` | `target_dir` (optional) | RAM total and free, free disk in `target_dir` (default `~/omo-models`) with the WSL `/mnt/<drive>` warning, CPU name and features, the Vulkan device the engine would use (type, memory budget), NVIDIA cards, and a `summary` text |
 | `recommend_models` | `target_dir`, `include_unfit` | the models that fit, each with `download_gb`, `ram_min_gb`, `ram_good_gb`, `dense_gb`, `status`, `reason`, and the `recommended` id; `fits_means` explains what fitting means |
 | `install` | `model`, `target_dir`, `model_dir`, `backend` (`auto`, `cpu`, `vulkan`, `cuda`), `port`, `start` (default true), `wait_seconds` (default 0) | starts a background `omega setup --yes` job and returns its pid and log; with `wait_seconds` it waits that long and reports progress |
 | `start` | `open_browser` (default false), `wait_seconds` | starts the configured server in the background; returns its state and URLs |

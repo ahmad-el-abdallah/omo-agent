@@ -59,14 +59,14 @@ class WindowsHost(unittest.TestCase):
     def test_claude_in_wsl_opens_in_the_folder_as_wsl_has_it(self):
         ok, msg = agents.launch("claude", "q38", "C:\\Users\\u\\Desktop", "", "http://127.0.0.1:8000", "http://127.0.0.1:18790")
         self.assertTrue(ok, msg)
-        self.assertEqual(self.started, ["wsl.exe -d Ubuntu -- bash -l /home/u/.cache/omega-codes/claude.sh"])
-        with open(os.path.join(self.share, "home", "u", ".cache", "omega-codes", "claude.sh"), "rb") as f:
+        self.assertEqual(self.started, ["wsl.exe -d Ubuntu -- bash -l /home/u/.cache/omo-codes/claude.sh"])
+        with open(os.path.join(self.share, "home", "u", ".cache", "omo-codes", "claude.sh"), "rb") as f:
             script = f.read().decode()
         self.assertNotIn("\r", script)
         self.assertIn("cd '/mnt/c/Users/u/Desktop' || exit 1", script)
         self.assertIn("export ANTHROPIC_BASE_URL='http://127.0.0.1:8000'", script)
-        self.assertIn(["wsl.exe", "-d", "Ubuntu", "-e", "chmod", "700", "/home/u/.cache/omega-codes",
-                       "/home/u/.cache/omega-codes/claude.sh"], self.calls)
+        self.assertIn(["wsl.exe", "-d", "Ubuntu", "-e", "chmod", "700", "/home/u/.cache/omo-codes",
+                       "/home/u/.cache/omo-codes/claude.sh"], self.calls)
 
     def test_a_server_wsl_cannot_reach_is_said_before_any_window(self):
         self.reach = ""

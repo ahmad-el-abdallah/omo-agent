@@ -8,7 +8,7 @@ rem chat in your browser.
 rem Later runs: start omega straight away.
 rem
 rem Options are passed through to `omega setup`, for example:
-rem     START-HERE.bat --model qwen3-coder-30b --dir D:\omega-models
+rem     START-HERE.bat --model qwen3-coder-30b --dir D:\omo-models
 rem     START-HERE.bat --reconfigure          choose another model
 rem     START-HERE.bat --no-gpu               CPU only
 rem Stop: close this window, or press Ctrl+C in it.

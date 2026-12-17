@@ -1,3 +1,0 @@
-#!/bin/sh
-# omega-web: Omega Agent as a web service on localhost:8090 (no window needed). See: omega-web --help
-exec python3 "${OMEGA_WEB_HOME:-$HOME/.local/share/omega-agent}/omega_web.py" "$@"

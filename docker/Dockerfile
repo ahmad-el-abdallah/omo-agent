@@ -8,7 +8,7 @@ RUN apt-get update && \
 
 # Let's clone the repository
 WORKDIR /app
-RUN git clone https://github.com/ahmad-el-abdallah/omega-agent .
+RUN git clone https://github.com/ahmad-el-abdallah/omo-agent .
 WORKDIR /app/c
 # It's time to compile
 RUN ./setup.sh && ./omega build

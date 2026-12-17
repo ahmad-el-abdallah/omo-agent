@@ -107,7 +107,7 @@ For guidance about gcc optimizations, a good source cab be: `https://wiki.gentoo
 \
 **omega_glm.exe and omega_cuda.*** build from MS Visual Studio and Nvidia CUDA Toolkit:\
 \
-> **Build from a git clone, inside `c/`.** The release zip ships the engines and the Python only, no `Makefile` and no `backend_cuda.cu`: `make cuda-dll` in the unzipped release folder answers `No rule to make target 'cuda-dll'` (#1405). `git clone https://github.com/ahmad-el-abdallah/omega-agent`, then every `make` below runs in `omega\c`.\
+> **Build from a git clone, inside `c/`.** The release zip ships the engines and the Python only, no `Makefile` and no `backend_cuda.cu`: `make cuda-dll` in the unzipped release folder answers `No rule to make target 'cuda-dll'` (#1405). `git clone https://github.com/ahmad-el-abdallah/omo-agent`, then every `make` below runs in `omega\c`.\
 Microsoft Visual Studio tools includes a `vcvars64.bat` batch file that appropriately sets all the paths. \
 It is in `"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"`\
 \
@@ -340,7 +340,7 @@ available.
 
 **Measured on a single RTX 5070 Ti + Core Ultra 9 (32 GB RAM):** CPU-only 0.63
 → CUDA attention+dense 0.72 → **1.07 tok/s** with the GPU-resident pipeline at
-decode ([#273](https://github.com/ahmad-el-abdallah/omega-agent/issues/273), merged in #274).
+decode ([#273](https://github.com/ahmad-el-abdallah/omo-agent/issues/273), merged in #274).
 
 ## AMD GPU
 
@@ -427,7 +427,7 @@ than one ROCm/HIP install it can point somewhere you did not intend. Override it
 ```powershell
 $env:HIP_PATH = $sdk          # the SDK you actually want, for this shell only
 # ROCM_PATH / ROCM_HOME / HIP_DEVICE_LIB_PATH are read by the ROCm toolchain, not
-# by Omega Agent; clear them so a second install cannot redirect headers or bitcode:
+# by Omo Agent; clear them so a second install cannot redirect headers or bitcode:
 Remove-Item env:ROCM_PATH, env:ROCM_HOME, env:HIP_DEVICE_LIB_PATH -EA SilentlyContinue
 ```
 
@@ -498,7 +498,7 @@ shipped SDKs do provide, in the same directory as `amdhip64_7.dll`. It comes
 from the HIP environment you already installed to build the backend — no extra
 Python package, no third-party dependency.
 
-Omega Agent looks for it in this order, and stops at the first hit:
+Omo Agent looks for it in this order, and stops at the first hit:
 
 1. **`OMEGA_HIP_RUNTIME_DIR`** — the directory you already point at the HIP
    runtime. `hipInfo.exe` sits beside `amdhip64_7.dll` there, so its answer
@@ -519,7 +519,7 @@ measurement.
 #### Reported, but not planned against — and why
 
 `hipInfo` reports the device name, `gcnArchName`, `isIntegrated`, and **both**
-`memInfo.total` and `memInfo.free`. Omega Agent records the identity, marks
+`memInfo.total` and `memInfo.free`. Omo Agent records the identity, marks
 `isIntegrated: 1` as unified memory, and takes the total.
 
 It deliberately does **not** use `memInfo.free` as a placement budget, because
@@ -562,7 +562,7 @@ fabricated in place of a measurement.
 
 None of this prevents you from running on the GPU. Every environment variable
 in this document still works exactly as documented — this governs only what
-Omega Agent will turn on *by itself*. Qualifying a safe automatic budget on shared
+Omo Agent will turn on *by itself*. Qualifying a safe automatic budget on shared
 memory needs allocation measurements on real hardware, and that is deliberately
 left to a later change rather than guessed at here.
 

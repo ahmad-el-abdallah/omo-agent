@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Omega Agent are documented here.
+All notable changes to Omo Agent are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]

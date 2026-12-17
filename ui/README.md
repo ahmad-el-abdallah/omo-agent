@@ -4,7 +4,7 @@ One page (`index.html`, no build step) and a small server (`server.py`, Python's
 library only) in front of a omega gateway.
 
 ```
-omega web --model ~/omega-models/qwen36-35b       # the gateway on 127.0.0.1:8000 and the UI on :8790, the browser opened on it
+omega web --model ~/omo-models/qwen36-35b       # the gateway on 127.0.0.1:8000 and the UI on :8790, the browser opened on it
 ```
 
 `omega web` (and `omega start`, after `omega setup`) starts the UI beside the gateway, on the
@@ -89,7 +89,7 @@ measured on a Radeon 780M on that GPU alone.
 
 It runs inside `omega ui` when the gateway is on the same machine (`--backend` on 127.0.0.1, the
 default). Models are looked for in `--models-dir` (repeatable), else in the folder `omega setup`
-uses (`~/omega-models`), and in the folder of the model the gateway serves; downloads go to the
+uses (`~/omo-models`), and in the folder of the model the gateway serves; downloads go to the
 first. With the gateway on another machine, run the service there and point `omega ui` at it:
 
 ```

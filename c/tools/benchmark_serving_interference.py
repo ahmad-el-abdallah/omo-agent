@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure decode stalls caused by serial prefill in Omega Agent's mux scheduler."""
+"""Measure decode stalls caused by serial prefill in Omo Agent's mux scheduler."""
 
 import argparse
 import json

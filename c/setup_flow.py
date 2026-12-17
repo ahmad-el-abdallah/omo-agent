@@ -56,7 +56,7 @@ GB = 1_000_000_000
 CONFIG_VERSION = 1
 DEFAULT_PORT = 8000
 DEFAULT_HOST = "127.0.0.1"
-RELEASES_API = "https://api.github.com/repos/ahmad-el-abdallah/omega-agent/releases"
+RELEASES_API = "https://api.github.com/repos/ahmad-el-abdallah/omo-agent/releases"
 
 
 def host_os():
@@ -108,7 +108,7 @@ def log_path(name):
 
 
 def default_models_root():
-    return os.path.join(os.path.expanduser("~"), "omega-models")
+    return os.path.join(os.path.expanduser("~"), "omo-models")
 
 
 def _write_json(path, data):
@@ -718,7 +718,7 @@ def _gpu_hint(needs, hw, tc):
     if not tc.get("source_checkout"):
         # A release archive has the engines but no Makefile to rebuild them.
         hint += (" ; then run the setup from a source checkout "
-                 "(git clone https://github.com/ahmad-el-abdallah/omega-agent)")
+                 "(git clone https://github.com/ahmad-el-abdallah/omo-agent)")
     return hint
 
 
@@ -1845,7 +1845,7 @@ def choose_model(ui, rows, wanted=None, show_all=False):
 
 
 def models_root_for(entry, explicit=None):
-    """Where the model goes: --dir, else ~/omega-models; on Windows a fixed
+    """Where the model goes: --dir, else ~/omo-models; on Windows a fixed
     drive with room when the home drive has none."""
     if explicit:
         return os.path.abspath(os.path.expanduser(explicit))
@@ -1854,7 +1854,7 @@ def models_root_for(entry, explicit=None):
     free = setup_hw.disk_free(root)
     if sys.platform == "win32" and entry and free is not None and free < need:
         for drive in setup_hw.windows_fixed_drives():
-            candidate = os.path.join(drive, "omega-models")
+            candidate = os.path.join(drive, "omo-models")
             if (setup_hw.disk_free(drive) or 0) >= need:
                 return candidate
     return root

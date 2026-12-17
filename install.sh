@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # omega-setup: one command to set omega up on Arch / Omarchy or on Debian / Ubuntu, as a desktop app, a web service, or both.
 #
-#   curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omega-agent/main/install.sh | bash -s -- --mode web --yes     # a server / cloud box
+#   curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/ahmad-el-abdallah/omo-agent/main/install.sh | bash -s -- --mode web --yes     # a server / cloud box
 #
 # What it does, in order:
 #   1. installs the build packages it needs (pacman or apt, only what is missing; the GTK/WebKit ones only for the desktop app)
@@ -14,8 +14,8 @@
 #        quality  IQ3_S   31 GB download  best quality, slower when the GPU is small
 #        both     44 GB (the 11.5 GB second file is shared); switch between them in the app's model picker
 #   4. installs what you chose with --mode:
-#        app   the omega window, the `omega-agent` command and a menu entry (needs a desktop session)
-#        web   the `omega-web` command: the page on http://127.0.0.1:8090 in your browser, no window, no GTK (works headless)
+#        app   the omega window, the `omo-agent` command and a menu entry (needs a desktop session)
+#        web   the `omo-web` command: the page on http://127.0.0.1:8090 in your browser, no window, no GTK (works headless)
 #        both  both of them
 #      Without --mode: `app` when this is a desktop session (as before), `web` otherwise. No question is asked about it.
 #
@@ -29,15 +29,15 @@
 # Safe to run again: it only does what is still missing.
 set -Eeuo pipefail
 
-REPO_URL=${OMEGA_SETUP_REPO:-https://github.com/ahmad-el-abdallah/omega-agent.git}
-DIR=${OMEGA_SETUP_DIR:-$HOME/omega-agent}
-DATA=$HOME/.local/share/omega-agent
+REPO_URL=${OMEGA_SETUP_REPO:-https://github.com/ahmad-el-abdallah/omo-agent.git}
+DIR=${OMEGA_SETUP_DIR:-$HOME/omo-agent}
+DATA=$HOME/.local/share/omo-agent
 STATUS=$DATA/setup.status
 LOG=$DATA/install.log
 MODELS=${OMEGA_MODELS_DIR:-$HOME/models}
 # the import folders live in omega's default models folder, so the model picker (which lists that folder) always shows
 # them, whichever model is running; the big GGUFs stay in $MODELS
-MODELS_ROOT=${OMEGA_MODELS_ROOT:-$HOME/omega-models}
+MODELS_ROOT=${OMEGA_MODELS_ROOT:-$HOME/omo-models}
 HF=https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/resolve/main
 # the second file (the n-gram table) is the same bytes in every quant of this repo: downloaded once, linked for the other
 SHA2=49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089
@@ -128,7 +128,7 @@ find_cuda() {   # the CUDA toolkit directory (one with bin/nvcc), from PATH or t
 }
 
 # no --mode, no question: the window where it always was (a desktop session, or a window already installed here: an upgrade never flips), the web service otherwise
-if [ -z "$mode" ]; then if have_display || [ -f "$HOME/.local/share/omega-agent/omega_agent.py" ]; then mode=app; else mode=web; fi; fi
+if [ -z "$mode" ]; then if have_display || [ -f "$HOME/.local/share/omo-agent/omo_agent.py" ]; then mode=app; else mode=web; fi; fi
 
 # --- 0. get the repo (when run through curl | bash) -------------------------------------------
 here=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)
@@ -317,40 +317,40 @@ if [ ! -f "$MODEL_OUT/config.json" ]; then
 fi
 
 # --- 5. what you chose: the window, the web command, or both ----------------------------------------
-mkdir -p "$HOME/.local/bin" "$HOME/.config/omega-agent" "$DATA"
+mkdir -p "$HOME/.local/bin" "$HOME/.config/omo-agent" "$DATA"
 if [ "$mode" = app ] || [ "$mode" = both ]; then
   say "Installing the omega app (window and menu entry)"
   mkdir -p "$HOME/.local/share/applications"
-  install -m755 "$DIR/omarchy/omega_agent.py" "$DATA/omega_agent.py"
-  install -m755 "$DIR/omarchy/omega-agent" "$HOME/.local/bin/omega-agent"
+  install -m755 "$DIR/omarchy/omo_agent.py" "$DATA/omo_agent.py"
+  install -m755 "$DIR/omarchy/omo-agent" "$HOME/.local/bin/omo-agent"
   mkdir -p "$HOME/.local/share/icons/hicolor/scalable/apps"
   install -m644 "$DIR/assets/omega-icon.svg" "$HOME/.local/share/icons/hicolor/scalable/apps/omega.svg"
   cat > "$HOME/.local/share/applications/omega.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Omega Agent
+Name=Omo Agent
 Comment=Local LLM chat (starts and stops the omega service)
-Exec=$HOME/.local/bin/omega-agent
+Exec=$HOME/.local/bin/omo-agent
 Icon=omega
 Terminal=false
 Categories=Utility;Development;
-StartupWMClass=omega_agent.py
+StartupWMClass=omo_agent.py
 EOF
   command -v update-desktop-database >/dev/null && update-desktop-database "$HOME/.local/share/applications" || true
 fi
 if [ "$mode" = web ] || [ "$mode" = both ]; then
-  say "Installing omega-web (the page on http://127.0.0.1:8090)"
-  install -m755 "$DIR/omarchy/omega_web.py" "$DATA/omega_web.py"
-  install -m755 "$DIR/omarchy/omega-web" "$HOME/.local/bin/omega-web"
+  say "Installing omo-web (the page on http://127.0.0.1:8090)"
+  install -m755 "$DIR/omarchy/omo_web.py" "$DATA/omo_web.py"
+  install -m755 "$DIR/omarchy/omo-web" "$HOME/.local/bin/omo-web"
   if [ "$want_service" = 1 ]; then
     if command -v systemctl >/dev/null && systemctl --user show-environment >/dev/null 2>&1; then
       mkdir -p "$HOME/.config/systemd/user"
-      install -m644 "$DIR/omarchy/omega-web.service" "$HOME/.config/systemd/user/omega-web.service"
-      systemctl --user daemon-reload && systemctl --user enable --now omega-web.service \
-        && echo "service enabled: systemctl --user status omega-web   (on a server: loginctl enable-linger $USER keeps it running after you log out)" \
-        || warn "the systemd user service could not be enabled; start it by hand with: omega-web start"
+      install -m644 "$DIR/omarchy/omo-web.service" "$HOME/.config/systemd/user/omo-web.service"
+      systemctl --user daemon-reload && systemctl --user enable --now omo-web.service \
+        && echo "service enabled: systemctl --user status omo-web   (on a server: loginctl enable-linger $USER keeps it running after you log out)" \
+        || warn "the systemd user service could not be enabled; start it by hand with: omo-web start"
     else
-      warn "--service needs a systemd user session, and there is none here; use: omega-web start"
+      warn "--service needs a systemd user session, and there is none here; use: omo-web start"
     fi
   fi
 fi
@@ -388,7 +388,7 @@ if [ "$(decide_tor)" = yes ]; then install_tor
 elif ! tor_up; then echo "Tor is not installed (the Search menu's Onion and Both modes need it): run this again with --tor, or use Install Tor in the app's Search menu"; fi
 
 # config: point it at this install (keep the user's other settings; a CUDA_HOME other than the Arch default is recorded)
-"$PY" - "$HOME/.config/omega-agent/config.json" "$DIR/c/omega" "$MODEL_OUT" "${CUDA_DIR:-}" <<'PY'
+"$PY" - "$HOME/.config/omo-agent/config.json" "$DIR/c/omega" "$MODEL_OUT" "${CUDA_DIR:-}" <<'PY'
 import json, os, sys
 path, omega, model, cuda = sys.argv[1:5]
 try:
@@ -406,10 +406,10 @@ PY
 
 say "Done ($backend build)"
 case ":$PATH:" in *":$HOME/.local/bin:"*) onpath=1 ;; *) onpath=0 ;; esac
-if [ "$mode" = app ] || [ "$mode" = both ]; then echo "Start the window from the application menu (Omega Agent) or run:  $HOME/.local/bin/omega-agent"; fi
+if [ "$mode" = app ] || [ "$mode" = both ]; then echo "Start the window from the application menu (Omo Agent) or run:  $HOME/.local/bin/omo-agent"; fi
 if [ "$mode" = web ] || [ "$mode" = both ]; then
-  echo "Start the web service:  $HOME/.local/bin/omega-web start      then open  http://127.0.0.1:8090"
-  echo "   (status / stop / logs: omega-web status | stop | logs).  It listens on this machine only; on a remote one use an SSH tunnel with the same port: ssh -L 8090:127.0.0.1:8090 <host>"
+  echo "Start the web service:  $HOME/.local/bin/omo-web start      then open  http://127.0.0.1:8090"
+  echo "   (status / stop / logs: omo-web status | stop | logs).  It listens on this machine only; on a remote one use an SSH tunnel with the same port: ssh -L 8090:127.0.0.1:8090 <host>"
 fi
 [ "$onpath" = 1 ] || echo "Add ~/.local/bin to your PATH to use the short names:  echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc"
 echo "Log: $LOG"

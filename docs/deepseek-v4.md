@@ -15,8 +15,8 @@ across kernels and cache states is spelled out in [Validation](#validation).
 ## Windows release (recommended)
 
 Windows users do not need to build or copy an engine manually. Download and
-unpack the [latest Windows release](https://github.com/ahmad-el-abdallah/omega-agent/releases/latest),
-then start Omega Agent through the release launcher:
+unpack the [latest Windows release](https://github.com/ahmad-el-abdallah/omo-agent/releases/latest),
+then start Omo Agent through the release launcher:
 
 ```powershell
 omega.cmd web --model F:\path\to\DeepSeek-V4-Flash
@@ -1347,7 +1347,7 @@ and w2 (down).
 
 This adapts Naruto's resident expert-table execution approach
 (`core/model/deepseek_v4_moe.cc`, `DeviceRoutedExpertsInvocation`, revision
-6634772) to Omega Agent's existing CUDA mirrors. It does not import Naruto's TP2,
+6634772) to Omo Agent's existing CUDA mirrors. It does not import Naruto's TP2,
 EP2, SM121 kernels, or graph runtime. Cold loads and partial-hit tokens still
 use host expert storage; this is not full model preloading.
 

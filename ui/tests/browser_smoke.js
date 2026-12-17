@@ -17,7 +17,7 @@ let PAGE = null, OUT_ERRORS = [];
   const send = async text => { await page.fill('.ag-input', text); await page.click('.ag-send'); };
   const note = async () => page.locator('.ag-note').allTextContents();
 
-  // the rail: Omega Code is the second item, right after Chat
+  // the rail: Omo Code is the second item, right after Chat
   out.steps.railOrder = await page.$$eval('.railbtn[data-view]', els => els.map(e => e.dataset.view));
   out.steps.railTip = await page.getAttribute('.railbtn[data-view="agent"]', 'data-tip');
   out.steps.viewTitle = (await page.textContent('#topTitle')).trim();
@@ -129,7 +129,7 @@ let PAGE = null, OUT_ERRORS = [];
     active: await page.$eval('.ag-sess.is-active .ag-sess-title', e => e.textContent),
     xss: await page.evaluate(() => ({ flag: window.__xss || null, imgs: document.querySelectorAll('#view-agent img').length, badElements: document.querySelectorAll('#view-agent .ag-msg img, #view-agent .ag-msg script, #view-agent .ag-msg a, #view-agent .ag-msg iframe, #view-agent .ag-msg svg, #view-agent .ag-msg style, #view-agent .ag-msg input, #view-agent .ag-msg form').length })),
     cards: await page.locator('.ag-card').count() };
-  // the chat page's conversation sidebar stays out of Omega Code, even when it was left open in the chat view
+  // the chat page's conversation sidebar stays out of Omo Code, even when it was left open in the chat view
   out.steps.chatNav = await page.evaluate(() => {
     const app = document.getElementById('app'); app.dataset.nav = 'open';
     const nav = document.querySelector('.nav'), view = document.getElementById('view-agent');

@@ -1,6 +1,6 @@
 # Contributing
 
-Keep changes focused and preserve Omega Agent's dependency-free default CPU path.
+Keep changes focused and preserve Omo Agent's dependency-free default CPU path.
 
 ## Branches
 

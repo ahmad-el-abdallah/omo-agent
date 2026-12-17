@@ -1,26 +1,26 @@
 # Model-edge runtime ABI
 
-`c/edge_runtime.h` is Omega Agent's engine-neutral local C boundary for the two
+`c/edge_runtime.h` is Omo Agent's engine-neutral local C boundary for the two
 ends of a distributed inference route:
 
 ```text
 text -> tokenizer -> embedding -> one or more Segment engines -> final head
 ```
 
-It is not a network protocol. Omega Agent owns tokenization, model boundary math,
+It is not a network protocol. Omo Agent owns tokenization, model boundary math,
 formats and kernels; a consumer such as Lumabri owns discovery, transport,
 placement, leases and session lifecycle. Together with
 [`segment_runtime.h`](../c/segment_runtime.h), this lets a chatter process run
 a real model without loading every transformer layer locally.
 
-The ABI is additive. Ordinary Omega Agent CLIs do not link or register Edge
+The ABI is additive. Ordinary Omo Agent CLIs do not link or register Edge
 adapters and keep their existing initialization and inference paths.
 
 External consumers can build the complete CPU-baseline runtime with
 `make -C c segment-edge-library`. The resulting
 `c/build/segment/libomega_segment_edge.a` contains both public runtimes and
 all eight built-in adapters. Consumers link it after their own objects and call
-the explicit registration functions below; ordinary Omega Agent executables do
+the explicit registration functions below; ordinary Omo Agent executables do
 not link this archive.
 
 ## Lifecycle and compatibility
@@ -41,7 +41,7 @@ the runtime, so an older runtime cannot leave future extension fields
 uninitialized.
 
 Version 1 deliberately exposes deterministic greedy selection. Sampling is a
-future additive operation; it is not emulated outside Omega Agent. Registration
+future additive operation; it is not emulated outside Omo Agent. Registration
 must finish before concurrent lookup. A consumer should currently host one
 active model per chatter process because some existing engine configuration is
 process-global; Qwen's production tokenizer makes that restriction explicit
@@ -50,7 +50,7 @@ and rejects a second live Qwen Edge engine.
 ## Real adapters
 
 `c/edge_adapters.h` exposes explicit registration functions for every current
-Omega Agent model family:
+Omo Agent model family:
 
 | Adapter | Boundary state | Edge residency |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Omega Agent model family:
 
 Every adapter currently advertises CPU only. Accelerator flags will be added
 only when that adapter actually executes its Edge operations on the matching
-Omega Agent backend. `resident_bytes` reports the adapter-owned model tensors and
+Omo Agent backend. `resident_bytes` reports the adapter-owned model tensors and
 can be bounded with `memory_limit_bytes`; model files and tokenizer metadata
 remain additional mapped/indexed resources.
 
@@ -77,7 +77,7 @@ zero capacity. `omega_edge_embed` accepts exactly one token ID per row and emits
 applies the model's exact final transform and output head to every input row,
 returning one greedy token and an optional score per row. Edge ABI v2 also
 exposes `omega_edge_logits`, which returns the complete row-major vocabulary
-logits after that same model-specific transform. Omega Agent therefore remains the
+logits after that same model-specific transform. Omo Agent therefore remains the
 owner of model math, while a serving caller can apply temperature, top-p and
 its own reproducible RNG policy without duplicating any model head.
 `argmax(logits)` is release-gated against `omega_edge_select` for every family.

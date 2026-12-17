@@ -19,7 +19,7 @@ class WebUrlTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        loader = SourceFileLoader("omega_web_under_test", str(CLI))
+        loader = SourceFileLoader("omo_web_under_test", str(CLI))
         spec = importlib.util.spec_from_loader(loader.name, loader)
         cls.omega = importlib.util.module_from_spec(spec)
         loader.exec_module(cls.omega)

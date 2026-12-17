@@ -1,18 +1,18 @@
-"""Per-model engine settings, from the omega window's config (~/.config/omega-agent/config.json).
+"""Per-model engine settings, from the omega window's config (~/.config/omo-agent/config.json).
 
     {"vram": 8, "ctx": 16384, "ram": 9, "env": {...},                         <- the defaults (what Qwen4 was tuned with)
-     "models": {"/home/me/omega-models/qwen3-coder-30b": {"vram": 7, "ctx": 8192, "ram": 8, "env": {"OMEGA_CUDA_CHAIN_POOL_GB": "1.0"}}}}
+     "models": {"/home/me/omo-models/qwen3-coder-30b": {"vram": 7, "ctx": 8192, "ram": 8, "env": {"OMEGA_CUDA_CHAIN_POOL_GB": "1.0"}}}}
 
 A model switch used to keep the PREVIOUS model's flags: settings tuned for one model crashed the next (Qwen3-Coder-30B with Qwen4's
 flags: GPU out of memory, then the OOM killer). `apply()` rewrites the engine's `--vram/--ctx/--ram` and the environment variables
 the config mentions for the model being started: its own profile, else the defaults, so switching BACK restores the defaults too.
-Pure functions; ui/models.py (the switch) and omarchy/omega_agent.py (the start) both use them.
+Pure functions; ui/models.py (the switch) and omarchy/omo_agent.py (the start) both use them.
 """
 import json
 import os
 
-CONFIG = (os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG")      # one override for the window, omega-web and the page server
-          or os.path.expanduser("~/.config/omega-agent/config.json"))
+CONFIG = (os.environ.get("OMEGA_CONFIG") or os.environ.get("OMEGA_APP_CONFIG")      # one override for the window, omo-web and the page server
+          or os.path.expanduser("~/.config/omo-agent/config.json"))
 FLAGS = (("vram", "--vram"), ("ctx", "--ctx"), ("ram", "--ram"))
 NAME_MAX = 80                                   # longest display name
 CTX_CHOICES = (8192, 16384, 32768, 65536)       # the context windows the page offers (the user chooses; see ui/models.py /models/context)
@@ -134,7 +134,7 @@ def name_for(cfg, model_path):
 
 
 def set_name(model_path, name, path=None):
-    """give this model a display name (the Models page and Omega Code's model menu, which read the installed list). '' goes back to the original name. The model's folder and
+    """give this model a display name (the Models page and Omo Code's model menu, which read the installed list). '' goes back to the original name. The model's folder and
     everything that refers to its path stay as they are. Returns the stored name."""
     name = clean_name(name)
 

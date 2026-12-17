@@ -2,7 +2,7 @@
 # (c/tools/*.py and c/*.py). Minimum-version pins; for a fully reproducible env,
 # freeze exact versions into your own lockfile with `pip freeze > locked.txt`.
 #
-# DEVELOPMENT TOOLING ONLY — none of this is an Omega Agent runtime dependency. The
+# DEVELOPMENT TOOLING ONLY — none of this is an Omo Agent runtime dependency. The
 # engine is a C binary; once a model (or the generated glm_tiny oracle) exists on
 # disk, running it needs no Python at all.
 #

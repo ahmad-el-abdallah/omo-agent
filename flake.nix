@@ -1,5 +1,5 @@
 {
-  description = "Omega Agent — run large MoE models (GLM-5.2, OLMoE, DeepSeek V4 Flash) on a consumer machine";
+  description = "Omo Agent — run large MoE models (GLM-5.2, OLMoE, DeepSeek V4 Flash) on a consumer machine";
 
   # flake.lock (committed) pins these branch inputs to exact commit SHAs,
   # so builds are reproducible; refresh with `nix flake update`.
@@ -157,7 +157,7 @@
 
           meta = with pkgs.lib; {
             description = "Run large MoE models (GLM-5.2, OLMoE, DeepSeek V4 Flash) in pure C, experts streamed from disk";
-            homepage = "https://github.com/ahmad-el-abdallah/omega-agent";
+            homepage = "https://github.com/ahmad-el-abdallah/omo-agent";
             license = licenses.asl20;
             platforms = with platforms; linux ++ darwin;
             mainProgram = "omega";
@@ -208,7 +208,7 @@
               export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [pkgs.vulkan-loader]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
             ''
             + ''
-              echo "🐦 Omega Agent dev shell"
+              echo "🐦 Omo Agent dev shell"
               echo "  gcc: $(gcc --version | head -1)"
               echo "  python: $(python3 --version)"
               echo ""

@@ -323,7 +323,7 @@ def path_warnings(path, wsl):
         warnings.append(
             f"{absolute} is a Windows drive seen from WSL: reading it is many times "
             "slower than the Linux disk, and the engine streams the model from it. "
-            "Keep the model in the Linux home (for example ~/omega-models).")
+            "Keep the model in the Linux home (for example ~/omo-models).")
     return warnings
 
 

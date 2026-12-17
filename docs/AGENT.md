@@ -1,6 +1,6 @@
-# Omega Code (the coding agent)
+# Omo Code (the coding agent)
 
-**Omega Code** is a Claude-Code-style coding agent built into omega's UI server (second item in the left rail, view id `agent`, code names unchanged). It reads and edits files and runs shell commands in a workspace folder, on whatever model omega has loaded. Three modes, enforced in code: **Plan** (read-only), **Build** (asks before every edit and command), **Auto** (no prompts inside the workspace; still asks for anything risky).
+**Omo Code** is a Claude-Code-style coding agent built into omega's UI server (second item in the left rail, view id `agent`, code names unchanged). It reads and edits files and runs shell commands in a workspace folder, on whatever model omega has loaded. Three modes, enforced in code: **Plan** (read-only), **Build** (asks before every edit and command), **Auto** (no prompts inside the workspace; still asks for anything risky).
 
 ## Architecture
 
@@ -17,14 +17,14 @@ The loop runs **on the server** (`ui/agent/`, standard library only); the page i
 | `ui/agent/toolcalls.py` | tolerant tool-call reader, argument repair, the probe and the text-protocol fallback |
 | `ui/agent/sandbox.py` | bubblewrap sandbox for unattended commands |
 | `ui/agent/changes.py`, `search.py` | change journal / Undo, and the grep/glob worker |
-| `ui/agent/server_glue.py` | `/agent/*` routes, CSRF token, saved state (`~/.local/share/omega-code/state.json`) |
+| `ui/agent/server_glue.py` | `/agent/*` routes, CSRF token, saved state (`~/.local/share/omo-code/state.json`) |
 | `ui/agent/skills.py` | skills (always-on / on-request), `save_skill` / `use_skill` |
 | `ui/agent/notes.py` | `.omega/PROJECT.md` project notes |
 | `ui/agent/context.py` | compaction (prune + digest) |
 | `ui/agent/links.py` | puts a shortened `.onion` address in the model's text back whole |
 | `ui/agent/speed.py` | slow-model detection |
 | `ui/model_profiles.py` | per-model engine flags |
-| `ui/agent.js`, `ui/agent.css` | the Omega Code view (only `textContent`, never `innerHTML`) |
+| `ui/agent.js`, `ui/agent.css` | the Omo Code view (only `textContent`, never `innerHTML`) |
 
 Routes: `GET /agent/state` (hands out the token), `GET /agent/poll?after=N&wait=15` (**long poll, what the page uses**), `GET /agent/events?after=N` (SSE, replayable; for scripts and tests), `POST /agent/message`, `/agent/approve`, `/agent/stop`, `/agent/config` (workspace, mode), `/agent/sessions/new`.
 
@@ -141,7 +141,7 @@ The `compacted` event shows as a note (action, tokens before/after), the saved c
 
 ## Context window size
 
-The default stays **16k**: raising it to 32k shrinks the warm-expert cache inside the 9 GB RAM budget to zero, so decoding reads more from the SSD. The user can now choose **8k / 16k / 32k / 64k per model** on the Models page (and in Omega Code's model menu); each size shows what `omega plan --json` says it costs (`GET /models/context`), and picking one asks for confirmation, calls `POST /models/use {path, ctx}`, saves it as that model's own `ctx` (`model_profiles.set_ctx`) and restarts the engine. Measured on IQ2_XS:
+The default stays **16k**: raising it to 32k shrinks the warm-expert cache inside the 9 GB RAM budget to zero, so decoding reads more from the SSD. The user can now choose **8k / 16k / 32k / 64k per model** on the Models page (and in Omo Code's model menu); each size shows what `omega plan --json` says it costs (`GET /models/context`), and picking one asks for confirmation, calls `POST /models/use {path, ctx}`, saves it as that model's own `ctx` (`model_profiles.set_ctx`) and restarts the engine. Measured on IQ2_XS:
 
 | window | decode tok/s | prompt tok/s | free RAM left |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Three controls in the composer footer next to the mode pill. All three change wh
 
 ## Search modes: Web, Onion, Both
 
-The Search control in Omega Code (a split button like Think) and the chat's "Ricerca web" menu choose **which network** a search may use. One server setting backs both (`search_mode` in `state.json` for the agent, `webMode` in the page's localStorage for the chat; an older `search: true|false` still loads as Web / Off).
+The Search control in Omo Code (a split button like Think) and the chat's "Ricerca web" menu choose **which network** a search may use. One server setting backs both (`search_mode` in `state.json` for the agent, `webMode` in the page's localStorage for the chat; an older `search: true|false` still loads as Web / Off).
 
 | Mode | Search | Pages |
 |---|---|---|
@@ -183,9 +183,9 @@ Code: `ui/tor.py` (finds Tor on `127.0.0.1:9050` then `:9150`, a stdlib SOCKS5 c
 | **Torch** | **unfiltered** | **not operator-verified**: it answers through Tor and calls itself Torch | a result is an `<article class="result">`; the ad row is never read |
 | **Tor66** | **unfiltered** | **not operator-verified**: it answers through Tor and calls itself Tor66 | only `<b><a href='...onion...'>title</a></b>` rows are read; no sponsored marker was seen |
 
-Haystak was considered and dropped (it publishes no address and the one remembered was unreachable). DuckDuckGo's onion service was dropped too: it answers this client with "This browser is not supported", and Omega Agent does not send a browser's User-Agent to get past that.
+Haystak was considered and dropped (it publishes no address and the one remembered was unreachable). DuckDuckGo's onion service was dropped too: it answers this client with "This browser is not supported", and Omo Agent does not send a browser's User-Agent to get past that.
 
-- **Which engines run** is the owner's choice: all four by default, or the names listed in `onion_engines` in `~/.config/omega-agent/config.json` (for example `["ahmia"]` for the filtered engine only; an empty list turns onion search off with a clear message).
+- **Which engines run** is the owner's choice: all four by default, or the names listed in `onion_engines` in `~/.config/omo-agent/config.json` (for example `["ahmia"]` for the filtered engine only; an empty list turns onion search off with a clear message).
 - **A keyword screen** (`onion.SCREEN_TERMS`, whole words and phrases) drops any result whose title, snippet or address matches a child-abuse term and says how many it hid; a fetched onion page that matches is refused. It is a **minimal layer for the unfiltered engines, not a guarantee**: it will miss things and it cannot judge an image or a page it does not read. The prompts also tell the model to skip, never open, describe or repeat anything that looks abusive or illegal, and to refuse a request for such material. An unfiltered result is tagged `unfiltered` for the model and in the tool's output.
 - **Addresses.** An onion address copied from a blog can be a phishing clone, so an address is only called verified when its operator's own site advertises it. Torch's and Tor66's are not; if one stops matching its engine, change the constant in `onion.py`.
 
@@ -209,7 +209,7 @@ The model's weights never change, so each new session would repeat the last one'
 - **Saving**: only with the user's yes. The model has `save_skill {title, skill, scope}` (its prompt says to use it after fixing a mistake); `permissions.decide` asks in **every** mode and it can never be always-allowed, because every future session reads it. The card has a title box, an editable body and This project / Everywhere (Ctrl+Enter saves). Not offered to a slow model.
 - **The skill step**: when a run ends normally after a tool failed and the model saved nothing, the runner asks one more short step (same tools, cached prompt): "If you learned something … call save_skill once … Otherwise reply exactly: no skill". Skipped for a slow model and after Stop.
 - **Limits**: title ≤ 60 characters, body ≤ 2000 characters / 40 lines, at most 60 per scope **per kind**. A long body in the prompt shows as `title (long: use_skill "title") first sentence`; when the 2000 characters run out the rest is listed by title only, then `+N more`. The read-only `use_skill {name}` needs no approval in any mode, is offered in Plan, and is not offered to a slow model (which gets the body inline, cut at 300 characters).
-- **Where**: `~/.local/share/omega-code/skills/global.json` and one `<sha1(folder)[:16]>.json` per project folder. **The Skills panel** (stacked-layers button with a count) lists This project and Everywhere, each in an Always-on and an On-request group, with move/forget, plus add-your-own.
+- **Where**: `~/.local/share/omo-code/skills/global.json` and one `<sha1(folder)[:16]>.json` per project folder. **The Skills panel** (stacked-layers button with a count) lists This project and Everywhere, each in an Always-on and an On-request group, with move/forget, plus add-your-own.
 - **Compaction**: the always-on index is in the system prompt, so compaction cannot drop it. `prune` keeps the newest 3 `use_skill` results whole (`KEEP_SKILLS`), and `digest` adds "Skills read earlier (…)" for folded turns.
 - **From lessons to skills**: the feature was called lessons; `remember`/`recall` became `save_skill`/`use_skill` (an old `lesson=` argument is still accepted), `/agent/lessons*` became `/agent/skills*`, `<data>/lessons` is migrated once by `skills.migrate()` from the UI server's start-up.
 
@@ -220,20 +220,20 @@ A 16k window cannot afford to explore the project again every session, so the ag
 - **Read**: a new session puts `PROJECT.md` in its system prompt right after the skills, at most **1800 characters** (700 for a slow model, half on 8k), then a one-line-per-file index of other notes. Framed as facts, not instructions. A workspace without notes gets one sentence saying so.
 - **Written**: after a normal end in Build or Auto in which a tool was used, and the model did not write `.omega/` itself, the runner runs `_notes_step` (not for a slow model, not after Plan or Stop): one extra step, same tools, "rewrite .omega/PROJECT.md in full with write_file, at most 25 lines … or reply exactly: no change". Only writes of `.omega/*.md` run. `runner.NOTES_STEP` switches it off (the shared test setup does).
 - **No card for it**: a `write_file`/`edit_file` of a direct child `.md` of `<workspace>/.omega/` runs without asking in Build and Auto (`Session._notes_write`), except when the Edits dropdown is on Manual or the run read the web/untrusted text.
-- **Who vouched for it**: when notes are written in a clean run (or after a card a person allowed), the sha256 is recorded (last 5 versions) in `~/.local/share/omega-code/notes/<sha1(folder)[:16]>.json`. A file whose hash is not there (a cloned repo's own `.omega/`, a hand edit, a `bash >>` write) is **not injected** until the user approves it (`GET /agent/notes`, `POST /agent/notes/trust`); injected text is cleaned of tool-call-like lines, control characters and lines over 300 characters.
+- **Who vouched for it**: when notes are written in a clean run (or after a card a person allowed), the sha256 is recorded (last 5 versions) in `~/.local/share/omo-code/notes/<sha1(folder)[:16]>.json`. A file whose hash is not there (a cloned repo's own `.omega/`, a hand edit, a `bash >>` write) is **not injected** until the user approves it (`GET /agent/notes`, `POST /agent/notes/trust`); injected text is cleaned of tool-call-like lines, control characters and lines over 300 characters.
 - `.gitignore` is not touched: `.omega/` is committed unless you ignore it.
 
 ## Saved sessions
 
-Every session is saved as it runs and stays until deleted. The **Sessions** panel on the left of Omega Code (own panel button in the sidebar header; open by default in a wide window, an overlay at ≤900px) lists them newest first with the first message as title, the folder and the time. Click one to go back: conversation and timeline come back, the workspace switches to that folder, and you can carry on. The trash button deletes it (after confirmation), including its Undo journal and trash. Opening or deleting is refused while a run is in progress.
+Every session is saved as it runs and stays until deleted. The **Sessions** panel on the left of Omo Code (own panel button in the sidebar header; open by default in a wide window, an overlay at ≤900px) lists them newest first with the first message as title, the folder and the time. Click one to go back: conversation and timeline come back, the workspace switches to that folder, and you can carry on. The trash button deletes it (after confirmation), including its Undo journal and trash. Opening or deleting is refused while a run is in progress.
 
-Stored in `~/.local/share/omega-code/sessions/<id>/`: `meta.json`, `events.jsonl` (what the page shows; deltas not kept, the final `assistant_message` has the whole text) and `messages.jsonl`. Folders `0700`, files `0600`: they hold file contents and output, **unencrypted**. Ids are validated (`s_` + 8 hex) before a path is built. A run cut short (omega closed mid-run) is closed when its session is loaded: unanswered tool calls get an answer, pending approvals are marked denied, the timeline ends with `done` (reason `interrupted`). The server always starts with no session open and in Auto; only the workspace is remembered.
+Stored in `~/.local/share/omo-code/sessions/<id>/`: `meta.json`, `events.jsonl` (what the page shows; deltas not kept, the final `assistant_message` has the whole text) and `messages.jsonl`. Folders `0700`, files `0600`: they hold file contents and output, **unencrypted**. Ids are validated (`s_` + 8 hex) before a path is built. A run cut short (omega closed mid-run) is closed when its session is loaded: unanswered tool calls get an answer, pending approvals are marked denied, the timeline ends with `done` (reason `interrupted`). The server always starts with no session open and in Auto; only the workspace is remembered.
 
 **Multi-select and groups**: the check-box button in the sidebar header turns on selecting (every row gets a tick; All / Group… / Delete / Done). Delete asks once for all (`POST /agent/sessions/delete-many {ids}`, ≤500; refused if the running session is among them). Group… names the ticked sessions (`POST /agent/sessions/group {ids, group}`); groups show as folding sections and are kept in `<data>/session-groups.json`.
 
 ## Window layout and page polish
 
-- The chat page's conversation sidebar is hidden while Omega Code is shown (`visibility:hidden`, so the grid column stays 0 wide). The sessions sidebar collapses to a 52 px strip; the choice is remembered in a wide window (`omega.code.side`).
+- The chat page's conversation sidebar is hidden while Omo Code is shown (`visibility:hidden`, so the grid column stays 0 wide). The sessions sidebar collapses to a 52 px strip; the choice is remembered in a wide window (`omega.code.side`).
 - No Set button next to Browse: type a folder and press Enter, or leave the box; Esc restores the current folder.
 - Answers render as markdown (headings, lists, quotes, rules, code, bold, italic, fenced blocks with Copy) built from elements and text nodes only: no `innerHTML`; links and images stay plain text. Plus a "New activity below" pill when scrolled up, and Up/Down arrows in an empty box walk earlier messages.
 - Each sent message is colored by its mode (Plan blue, Build teal, Auto amber); `user_message` events carry `mode`, so saved sessions replay in color. The composer's border, focus ring and send button take the current mode's color.
@@ -245,7 +245,7 @@ Stored in `~/.local/share/omega-code/sessions/<id>/`: `meta.json`, `events.jsonl
 
 ## Choosing another model from the page
 
-The model chip in the header is a button: it lists the computer's models (`GET /models/catalog`, text only; incomplete or in-use ones greyed) and switching uses `POST /models/use`, which restarts the engine on the other model with the same settings and **brings the previous model back if the new one does not start**. The page adds a confirmation (with "use it next time omega opens too"), plain-word progress, and a notice. `/agent/message` answers 409 while a switch runs. After a switch the page calls `POST /agent/model/changed`, so the agent forgets the old model's name/context/probe and learns the new one. "Use it next time" calls `POST /agent/model/default`, which edits **only the `model` key** of `~/.config/omega-agent/config.json` (atomic; refused when the folder is not under the models folders or the file is missing/not a JSON object). The new engine is a detached `omega serve` (the old `omega web` is stopped; the page stays up); closing the window still stops it.
+The model chip in the header is a button: it lists the computer's models (`GET /models/catalog`, text only; incomplete or in-use ones greyed) and switching uses `POST /models/use`, which restarts the engine on the other model with the same settings and **brings the previous model back if the new one does not start**. The page adds a confirmation (with "use it next time omega opens too"), plain-word progress, and a notice. `/agent/message` answers 409 while a switch runs. After a switch the page calls `POST /agent/model/changed`, so the agent forgets the old model's name/context/probe and learns the new one. "Use it next time" calls `POST /agent/model/default`, which edits **only the `model` key** of `~/.config/omo-agent/config.json` (atomic; refused when the folder is not under the models folders or the file is missing/not a JSON object). The new engine is a detached `omega serve` (the old `omega web` is stopped; the page stays up); closing the window still stops it.
 
 ## Tests
 
@@ -257,7 +257,7 @@ python3 ui/tests/browser_skills.py            # optional: the skill card and Ski
 python3 ui/tests/real_tasks.py                # against the real model (see below)
 ```
 
-Run tests that talk to a real server with `OMEGA_AGENT_STATE=<scratch file>` so they do not write your real `~/.local/share/omega-code/`.
+Run tests that talk to a real server with `OMEGA_AGENT_STATE=<scratch file>` so they do not write your real `~/.local/share/omo-code/`.
 
 ### Trying a model for real (`ui/tests/real_tasks.py`)
 

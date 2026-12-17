@@ -24,8 +24,8 @@ PLAN_DENIED = ("Plan mode is read-only: nothing can be created, changed, deleted
 WRITE_TOOLS = ("edit_file", "write_file", "delete_path")
 
 HOME = os.path.realpath(os.path.expanduser("~"))
-AGENT_DATA = os.path.realpath(os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omega-code"))
-APP_CONFIG = os.path.realpath(os.path.expanduser("~/.config/omega-agent"))
+AGENT_DATA = os.path.realpath(os.path.join(os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "omo-code"))
+APP_CONFIG = os.path.realpath(os.path.expanduser("~/.config/omo-agent"))
 
 
 class Decision:

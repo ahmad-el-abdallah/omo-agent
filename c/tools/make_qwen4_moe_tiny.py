@@ -3,7 +3,7 @@
 
 Requires requirements-qwen4-moe-tiny.txt and a llama.cpp checkout at the revision
 below. The existing tiny shape/seed and serializer are shared; all model math
-comes from Qwen4MoeForCausalLM, not Qwen4Exp or Omega Agent's tensor loader.
+comes from Qwen4MoeForCausalLM, not Qwen4Exp or Omo Agent's tensor loader.
 """
 import argparse
 import hashlib

@@ -349,7 +349,7 @@ class UiServerTest(unittest.TestCase):
 
     def test_the_page(self):
         with urlopen(self.base + "/", timeout=5) as r:
-            self.assertIn(b"<title>Omega", r.read())
+            self.assertIn(b"<title>Omo", r.read())
 
     def test_the_api_goes_to_the_gateway(self):
         with urlopen(self.base + "/health", timeout=5) as r:

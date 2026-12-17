@@ -1,4 +1,4 @@
-"""Omega Code's search modes (off / web / onion / both): the saved setting and the config route, which tools and arguments each
+"""Omo Code's search modes (off / web / onion / both): the saved setting and the config route, which tools and arguments each
 mode offers, what a call may reach, who is asked, what the model is told, and what the approval card says. The web and Tor are
 stubbed: nothing here touches the network.
 

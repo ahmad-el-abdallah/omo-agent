@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Offline expert-residency policy simulator (GLM and OLMoE).
 
-The simulator consumes Omega Agent ROUTE_TRACE output without loading a model. It
+The simulator consumes Omo Agent ROUTE_TRACE output without loading a model. It
 replays an engine's routed-expert demand through bounded per-layer caches and
 compares placement policies under the same expert-residency byte budget. It deliberately
 models demand residency only: no speculative reads, routing changes, or token

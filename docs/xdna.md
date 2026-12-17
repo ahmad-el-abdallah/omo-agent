@@ -1,6 +1,6 @@
 # XDNA backend (Windows and Linux, AMD Ryzen AI NPU)
 
-Omega Agent includes an **experimental, opt-in** backend that runs some GLM
+Omo Agent includes an **experimental, opt-in** backend that runs some GLM
 operations on an AMD XDNA2 NPU using a **reduced-precision BF16 compute path**.
 It is off by default, it is never selected automatically, and model output may
 differ from the normal path.
@@ -54,7 +54,7 @@ The NPU backend needs two things beside the executable: a helper DLL and the
 qualified kernel artifacts. They ship as a separate optional download, not in
 the main archive.
 
-Extract it over your Omega Agent directory so the layout is:
+Extract it over your Omo Agent directory so the layout is:
 
 ```
 <omega directory>\
@@ -91,7 +91,7 @@ Neither is bundled. If either is missing the helper simply will not load, and
        normal path
 ```
 
-**The ordinary Omega Agent host needs neither of these.** It imports only Windows
+**The ordinary Omo Agent host needs neither of these.** It imports only Windows
 system libraries, with or without the NPU capability compiled in — the external
 dependencies belong to the optional package alone.
 
@@ -180,7 +180,7 @@ assets OK` — the command to do so is printed by `--release`, and uses the same
 
 **Never bundle** `xrt_core.dll`, `xrt_coreutil.dll`, the MSVC redistributable, the
 AIE toolchain or any SDK header. Those are the user's to install; the sidecar is
-only Omega Agent's own helper and artifacts.
+only Omo Agent's own helper and artifacts.
 
 To confirm the ordinary download is unaffected, install the core archive on its
 own and run normally: no helper is loaded, no device is opened, and nothing

@@ -38,8 +38,8 @@ Flags may also be given **after** the subcommand. Most flags map onto an engine 
 | `mcp` | Model Context Protocol server on stdio for AI coding assistants. See [MCP_SERVER.md](MCP_SERVER.md). |
 | `cluster coordinator` / `cluster worker` | Run the local-cluster control plane, or an expert worker that serves experts to it. |
 | `bench [tasks]` | Run benchmark tasks (`--limit`, `--data`). |
-| `import <gguf>` | Make an Omega Agent model directory from a GGUF you already have (`--out`, `--mode link\|copy`). See [gguf.md](gguf.md). |
-| `convert` | Convert an FP8 repo to an Omega Agent int4 snapshot. |
+| `import <gguf>` | Make an Omo Agent model directory from a GGUF you already have (`--out`, `--mode link\|copy`). See [gguf.md](gguf.md). |
+| `convert` | Convert an FP8 repo to an Omo Agent int4 snapshot. |
 
 ### Common flags (all subcommands)
 
@@ -88,7 +88,7 @@ Flags may also be given **after** the subcommand. Most flags map onto an engine 
 | `--yes`, `-y` | off | Non-interactive: the recommendation and every default. |
 | `--model ID` | the recommendation | Catalog model to install (`--list` shows the ids). |
 | `--model-dir DIR` | none | Use a model already on disk instead of downloading one. |
-| `--dir DIR` | `~/omega-models` | Folder for downloaded models. |
+| `--dir DIR` | `~/omo-models` | Folder for downloaded models. |
 | `--backend` | `auto` | `auto`, `cpu`, `vulkan` or `cuda`: the engine build. `auto` takes CUDA, then Vulkan, then the CPU. |
 | `--no-gpu` | off | Same as `--backend cpu`. |
 | `--host`, `--port` | `127.0.0.1`, `8000` | Where the configured server listens. |

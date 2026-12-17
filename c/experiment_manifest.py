@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate reproducible, one-variable Omega Agent experiment records."""
+"""Validate reproducible, one-variable Omo Agent experiment records."""
 
 from __future__ import annotations
 

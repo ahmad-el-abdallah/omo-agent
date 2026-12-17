@@ -1,4 +1,4 @@
-// Apple-GPU (Metal) backend for Omega Agent. Runtime-compiled shader (no Xcode needed),
+// Apple-GPU (Metal) backend for Omo Agent. Runtime-compiled shader (no Xcode needed),
 // zero-copy over unified memory. See backend_metal.h and docs/plans/2026-07-10-*.
 #import <Metal/Metal.h>
 #import <Foundation/Foundation.h>
@@ -158,7 +158,7 @@ kernel void mm_gemv(device const uchar* w      [[buffer(0)]],   // raw weight by
 
 // MLX affine packed GEMV, adapted from Swiftlet's gemv_affine_fast Q4/Q8
 // kernels (Apache-2.0, commit b3a04676748c7597800c5bcc8b80a32508f9f43d).
-// Modified here for Omega Agent's batched standalone API and checked descriptor.
+// Modified here for Omo Agent's batched standalone API and checked descriptor.
 // This is a separate representation from mm_gemv fmt=4: q is unsigned and
 // every group reconstructs weights as scale*q + bias.
 struct AffineGemvParams {

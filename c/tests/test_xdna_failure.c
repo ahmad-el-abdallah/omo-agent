@@ -3,7 +3,7 @@
  *
  * The invariant this file exists to defend:
  *
- *     Optional XDNA work may fail. Current Omega Agent operation semantics may not.
+ *     Optional XDNA work may fail. Current Omo Agent operation semantics may not.
  *
  * So every case here poisons the caller output, drives the production candidate
  * into a failure, runs the EXACT current path the production seam runs, and

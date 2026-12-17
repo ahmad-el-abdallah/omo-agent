@@ -6,7 +6,7 @@
  *                                     <target>.lora_B.weight [O,rank]
  *   adapter.json         metadata     {format, base_model, base_fingerprint,
  *                                      rank, alpha, dtype, targets[], tensor_name_map_version}
- * <target> uses the checkpoint tensor names Omega Agent already loads, e.g.
+ * <target> uses the checkpoint tensor names Omo Agent already loads, e.g.
  * "model.layers.3.self_attn.o_proj" -> deterministic mapping onto Layer fields.
  *
  * Adapters are NEVER merged into base weights and never modify base files.

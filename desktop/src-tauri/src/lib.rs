@@ -1,4 +1,4 @@
-//! Omega Agent desktop: the chat page (`ui/`) in a window of its own.
+//! Omo Agent desktop: the chat page (`ui/`) in a window of its own.
 //!
 //! It finds `omega` next to itself (a release archive) or above it (a source
 //! tree), makes sure a omega server answers (the one `omega setup` configured,
@@ -593,7 +593,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![status, retry])
         .setup(|app| {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("Omega Agent")
+                .title("Omo Agent")
                 .inner_size(1280.0, 820.0)
                 .min_inner_size(860.0, 600.0)
                 .center()

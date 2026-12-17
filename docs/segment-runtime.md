@@ -1,6 +1,6 @@
 # Layer-segment runtime ABI
 
-`c/segment_runtime.h` is Omega Agent's engine-neutral boundary for callers that
+`c/segment_runtime.h` is Omo Agent's engine-neutral boundary for callers that
 execute a contiguous, half-open layer range (`begin <= layer < end`). It is a
 local C ABI, not a network protocol. A distributed caller remains responsible
 for peer identity, transport, leases, request IDs, placement and retry policy.
@@ -9,7 +9,7 @@ tokenizer, embedding and final head needed to drive a complete Segment chain.
 
 The ABI is deliberately separate from every model's internal structs:
 
-- Omega Agent owns weights, kernels, accelerator selection and sequence state.
+- Omo Agent owns weights, kernels, accelerator selection and sequence state.
 - An adapter opens only the requested range and exposes the resulting state
   schema and numeric compatibility class.
 - A caller creates an isolated session for each conversation, sends boundary
@@ -70,7 +70,7 @@ the engine and conversation state in isolated sessions:
 
 The current adapter build advertises CPU only. This is intentional capability
 truthfulness, not a limitation of the ABI: GPU flags will be added per engine
-only when the corresponding Omega Agent backend is executed by the adapter.
+only when the corresponding Omo Agent backend is executed by the adapter.
 `make -C c segment-adapters` builds all seven together and verifies that their
 identities register in one runtime. They are never pulled into `omega`,
 `inkling`, `kimi_k3`, `olmoe`, `qwen36`, `qwen38` or `deepseek_v4` by that target.
@@ -129,7 +129,7 @@ release gate is all-or-nothing across all seven families: a passing synthetic
 fixture alone must never be advertised as model support.
 
 `tests/segment_conformance_manifest.json` binds this matrix to the authoritative
-family registry. Adding a future Omega Agent family without adding its Segment
+family registry. Adding a future Omo Agent family without adding its Segment
 state and oracle entry fails the Python suite.
 
 The second gate, `tests/test_segment_adapters_real`, runs actual model math. For
@@ -137,7 +137,7 @@ each family it compares one full range with two chained ranges, checks isolated
 sessions, continues after snapshot/restore, and proves a corrupt restore is
 transactional. Tiny checkpoints come from the existing GLM, Inkling, Kimi,
 Qwen and DeepSeek generators plus `tools/make_olmoe_tiny.py`; Qwen and OLMoE
-are passed through their production Omega Agent converters before the test.
+are passed through their production Omo Agent converters before the test.
 
 Run the complete gate with the seven generated container paths:
 

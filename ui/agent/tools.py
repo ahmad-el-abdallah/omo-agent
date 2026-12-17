@@ -233,7 +233,7 @@ def glob(ctx, args):
 def _atomic_write(path, data):
     """write through a temp file in the same directory, keeping the file mode"""
     mode = os.stat(path).st_mode & 0o7777 if os.path.exists(path) else 0o644
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".omega-code-")
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".omo-code-")
     try:
         with os.fdopen(fd, "wb") as f:
             f.write(data)

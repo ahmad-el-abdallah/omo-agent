@@ -11,7 +11,7 @@ extern "C" {
 #endif
 
 /*
- * Apple-GPU (Metal) backend for Omega Agent. Apple Silicon has one GPU and unified
+ * Apple-GPU (Metal) backend for Omo Agent. Apple Silicon has one GPU and unified
  * memory, so there is no device list and no host<->device copy: resident weights
  * are read zero-copy from the RAM they already occupy. The shader is compiled at
  * runtime (newLibraryWithSource:), so no Xcode / offline metal compiler is needed.
@@ -101,7 +101,7 @@ omega_metal_affine_dispatch_supported(const OmegaAffineQuantizedView *view,
     return 1;
 }
 
-/* Dedicated MLX affine path.  This does not use or extend Omega Agent's QT fmt
+/* Dedicated MLX affine path.  This does not use or extend Omo Agent's QT fmt
  * namespace: `view` names unsigned uint32-packed Q4/Q8 plus scale and bias.
  * The first successful call wraps the three stable buffers in `tensor`, as
  * omega_metal_matmul does for its existing weight formats.  Returns 0 for CPU

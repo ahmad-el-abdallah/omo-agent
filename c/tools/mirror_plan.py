@@ -457,7 +457,7 @@ def verify_mirror(mirror, model=None, source_dirs=()):
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("plan", "stage", "verify"))
-    parser.add_argument("--model", required=True, help="primary Omega Agent model directory")
+    parser.add_argument("--model", required=True, help="primary Omo Agent model directory")
     parser.add_argument("--mirror", required=True, help="partial mirror directory")
     parser.add_argument("--source-dir", action="append", default=[],
                         help="additional split-model shard directory (repeatable)")

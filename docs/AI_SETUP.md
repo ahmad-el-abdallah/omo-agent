@@ -20,7 +20,7 @@ available as tools: see [MCP_SERVER.md](MCP_SERVER.md).
   timeout, Ctrl+C), run the same command again: it continues where it stopped.
 - **Prefer the Linux disk on WSL.** Never put the model under `/mnt/c` (or any
   `/mnt/<drive>`): the engine streams the model from disk, and that path is
-  many times slower. The default, `~/omega-models`, is right.
+  many times slower. The default, `~/omo-models`, is right.
 
 ## 0. Prerequisites
 
@@ -28,7 +28,7 @@ Python 3.10 or newer and a copy of the repository.
 
 ```bash
 python3 --version                              # Windows: py -3 --version
-git clone https://github.com/ahmad-el-abdallah/omega-agent  # or use the folder the user already has
+git clone https://github.com/ahmad-el-abdallah/omo-agent  # or use the folder the user already has
 cd omega
 ```
 
@@ -50,7 +50,7 @@ python3 c/omega setup --list --json       # every model against this machine
 ```
 
 `setup_hw.py --json` reports `memory.total` and `memory.available` (bytes),
-`disk.free_bytes` for `~/omega-models` (pass another folder as an argument),
+`disk.free_bytes` for `~/omo-models` (pass another folder as an argument),
 `cpu.features`, `gpu.vulkan` (the Vulkan device the engine would use, with its
 `type`, `integrated` or `discrete`, and `budget_bytes` or `device_local_bytes`),
 `gpu.vulkan_icd` (a driver manifest found under the home folder, typical on
@@ -126,7 +126,7 @@ rerun the same setup command.
 | `--yes`, `-y` | no questions: the recommendation and every default |
 | `--model ID` | the model to install (ids from `--list`) |
 | `--model-dir DIR` | use a model already on disk instead of downloading |
-| `--dir DIR` | where models are downloaded (default `~/omega-models`) |
+| `--dir DIR` | where models are downloaded (default `~/omo-models`) |
 | `--backend auto\|cpu\|vulkan\|cuda` | force the engine build (`auto`: see below); `--no-gpu` is `--backend cpu` |
 | `--host H`, `--port N` | where the server listens (default `127.0.0.1:8000`) |
 | `--ctx N` | the context the server starts with, kept for `omega start` (default: automatic, from the memory there is); a rerun with `--ctx` on a finished setup changes it, `--ctx 0` restores automatic, and an interrupted setup keeps the choice |

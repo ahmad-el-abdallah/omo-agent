@@ -162,7 +162,7 @@ class ChangeLog:
 
 def _restore(path, backup):
     mode = os.stat(path).st_mode & 0o7777
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".omega-code-")
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".omo-code-")
     try:
         with os.fdopen(fd, "wb") as out, open(backup, "rb") as src:
             shutil.copyfileobj(src, out)

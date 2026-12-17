@@ -3,7 +3,7 @@
 
 The fixture is deliberately produced by Hugging Face's official
 Glm5NextTextModel.  It covers KDA, DSA, mHC, dense FFN and routed MoE before a
-Omega Agent runtime exists, so the future engine has an independent target instead
+Omo Agent runtime exists, so the future engine has an independent target instead
 of validating itself.
 """
 from __future__ import annotations

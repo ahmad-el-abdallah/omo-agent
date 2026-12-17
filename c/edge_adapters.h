@@ -1,7 +1,7 @@
 #ifndef OMEGA_EDGE_ADAPTERS_H
 #define OMEGA_EDGE_ADAPTERS_H
 
-/* Explicit registration keeps the ordinary Omega Agent CLI initialization and
+/* Explicit registration keeps the ordinary Omo Agent CLI initialization and
  * Windows/MSVC builds independent from the distributed Edge runtime. */
 
 #ifdef __cplusplus

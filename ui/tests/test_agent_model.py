@@ -1,4 +1,4 @@
-"""Changing the model from the Omega Code page: what the agent does around the upstream /models/use switch."""
+"""Changing the model from the Omo Code page: what the agent does around the upstream /models/use switch."""
 import http.client
 import json
 import os

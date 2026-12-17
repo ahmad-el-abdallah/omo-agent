@@ -330,7 +330,7 @@ def _win_dir(win):
     utemp = _wslpath(temp) if temp else None
     if not utemp:
         return None, None
-    d = os.path.join(utemp, "omega-codes")
+    d = os.path.join(utemp, "omo-codes")
     os.makedirs(d, exist_ok=True)
     return _wslpath(d, to_unix=False), d
 
@@ -400,7 +400,7 @@ def _wsl_reaches(wsl, url):
 
 def _open_wsl(agent, path, argv, env, ufolder, title, banner, win, wsl):
     home = wsl.get("home") if ON_WIN else os.path.expanduser("~")
-    script = (home or "").rstrip("/") + "/.cache/omega-codes/" + agent + ".sh"   # as WSL has it
+    script = (home or "").rstrip("/") + "/.cache/omo-codes/" + agent + ".sh"   # as WSL has it
     hscript = _wsl_host(wsl, script) if home else None
     if not hscript:
         return False, "non trovo la cartella home di WSL"
